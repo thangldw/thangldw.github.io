@@ -6,7 +6,7 @@ export const routes = [
   ['/japan-pr-guide/', 'Japan PR Guide'],
   ['/igo/', 'Igo'],
   ['/bizroll/', 'Bizroll'],
-  ['/jetrise/', 'Jetrise'],
+  ['/jetrise/', 'JetRise'],
   ['/bluestrait/', 'Blue Strait'],
   ['/hinata/', 'Hinata'],
 ];
