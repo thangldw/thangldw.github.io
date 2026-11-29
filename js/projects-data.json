@@ -26,20 +26,20 @@
     },
     {
       "id": "jetrise",
-      "title": "JETRISE",
-      "description": "A browser airline-management game: build a fleet, open routes, plan weekly schedules, manage finances and optionally compete with AI airlines. Play in Vietnamese, English or Japanese, with local saves and backup/restore.",
-      "featuredDescription": "Run an airline with fleet and route planning, financial reports and optional AI competition. Available in Vietnamese, English and Japanese.",
-      "catalogDescription": "Build and run an airline: manage fleets, routes, weekly schedules and finances, with optional AI competition. Play in Vietnamese, English or Japanese and save progress on your device.",
+      "title": "JetRise",
+      "description": "A browser airline tycoon game: found an airline in your own market, build a fleet of 19 airliner types, open routes on a world map, plan weekly schedules and grow from start-up to global carrier, with optional AI rivals. Play in Vietnamese, English or Japanese, with local saves and backup/restore.",
+      "featuredDescription": "Grow an airline from two aircraft to a global carrier: fleet, routes, schedules and optional AI rivals. Available in Vietnamese, English and Japanese.",
+      "catalogDescription": "Build an airline from two aircraft to a global carrier: manage fleets, routes, weekly schedules and finances, with optional AI rivals. Play in Vietnamese, English or Japanese and save progress on your device.",
       "localizedDescriptions": {
-        "vi": "Game quản lý hãng hàng không trên trình duyệt: phát triển đội bay, mở tuyến, xếp lịch và theo dõi tài chính, với đối thủ AI tùy chọn. Hỗ trợ Việt, Anh, Nhật và lưu tiến trình trên thiết bị.",
-        "ja": "ブラウザーで遊べる航空会社経営ゲーム。機材・路線・運航スケジュール・財務を管理し、任意でAI他社との競争も楽しめます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。",
-        "zh": "浏览器航空公司经营游戏：管理机队、航线、航班计划和财务，可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地。"
+        "vi": "Game xây dựng hãng hàng không trên trình duyệt: từ 2 máy bay đến hãng toàn cầu, phát triển đội bay, mở tuyến, xếp lịch và theo dõi tài chính, với đối thủ AI tùy chọn. Hỗ trợ Việt, Anh, Nhật và lưu tiến trình trên thiết bị.",
+        "ja": "ブラウザーで遊べる航空会社経営ゲーム。2機から世界的な航空会社へ。機材・路線・運航スケジュール・財務を管理し、任意でAI他社との競争も楽しめます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。",
+        "zh": "浏览器航空公司经营游戏：从两架飞机发展为全球航空公司，管理机队、航线、航班计划和财务，可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地。"
       },
       "href": "https://thangldw.github.io/jetrise/",
-      "ariaLabel": "Play JETRISE",
+      "ariaLabel": "Play JetRise",
       "icon": "fa-plane",
       "accent": "blue",
-      "status": "v0.2.0",
+      "status": "v0.41.2",
       "tags": [
         "Airline management",
         "Fleet & routes",
@@ -48,7 +48,7 @@
       ],
       "category": "games",
       "categoryLabel": "Airline management",
-      "cta": "Play JETRISE",
+      "cta": "Play JetRise",
       "featured": false,
       "catalogGroup": "experiments"
     },
