@@ -8,6 +8,7 @@ export const routes = [
   ['/bizroll/', 'Bizroll'],
   ['/jetrise/', 'Jetrise'],
   ['/neon-glider/', 'Neon Glider'],
+  ['/hinata/', 'Hinata'],
 ];
 
 const slug = path => path.toLowerCase().replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '');

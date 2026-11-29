@@ -99,6 +99,34 @@
       "catalogDescription": "Dodge obstacles and collect energy in a fast neon tunnel run built with Three.js."
     },
     {
+      "id": "hinata",
+      "title": "Hinata",
+      "description": "A cat lane-defense browser game with a drifting sunbeam: cats nap in the sun and earn fish, cats in the shade stay awake and fight. Five days, five cats, five foes, with local saves.",
+      "featuredDescription": "A sunbeam-driven cat lane-defense game. Nap for fish, guard from the shade.",
+      "catalogDescription": "Defend the drying fish with cats that earn fish while napping in a moving sunbeam and fight from the shade. Five days, saved on your device.",
+      "localizedDescriptions": {
+        "vi": "Game phòng thủ theo làn với mèo trên trình duyệt: mèo ngủ trong vệt nắng di chuyển để kiếm cá, mèo ở trong bóng râm tỉnh táo chiến đấu. 5 ngày, 5 loại mèo, lưu tiến trình trên thiết bị.",
+        "ja": "動く日だまりを使うブラウザー向けの猫ガードゲーム。日なたで昼寝する猫は魚を稼ぎ、日陰の猫は目を覚まして戦います。5日間、5種類の猫、進行状況は端末に保存されます。",
+        "zh": "浏览器猫咪分路防守游戏：猫在移动的阳光下打盹赚鱼，躲在阴影里则保持清醒作战。共 5 天、5 种猫，进度保存在本地。"
+      },
+      "href": "https://thangldw.github.io/hinata/",
+      "ariaLabel": "Play Hinata",
+      "icon": "fa-sun",
+      "accent": "ochre",
+      "status": "v0.1.0",
+      "tags": [
+        "Lane defense",
+        "Canvas 2D",
+        "Browser game",
+        "Local saves"
+      ],
+      "category": "games",
+      "categoryLabel": "Lane defense",
+      "cta": "Play Hinata",
+      "featured": false,
+      "catalogGroup": "experiments"
+    },
+    {
       "id": "macinity",
       "title": "Macinity",
       "description": "A native macOS workspace for monitoring, hardware sensors, files, applications, Wi-Fi/LAN and reviewed utility actions, now with a menu-bar quick panel, ⌘K tool search, opt-in clipboard and snippets, and a weekly Mac report.",
