@@ -7,7 +7,7 @@ export const routes = [
   ['/igo/', 'Igo'],
   ['/bizroll/', 'Bizroll'],
   ['/jetrise/', 'Jetrise'],
-  ['/neon-glider/', 'Neon Glider'],
+  ['/bluestrait/', 'Blue Strait'],
   ['/hinata/', 'Hinata'],
 ];
 

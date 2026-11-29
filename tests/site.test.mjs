@@ -18,7 +18,7 @@ test('shared header, footer and asset versions are in sync', () => {
 });
 
 // Project sites served from their own repositories under the same origin.
-const projectSites = ['/igo/', '/bizroll/', '/jetrise/', '/neon-glider/', '/hinata/'];
+const projectSites = ['/igo/', '/bizroll/', '/jetrise/', '/bluestrait/', '/hinata/'];
 
 test('every local href and src resolves to a file', () => {
   const missing = [];
@@ -103,7 +103,7 @@ test('404 suggestions point at real pages and catch typos', async () => {
   assert.equal(closest('/app'), '/apps/');
   assert.equal(closest('/Apps/index.html'), '/apps/');
   assert.equal(closest('/communty/'), '/community/');
-  assert.equal(closest('/neon-glidr/'), '/neon-glider/');
+  assert.equal(closest('/bluestrt/'), '/bluestrait/');
   assert.equal(closest('/zzzzzzzz'), null);
   assert.equal(closest('/'), null);
 });
