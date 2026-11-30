@@ -55,8 +55,8 @@
     {
       "id": "bizroll",
       "title": "BizRoll",
-      "description": "A 2–4 player economic strategy board game with multiplayer rooms, AI opponents, auctions, market cycles, secret objectives, and Black Swan events.",
-      "featuredDescription": "A multiplayer economic strategy game shaped by auctions, AI opponents, market cycles, and Black Swan events.",
+      "description": "A 2–4 player economic strategy board game with multiplayer rooms, AI opponents, auctions, negotiated purchases and trade offers, rent-shield and rent-surge action cards, quick reactions, rematch votes, market cycles, secret objectives, and Black Swan events.",
+      "featuredDescription": "A multiplayer economic strategy game shaped by auctions, trade offers, action cards, AI opponents, and Black Swan events.",
       "href": "https://thangldw.github.io/bizroll/",
       "ariaLabel": "Open BizRoll",
       "icon": "fa-cubes-stacked",
@@ -73,7 +73,7 @@
       "cta": "Open BizRoll",
       "featured": false,
       "catalogGroup": "experiments",
-      "catalogDescription": "Play an economic strategy board game with friends or AI opponents, auctions, and shifting markets."
+      "catalogDescription": "Play an economic strategy board game with friends or AI opponents: auctions, trade offers, action cards, and shifting markets."
     },
     {
       "id": "bluestrait",

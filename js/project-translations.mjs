@@ -1,7 +1,7 @@
 export const projectTranslations = {
  vi: {
   'japan-pr-guide': 'Hướng dẫn song ngữ về thường trú Nhật Bản, điểm HSP và hồ sơ chứng minh.',
-  bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI và chu kỳ thị trường.',
+  bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI, thương lượng mua bán, thẻ hành động, reaction nhanh, rematch và chu kỳ thị trường.',
   bluestrait: 'Trò chơi không chiến arcade 3D bằng Three.js: lái F-35, J-35, Su-57 hoặc KF-21, khóa tên lửa và hạ các đợt máy bay AI.',
   macinity: 'Macinity: giám sát Mac từ thanh menu, tìm công cụ bằng ⌘K, lịch sử clipboard và snippet cục bộ, báo cáo Mac hằng tuần.',
   ragops: 'Đánh giá và kiểm soát phát hành cho hệ thống RAG và AI agent trong production.',
@@ -14,7 +14,7 @@ export const projectTranslations = {
  },
  ja: {
   'japan-pr-guide': '日本の永住ルート、HSPポイント、必要な証明資料を確認できる英越バイリンガルガイド。',
-  bizroll: 'マルチプレイ、AI対戦、市場サイクルを備えた経済戦略ボードゲーム。',
+  bizroll: 'マルチプレイ、AI対戦、交渉購入と取引オファー、アクションカード、リアクション、再戦、市場サイクルを備えた経済戦略ボードゲーム。',
   bluestrait: 'Three.js製の3Dアーケード空戦ゲーム。F-35・J-35・Su-57・KF-21を操り、ミサイルでAI戦闘機の編隊を撃墜。',
   macinity: 'Macinity：メニューバーからMacを監視し、⌘Kでツール検索、ローカルのクリップボード履歴とスニペット、毎週のMacレポート。',
   ragops: '本番環境のRAG・エージェントシステム向け評価・リリース判定。',
@@ -27,7 +27,7 @@ export const projectTranslations = {
  },
  zh: {
   'japan-pr-guide': '英越双语指南，涵盖日本永住途径、HSP 积分及所需证明材料。',
-  bizroll: '支持多人房间、AI 对手及市场周期的经济策略桌游。',
+  bizroll: '支持多人房间、AI 对手、协商购买与交易提议、行动卡、快速表情、再来一局及市场周期的经济策略桌游。',
   bluestrait: '基于 Three.js 的 3D 街机空战游戏：驾驶 F-35、J-35、Su-57 或 KF-21，锁定导弹并击落成波的 AI 战机。',
   macinity: 'Macinity：从菜单栏监控 Mac，用 ⌘K 搜索工具，本地剪贴板历史与片段，以及每周 Mac 报告。',
   ragops: '面向生产环境 RAG 与智能体系统的评估与发布门禁。',
