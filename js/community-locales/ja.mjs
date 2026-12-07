@@ -185,5 +185,10 @@ export default {
   "fix": "修正",
   "ghsaFix": "メンテナーが 2.154.0 で修正（#5610、#5611）：文書ごとのマクロ展開回数と展開文字数の上限、タイムアウト時に解析スレッドを協調的に停止。",
   "disclosure": "公開",
-  "ghsaDisclosure": "メンテナーが2026-11-27に公開。報告者としてクレジット（0x-Apollyonと共同）。"
+  "ghsaDisclosure": "メンテナーが2026-11-27に公開。報告者としてクレジット（0x-Apollyonと共同）。",
+  "ghsaMisskeyTitle": "非公開クリップに対するアクセス制御の不備",
+  "ghsaMisskeySeverity": "中程度 · CVSS 4.0 · CWE-862 · CVEなし",
+  "ghsaMisskeyProblem": "権限チェックが欠けていたため、未認証のユーザーが非公開クリップに関する限られたデータを読み取れました。影響は Misskey 2024.9.0 以降、2026.11.1 より前です。",
+  "ghsaMisskeyFix": "メンテナーが 2026.11.1 で修正。",
+  "ghsaMisskeyDisclosure": "メンテナーが2026-12-06に公開。報告者としてクレジット。"
 };

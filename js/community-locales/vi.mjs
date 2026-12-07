@@ -185,5 +185,10 @@ export default {
   "fix": "Sửa",
   "ghsaFix": "Maintainer sửa ở 2.154.0 (#5610, #5611): giới hạn số lần mở rộng và số ký tự sau mở rộng cho mỗi tài liệu, và dừng luồng phân tích theo cách hợp tác khi hết thời gian.",
   "disclosure": "Công bố",
-  "ghsaDisclosure": "Maintainer công bố ngày 2026-11-27. Được ghi nhận là người báo cáo, cùng với 0x-Apollyon."
+  "ghsaDisclosure": "Maintainer công bố ngày 2026-11-27. Được ghi nhận là người báo cáo, cùng với 0x-Apollyon.",
+  "ghsaMisskeyTitle": "Kiểm soát truy cập không đúng với clip không công khai",
+  "ghsaMisskeySeverity": "Mức vừa · CVSS 4.0 · CWE-862 · chưa có CVE",
+  "ghsaMisskeyProblem": "Thiếu kiểm tra quyền khiến người dùng chưa xác thực đọc được một phần dữ liệu về các clip không công khai. Ảnh hưởng Misskey 2024.9.0 trở lên, trước 2026.11.1.",
+  "ghsaMisskeyFix": "Maintainer sửa ở 2026.11.1.",
+  "ghsaMisskeyDisclosure": "Maintainer công bố ngày 2026-12-06. Được ghi nhận là người báo cáo."
 };

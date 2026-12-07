@@ -185,5 +185,10 @@ export default {
   "fix": "修复",
   "ghsaFix": "维护者在 2.154.0 中修复（#5610、#5611）：为每个文档限制宏展开次数和展开字符数，并在超时时协作式停止解析线程。",
   "disclosure": "披露",
-  "ghsaDisclosure": "由维护者于 2026-11-27 公布。署名为报告者，与 0x-Apollyon 共同。"
+  "ghsaDisclosure": "由维护者于 2026-11-27 公布。署名为报告者，与 0x-Apollyon 共同。",
+  "ghsaMisskeyTitle": "非公开 Clip 的访问控制不当",
+  "ghsaMisskeySeverity": "中危 · CVSS 4.0 · CWE-862 · 暂无 CVE",
+  "ghsaMisskeyProblem": "缺少权限检查，未认证用户可读取非公开 Clip 的部分数据。影响 Misskey 2024.9.0 及之后、2026.11.1 之前的版本。",
+  "ghsaMisskeyFix": "维护者在 2026.11.1 中修复。",
+  "ghsaMisskeyDisclosure": "由维护者于 2026-12-06 公布。署名为报告者。"
 };
