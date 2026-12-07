@@ -225,6 +225,29 @@
       "catalogDescription": "Recover why a system was built a certain way, with answers linked to exact source lines."
     },
     {
+      "id": "fumint",
+      "title": "Fumint",
+      "description": "An offline grammar and style checker for Vietnamese, Japanese and English, written in Rust. Use it from the command line, as a language server in editors, as a browser extension, in Obsidian or in CI. Text is checked on your device and never sent anywhere.",
+      "featuredDescription": "Offline grammar and style checking for Vietnamese, Japanese and English.",
+      "href": "https://github.com/thangldw/fumint",
+      "ariaLabel": "View Fumint on GitHub",
+      "icon": "fa-language",
+      "accent": "blue",
+      "status": "v0.1.1",
+      "tags": [
+        "Grammar checker",
+        "Vietnamese · Japanese · English",
+        "Offline",
+        "Rust"
+      ],
+      "category": "developer-tools",
+      "categoryLabel": "Language tools",
+      "cta": "View Fumint on GitHub",
+      "featured": false,
+      "catalogGroup": "engineering",
+      "catalogDescription": "Check Vietnamese, Japanese and English text offline from the CLI, editors, browser or CI, with nothing leaving your device."
+    },
+    {
       "id": "kakeflow",
       "title": "KakeFlow",
       "description": "An open-source, Apache-2.0-licensed local-first household finance app for macOS. It turns bank, card, wallet, receipt, spreadsheet, PDF, and securities data into a reviewable ledger with source evidence and reconciliation, plus read-only integrity checks and planning aids.",
