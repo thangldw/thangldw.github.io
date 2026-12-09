@@ -297,6 +297,29 @@
       "catalogGroup": "learning"
     },
     {
+      "id": "kowairo",
+      "title": "Kowairo",
+      "description": "A free pronunciation trainer for Vietnamese speakers learning Japanese, Mandarin or English: pitch accent, tones, stress and per-sound scoring, shadowing and dictation. Runs on macOS, Windows and Linux; recordings are analysed on the device and never uploaded.",
+      "featuredDescription": "Pronunciation practice for Japanese, Mandarin and English, scored on your device.",
+      "catalogDescription": "Practise Japanese pitch accent, Mandarin tones and English stress with per-sound scoring, shadowing and dictation, all analysed on your computer.",
+      "href": "https://github.com/thangldw/kowairo/releases/latest",
+      "ariaLabel": "Download Kowairo from GitHub Releases",
+      "icon": "fa-wave-square",
+      "accent": "indigo",
+      "status": "v1.0.0-rc.2",
+      "tags": [
+        "Pronunciation",
+        "Japanese · Mandarin · English",
+        "On-device",
+        "macOS · Windows · Linux"
+      ],
+      "category": "learning",
+      "categoryLabel": "Language learning",
+      "cta": "Download Kowairo",
+      "featured": false,
+      "catalogGroup": "learning"
+    },
+    {
       "id": "bjt",
       "title": "Kotonari",
       "description": "Practise BJT business Japanese with listening, listening–reading and reading exercises, answer explanations, targeted review and an 80-question mock exam.",
