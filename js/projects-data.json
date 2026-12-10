@@ -428,6 +428,35 @@
       "catalogGroup": "learning"
     },
     {
+      "id": "fp",
+      "title": "FP Prep",
+      "description": "Unofficial practice for the JAFP Level 3 and Level 2 Financial Planning Skills Tests: 1,874 reviewed Japanese questions with explanations, optional Vietnamese, English or Chinese subtitles, study notes, trap cards, a predicted score and spaced review.",
+      "featuredDescription": "3級・2級FP practice with explanations, multilingual subtitles, trap cards and a predicted score.",
+      "catalogDescription": "Prepare for 3級 and 2級FP with reviewed questions, explanations, study notes, trap cards, quick review and multilingual subtitles.",
+      "localizedDescriptions": {
+        "vi": "Luyện thi 3級 và 2級FP (JAFP, không chính thức): 1.874 câu đã duyệt kèm lời giải, phụ đề Việt/Anh/Trung, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
+        "ja": "日本FP協会 3級・2級FP技能検定の学習用練習問題（非公式）。レビュー済み1,874問、解説、ベトナム語・英語・中国語の字幕、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
+        "zh": "日本 FP 协会 3 级与 2 级理财规划技能检定的非官方练习：1,874 道审核过的日语题目，附解析、越南语／英语／中文字幕、要点笔记、陷阱卡、预测分数与间隔复习。"
+      },
+      "href": "https://fp.cert-apps.workers.dev/",
+      "ariaLabel": "Open FP Prep",
+      "icon": "fa-wallet",
+      "accent": "rose",
+      "status": "Live",
+      "tags": [
+        "3級・2級FP",
+        "JAFP exam",
+        "Japanese",
+        "Multilingual subtitles"
+      ],
+      "category": "learning",
+      "categoryLabel": "Finance certification practice",
+      "cta": "Open FP Prep",
+      "featured": true,
+      "featuredOrder": 11,
+      "catalogGroup": "learning"
+    },
+    {
       "id": "thrum",
       "title": "Thrum",
       "description": "A quiet desktop app for Facebook Messenger on macOS, Windows and Linux. It runs Messenger's own web client in a dedicated window, without the News Feed, and adds an app lock.",
