@@ -101,19 +101,19 @@
     {
       "id": "hinata",
       "title": "Hinata",
-      "description": "A cat lane-defense browser game with a drifting sunbeam: cats nap in the sun and earn fish, cats in the shade stay awake and fight. Five days with star ratings, an endless Moonlight mode, combos, synth sound and a garden album, with local saves.",
+      "description": "A cat lane-defense browser game with a drifting sunbeam: cats nap in the sun and earn fish, cats in the shade stay awake and fight. Five days with star ratings, an endless Moonlight mode, combos, synth sound, a garden album and photo mode, with local saves.",
       "featuredDescription": "A sunbeam-driven cat lane-defense game. Nap for fish, guard from the shade.",
       "catalogDescription": "Defend the drying fish with cats that earn fish while napping in a moving sunbeam and fight from the shade. Five starred days, then an endless Moonlight night shift and an album of every cat and visitor, saved on your device.",
       "localizedDescriptions": {
-        "vi": "Game phòng thủ theo làn với mèo trên trình duyệt: mèo ngủ trong vệt nắng di chuyển để kiếm cá, mèo ở trong bóng râm tỉnh táo chiến đấu. 5 ngày có chấm sao, chế độ Moonlight vô tận, combo, âm thanh và album mèo, lưu tiến trình trên thiết bị.",
-        "ja": "動く日だまりを使うブラウザー向けの猫ガードゲーム。日なたで昼寝する猫は魚を稼ぎ、日陰の猫は目を覚まして戦います。星評価つきの5日間とエンドレスのMoonlightモード、コンボと効果音、猫のアルバムつき。進行状況は端末に保存されます。",
-        "zh": "浏览器猫咪分路防守游戏：猫在移动的阳光下打盹赚鱼，躲在阴影里则保持清醒作战。5 天星级评价、无尽的 Moonlight 模式、连击、音效与猫咪图鉴，进度保存在本地。"
+        "vi": "Game phòng thủ theo làn với mèo trên trình duyệt: mèo ngủ trong vệt nắng di chuyển để kiếm cá, mèo ở trong bóng râm tỉnh táo chiến đấu. 5 ngày có chấm sao, chế độ Moonlight vô tận, combo, âm thanh, album mèo và chụp ảnh, lưu tiến trình trên thiết bị.",
+        "ja": "動く日だまりを使うブラウザー向けの猫ガードゲーム。日なたで昼寝する猫は魚を稼ぎ、日陰の猫は目を覚まして戦います。星評価つきの5日間とエンドレスのMoonlightモード、コンボと効果音、猫のアルバム、写真モードつき。進行状況は端末に保存されます。",
+        "zh": "浏览器猫咪分路防守游戏：猫在移动的阳光下打盹赚鱼，躲在阴影里则保持清醒作战。5 天星级评价、无尽的 Moonlight 模式、连击、音效、猫咪图鉴与拍照模式，进度保存在本地。"
       },
       "href": "https://thangldw.github.io/hinata/",
       "ariaLabel": "Play Hinata",
       "icon": "fa-sun",
       "accent": "ochre",
-      "status": "v0.3.0",
+      "status": "v0.4.0",
       "tags": [
         "Lane defense",
         "Canvas 2D",
