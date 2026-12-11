@@ -16,7 +16,9 @@ There is no build step and no runtime dependency. Node scripts only check and sy
 | `/japan-pr-guide/` | Standalone Japan permanent-residence planning tool (generated) | `_sources/japan-pr-guide/` |
 | `/404.html` | Terminal-style not-found page that lists the real routes and suggests the closest one | `404.html`, `css/404.css`, `js/not-found.mjs` |
 
-Other apps (Igo, Bizroll, JetRise, Blue Strait, Kakeflow, Macinity) live in their own repositories under the same origin.
+Browser apps Igo (`/igo/`), BizRoll (`/bizroll/`), JetRise (`/jetrise/`), Blue Strait (`/bluestrait/`) and Hinata (`/hinata/`)
+are published from their own repositories under the same origin. Desktop apps (Kowairo, KakeFlow, Macinity, Thrum) and
+tools link to their GitHub repositories or releases from the catalog.
 The 404 page lists their routes; the Cloudflare Workers study apps are linked from the catalog.
 Redirect stub pages are not allowed: link to the canonical route. Old `/#apps` and `/#community`
 links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwards retired `/cert/` routes from the 404 page.
