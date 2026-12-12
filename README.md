@@ -36,6 +36,7 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ├── scripts/sync-shell.mjs                      Shell sync and asset version stamping
 ├── tests/site.test.mjs                         Structural tests (node:test)
 ├── assets/                                     Social images, QR images, self-hosted fonts and licenses
+├── .github/                                    check.yml workflow and Dependabot config for the Japan PR Guide
 ├── DESIGN.md                                   Design system contract
 ├── _config.yml                                 Jekyll excludes for the published tree
 └── robots.txt, sitemap.xml
@@ -44,20 +45,21 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ## Shared shell
 
 `shared/shell.mjs` holds the single copy of the header and footer. `scripts/sync-shell.mjs` writes it into every
-page listed in `shellPages` (`localized` variant on Home, Apps and Community; `plain` on 404 and Japan PR Guide)
+page listed in `shellPages` (`localized` variant on Home, Apps and Community; `plain` on 404 and on the generated
+and source Japan PR Guide pages)
 and appends a content-hash `?v=` to every `/css` and `/js` reference, including module imports, so a changed file
 always gets a new URL.
 
 ```sh
-node scripts/sync-shell.mjs          # write changes
-node scripts/sync-shell.mjs --check  # fail if anything would change (used by npm test and CI)
+npm run sync-shell  # node scripts/sync-shell.mjs: write changes
+npm run check       # node scripts/sync-shell.mjs --check: fail if anything would change (also run by npm test)
 ```
 
 Run it after editing `shared/shell.mjs`, any file under `css/` or `js/`, or after rebuilding the Japan PR Guide.
 
 ## Development and verification
 
-Requirements: Node 22 and any static server. Serve over HTTP because the catalog loads JSON at runtime.
+Requirements: Node 22.22.2 or newer (the Japan PR Guide test stack needs it; the root scripts have no dependencies) and any static server. Serve over HTTP because the catalog loads JSON at runtime.
 
 ```sh
 python3 -m http.server 4173
@@ -111,4 +113,5 @@ is `built`. To roll back, revert the focused commit and push.
 
 ## License
 
-Apache License 2.0; see `LICENSE` and `NOTICE`. Fonts and icons keep their own licenses under `assets/fonts/licenses/`.
+Apache License 2.0; see `LICENSE` and `NOTICE`. Fonts and icons keep their own licenses: Inter in
+`assets/fonts/Inter-LICENSE.txt`, Font Awesome under `assets/fonts/licenses/`.

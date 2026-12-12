@@ -1,6 +1,6 @@
 # Japan PR Guide source
 
-React 19 and Vite source of the Japan permanent-residence planning tool published at
+React 19 and Vite 8 source of the Japan permanent-residence planning tool published at
 <https://thangldw.github.io/japan-pr-guide/>. The tool is a dated policy snapshot (review date 2026-10-05), not a live government feed, and gives guidance only.
 
 ## Layout
@@ -13,6 +13,8 @@ React 19 and Vite source of the Japan permanent-residence planning tool publishe
 | `scripts/release-pages.mjs` | Copies the build into `../../japan-pr-guide/` with the portfolio shell |
 
 ## Commands
+
+Requires Node 22.22.2 or newer.
 
 ```sh
 npm ci
