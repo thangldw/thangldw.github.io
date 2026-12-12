@@ -371,29 +371,29 @@
     },
     {
       "id": "gkentei",
-      "title": "G検定 Prep",
-      "description": "Unofficial practice questions for the JDLA G-kentei (Generalist) exam, aligned with the 2024 syllabus, with explanations and optional English, Vietnamese or Chinese translations.",
-      "featuredDescription": "Unofficial G-kentei practice questions on the JDLA 2024 syllabus, with explanations and optional translations.",
-      "catalogDescription": "Prepare for the JDLA G-kentei with original practice questions on the 2024 syllabus, explanations and optional English, Vietnamese or Chinese translations.",
+      "title": "IT Cert Prep",
+      "description": "Unofficial practice for ten IT and AI certifications: JDLA G-kentei, the IPA exams SG, FE, AP, DB, NW and SC, and AWS SAA, DEA and AIP, with explanations and optional Vietnamese subtitles.",
+      "featuredDescription": "Practice for ten IT and AI certifications (G-kentei, IPA and AWS) with explanations and Vietnamese subtitles.",
+      "catalogDescription": "Practise for ten certifications in one app: JDLA G-kentei, the IPA exams SG, FE, AP, DB, NW and SC, and AWS SAA, DEA and AIP, with explanations, review sets and optional Vietnamese subtitles.",
       "localizedDescriptions": {
-        "vi": "Luyện thi G検定 (JDLA) theo giáo trình 2024 với câu hỏi tự soạn (không chính thức), lời giải và bản dịch tùy chọn.",
-        "ja": "JDLA G検定シラバス2024に沿った学習用の独自問題（非公式）。解説と、英語・ベトナム語・中国語の翻訳表示に対応。",
-        "zh": "按 JDLA G检定 2024 大纲编写的原创练习题（非官方），提供解析和可选的英语、越南语、中文翻译。"
+        "vi": "Luyện thi 10 chứng chỉ IT và AI trong một ứng dụng: G検定 (JDLA), các kỳ thi IPA SG, FE, AP, DB, NW, SC và AWS SAA, DEA, AIP, kèm lời giải và phụ đề tiếng Việt tùy chọn (không chính thức).",
+        "ja": "G検定、IPAの情報処理技術者試験（SG・FE・AP・DB・NW・SC）、AWS（SAA・DEA・AIP）の10資格を1つで学べる非公式の練習アプリ。解説とベトナム語字幕に対応。",
+        "zh": "一个应用练习 10 项 IT 与 AI 认证：JDLA G检定、IPA 考试 SG、FE、AP、DB、NW、SC，以及 AWS SAA、DEA、AIP，提供解析和可选越南语字幕（非官方）。"
       },
       "href": "https://gkentei.cert-apps.workers.dev/",
-      "ariaLabel": "Open G検定 Prep",
+      "ariaLabel": "Open IT Cert Prep",
       "icon": "fa-wand-magic-sparkles",
       "accent": "violet",
       "status": "Live",
       "tags": [
         "G-kentei",
-        "JDLA AI exam",
-        "Japanese",
-        "Multilingual translations"
+        "IPA exams",
+        "AWS",
+        "Vietnamese subtitles"
       ],
       "category": "learning",
-      "categoryLabel": "AI certification practice",
-      "cta": "Open G検定 Prep",
+      "categoryLabel": "IT and AI certification practice",
+      "cta": "Open IT Cert Prep",
       "featured": true,
       "featuredOrder": 9,
       "catalogGroup": "learning"

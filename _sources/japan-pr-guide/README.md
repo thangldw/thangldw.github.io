@@ -23,9 +23,10 @@ npm run release:pages # tests, production build into dist/, then regenerate ../.
 
 After a release, from the repository root:
 
-1. Re-add the Content Security Policy `<meta>` to `japan-pr-guide/index.html` (the release script does not emit it).
-2. Run `node scripts/sync-shell.mjs` and `npm test`.
-3. Check the route in a browser in both themes and at mobile width, then commit the source and generated output together.
+1. Run `node scripts/sync-shell.mjs` and `npm test`.
+2. Check the route in a browser in both themes and at mobile width, then commit the source and generated output together.
 
-The release script keeps the previous hashed bundles during propagation; delete stale ones once the new build is live.
+The release script inserts the Content Security Policy `<meta>` into `japan-pr-guide/index.html`, keeps the hashed assets of the previous release (so cached HTML still works during Pages propagation) and deletes anything older.
+
+The app uses the portfolio's Inter font from `/assets/fonts/InterVariable.woff2` (declared in `css/site-shell.css`); it does not bundle its own copy.
 See [DESIGN.md](DESIGN.md) for the product contract.
