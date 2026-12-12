@@ -536,7 +536,8 @@ function animate(scene) {
   d.pop.forEach((n, q) => grow(n, t0 + 420 + q * 60));
   grow(d.marker, t0 + 650);
   if (d.leader) fade(d.leader, t0 + 700, 400);
-  d.cardNode.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: t0 + 720, easing: ease, fill: 'backwards' });
+  // Cards carry the text visitors read, so they arrive early instead of waiting for each district's build (was t0 + 720, up to 3.7 s).
+  d.cardNode.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 250 + step * 120, easing: ease, fill: 'backwards' });
   d.idle.forEach(item => loop(item, t0 + 1300));
  });
  scene.idleAll.forEach(item => loop(item, 3200));
