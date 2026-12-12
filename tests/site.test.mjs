@@ -36,7 +36,8 @@ test('every local href and src resolves to a file', () => {
 test('sitemap lists only pages that exist', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>https:\/\/thangldw\.github\.io(\/[^<]*)<\/loc>/g)].map(m => m[1]);
   assert.ok(urls.length > 0);
-  for (const path of urls) assert.ok(existsSync(join(root, path.endsWith('/') ? join(path, 'index.html') : path)), path);
+  // Project sites live in their own repositories on this host, like the exceptions in the link check above.
+  for (const path of urls.filter(url => !projectSites.includes(url))) assert.ok(existsSync(join(root, path.endsWith('/') ? join(path, 'index.html') : path)), path);
 });
 
 test('every stylesheet and script is referenced', () => {
@@ -106,4 +107,13 @@ test('404 suggestions point at real pages and catch typos', async () => {
   assert.equal(closest('/bluestrt/'), '/bluestrait/');
   assert.equal(closest('/zzzzzzzz'), null);
   assert.equal(closest('/'), null);
+});
+
+test('sitemap lists every app served on this host', () => {
+  const sitemap = read('sitemap.xml');
+  const { projects } = JSON.parse(read('js/projects-data.json'));
+  for (const { id, href } of projects) {
+    const url = href.startsWith('/') ? `https://thangldw.github.io${href}` : href;
+    if (url.startsWith('https://thangldw.github.io/')) assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${id}: ${url} missing from sitemap.xml`);
+  }
 });
