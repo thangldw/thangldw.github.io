@@ -345,13 +345,13 @@
     {
       "id": "claude-cert",
       "title": "Claude Cert Prep",
-      "description": "Practise Claude certification topics across four workspaces, with English questions, optional Vietnamese, Japanese or Chinese subtitles, answer explanations and spaced review.",
-      "featuredDescription": "Claude certification practice with answer explanations, multilingual subtitles and spaced review.",
+      "description": "Practise Claude certification topics and GitHub Copilot (GH-300) across six workspaces, with English questions, optional Vietnamese, Japanese or Chinese subtitles, answer explanations and spaced review.",
+      "featuredDescription": "Claude certification and GitHub Copilot practice with answer explanations, multilingual subtitles and spaced review.",
       "catalogDescription": "Study Claude architecture, API integration and agent workflows with explanations, multilingual subtitles and spaced review.",
       "localizedDescriptions": {
-        "vi": "Luyện kiến thức chứng chỉ Claude với lời giải, phụ đề Việt/Nhật/Trung và ôn tập ngắt quãng.",
-        "ja": "Claude認定に向けた練習問題。解説、ベトナム語・日本語・中国語の字幕、間隔を空けた復習に対応。",
-        "zh": "练习 Claude 认证知识，提供答案解析、越南语／日语／中文字幕和间隔复习。"
+        "vi": "Luyện kiến thức chứng chỉ Claude và GitHub Copilot (GH-300) với lời giải, phụ đề Việt/Nhật/Trung và ôn tập ngắt quãng.",
+        "ja": "Claude認定とGitHub Copilot（GH-300）の練習問題。解説、ベトナム語・日本語・中国語の字幕、間隔を空けた復習に対応。",
+        "zh": "练习 Claude 认证与 GitHub Copilot（GH-300）知识，提供答案解析、越南语／日语／中文字幕和间隔复习。"
       },
       "href": "https://claude.cert-apps.workers.dev/",
       "ariaLabel": "Open Claude Cert Prep",
@@ -370,30 +370,30 @@
       "catalogGroup": "learning"
     },
     {
-      "id": "gkentei",
-      "title": "G検定 Prep",
-      "description": "Unofficial practice questions for the JDLA G-kentei (Generalist) exam, aligned with the 2024 syllabus, with explanations and optional English, Vietnamese or Chinese translations.",
-      "featuredDescription": "Unofficial G-kentei practice questions on the JDLA 2024 syllabus, with explanations and optional translations.",
-      "catalogDescription": "Prepare for the JDLA G-kentei with original practice questions on the 2024 syllabus, explanations and optional English, Vietnamese or Chinese translations.",
+      "id": "it-cert",
+      "title": "IT Cert Prep",
+      "description": "Unofficial practice for Japanese IT and AI certifications and AWS: G検定, IPA 情報セキュリティマネジメント, 基本情報, 応用情報, データベース, ネットワーク and 情報処理安全確保支援士, plus AWS SAA-C03, DEA-C01 and AIP-C01, with explanations and optional translations.",
+      "featuredDescription": "Practice for G検定, IPA exams (SG, FE, AP, DB, NW, SC) and AWS certifications, with explanations and optional translations.",
+      "catalogDescription": "Prepare for G検定, the IPA information-technology exams and AWS certifications with 3,561 questions, explanations, spaced review and optional English, Vietnamese or Chinese translations.",
       "localizedDescriptions": {
-        "vi": "Luyện thi G検定 (JDLA) theo giáo trình 2024 với câu hỏi tự soạn (không chính thức), lời giải và bản dịch tùy chọn.",
-        "ja": "JDLA G検定シラバス2024に沿った学習用の独自問題（非公式）。解説と、英語・ベトナム語・中国語の翻訳表示に対応。",
-        "zh": "按 JDLA G检定 2024 大纲编写的原创练习题（非官方），提供解析和可选的英语、越南语、中文翻译。"
+        "vi": "Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/AP/DB/NW/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.",
+        "ja": "G検定、IPAの情報処理技術者試験（SG・FE・AP・DB・NW・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。",
+        "zh": "日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/AP/DB/NW/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。"
       },
-      "href": "https://gkentei.cert-apps.workers.dev/",
-      "ariaLabel": "Open G検定 Prep",
+      "href": "https://it.cert-apps.workers.dev/",
+      "ariaLabel": "Open IT Cert Prep",
       "icon": "fa-wand-magic-sparkles",
       "accent": "violet",
       "status": "Live",
       "tags": [
-        "G-kentei",
-        "JDLA AI exam",
-        "Japanese",
+        "G検定",
+        "IPA exams",
+        "AWS",
         "Multilingual translations"
       ],
       "category": "learning",
-      "categoryLabel": "AI certification practice",
-      "cta": "Open G検定 Prep",
+      "categoryLabel": "IT & AI certification practice",
+      "cta": "Open IT Cert Prep",
       "featured": true,
       "featuredOrder": 9,
       "catalogGroup": "learning"
@@ -430,13 +430,13 @@
     {
       "id": "fp",
       "title": "FP Prep",
-      "description": "Unofficial practice for the JAFP Level 3 and Level 2 Financial Planning Skills Tests: 1,874 reviewed Japanese questions with explanations, optional Vietnamese, English or Chinese subtitles, study notes, trap cards, a predicted score and spaced review.",
-      "featuredDescription": "3級・2級FP practice with explanations, multilingual subtitles, trap cards and a predicted score.",
-      "catalogDescription": "Prepare for 3級 and 2級FP with reviewed questions, explanations, study notes, trap cards, quick review and multilingual subtitles.",
+      "description": "Unofficial practice for the JAFP Level 3 and Level 2 FP tests, 日商簿記 1–3級 and 統計検定2級: 2,430 reviewed Japanese questions with explanations, optional Vietnamese, English or Chinese subtitles, study notes, trap cards, a predicted score and spaced review.",
+      "featuredDescription": "FP, 簿記 and 統計 practice with explanations, multilingual subtitles, trap cards and a predicted score.",
+      "catalogDescription": "Prepare for 3級・2級FP, 簿記 1–3級 and 統計検定2級 with reviewed questions, explanations, study notes, trap cards, quick review and multilingual subtitles.",
       "localizedDescriptions": {
-        "vi": "Luyện thi 3級 và 2級FP (JAFP, không chính thức): 1.874 câu đã duyệt kèm lời giải, phụ đề Việt/Anh/Trung, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
-        "ja": "日本FP協会 3級・2級FP技能検定の学習用練習問題（非公式）。レビュー済み1,874問、解説、ベトナム語・英語・中国語の字幕、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
-        "zh": "日本 FP 协会 3 级与 2 级理财规划技能检定的非官方练习：1,874 道审核过的日语题目，附解析、越南语／英语／中文字幕、要点笔记、陷阱卡、预测分数与间隔复习。"
+        "vi": "Luyện thi FP 3級・2級, 簿記 1–3級 và 統計検定2級 (không chính thức): 2.430 câu đã duyệt kèm lời giải, phụ đề Việt/Anh/Trung, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
+        "ja": "FP技能検定3級・2級、日商簿記1〜3級、統計検定2級の学習用練習問題（非公式）。レビュー済み2,430問、解説、ベトナム語・英語・中国語の字幕、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
+        "zh": "FP 3 级与 2 级、日商簿记 1–3 级和统计检定 2 级的非官方练习：2,430 道审核过的日语题目，附解析、越南语／英语／中文字幕、要点笔记、陷阱卡、预测分数与间隔复习。"
       },
       "href": "https://fp.cert-apps.workers.dev/",
       "ariaLabel": "Open FP Prep",
@@ -444,7 +444,7 @@
       "accent": "rose",
       "status": "Live",
       "tags": [
-        "3級・2級FP",
+        "FP・簿記・統計",
         "JAFP exam",
         "Japanese",
         "Multilingual subtitles"
