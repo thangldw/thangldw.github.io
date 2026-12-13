@@ -275,9 +275,9 @@
     {
       "id": "igo",
       "title": "Igo",
-      "description": "Learn Go in Vietnamese through guided lessons, tactical practice, games against the computer, and SGF game review.",
-      "featuredDescription": "Learn Go in Vietnamese through guided lessons, tactical practice, games against the computer, and SGF game review.",
-      "catalogDescription": "Learn Go in Vietnamese through guided lessons, tactical practice, games against the computer, and SGF game review.",
+      "description": "Learn Go in Vietnamese through guided lessons, tactical practice and games against the computer, up to a KataGo neural-network AI that runs in your browser. Confirmed games build an estimated rank, and post-game review charts the win rate move by move.",
+      "featuredDescription": "Learn Go in Vietnamese and play a KataGo AI that runs in your browser.",
+      "catalogDescription": "Learn Go in Vietnamese, play bots up to a browser-based KataGo AI, track an estimated rank, and review games with a win-rate chart.",
       "href": "https://thangldw.github.io/igo/",
       "ariaLabel": "Open Igo",
       "icon": "fa-chess-board",
@@ -286,8 +286,8 @@
       "tags": [
         "Go / Baduk",
         "Vietnamese",
-        "Tactics",
-        "SGF review"
+        "KataGo AI",
+        "Rank & review"
       ],
       "category": "learning",
       "categoryLabel": "Go learning",
