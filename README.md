@@ -34,6 +34,7 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ├── js/                                         Shared behaviour, locales, project data
 ├── shared/shell.mjs                            Canonical header and footer markup
 ├── scripts/sync-shell.mjs                      Shell sync and asset version stamping
+├── scripts/check-links.mjs                     External link check (local, needs network)
 ├── tests/site.test.mjs                         Structural tests (node:test)
 ├── assets/                                     Social images, QR images, self-hosted fonts and licenses
 ├── DESIGN.md                                   Design system contract
@@ -68,6 +69,10 @@ npm test
 detection of unreferenced CSS/JS, CSP compliance (no inline styles or scripts), catalog schema and the 404 suggestions.
 `.github/workflows/check.yml` runs the same command on every push and pull request to `master`.
 Before pushing, also open Home, Apps, Community and any changed route in light and dark themes and at mobile width.
+
+`npm run check-links` asks every external link in `js/projects-data.json` whether it still answers and exits 1 on
+a 4xx/5xx or unreachable link; `npm run check-links -- --all` also checks the links in the HTML pages. It needs network
+access and is not part of `npm test`.
 
 
 ## Project catalog

@@ -26,6 +26,8 @@ function syncUrl(){const url=new URL(location.href);
 const isExternal=p=>{try{return new URL(p.href,location.href).origin!==location.origin;}catch{return false;}};
 const chips=p=>Array.isArray(p.tags)&&p.tags.length?'<ul class="chips">'+p.tags.slice(0,3).map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>':'';
 const initials=title=>{const w=title.trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:title.slice(0,2)).toUpperCase();};
+// Each project's own icon reads faster than two initials; initials stay as the fallback for entries without an icon.
+const glyph=p=>/^fa-[a-z0-9-]+$/.test(p.icon||'')?'<i class="fa-solid '+p.icon+'"></i>':escapeHtml(initials(p.title));
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const description=p=>p.localizedDescriptions?.[lang] || projectTranslations[lang]?.[p.id]||p.catalogDescription||p.description;
 function syncLanguage(){
@@ -42,7 +44,7 @@ function render(){
  count.textContent=c.count(visible.length);
  library.innerHTML=groups.map((id,i)=>{
   const members=visible.filter(p=>p.catalogGroup===id);if(!members.length)return '';
-  const cards=members.map(p=>{const ext=isExternal(p);return '<a class="app-card" href="'+escapeHtml(p.href)+'" data-project-id="'+escapeHtml(p.id)+'" aria-label="'+escapeHtml(p.ariaLabel+(ext?' ('+c.external+')':''))+'"><span class="glyph" aria-hidden="true">'+escapeHtml(initials(p.title))+'</span><h3>'+escapeHtml(p.title)+'</h3><span class="app-cat">'+escapeHtml(p.categoryLabel+(/^v\d/.test(p.status)?' · '+p.status:''))+'</span><p>'+escapeHtml(description(p))+'</p>'+chips(p)+'<span class="app-go" aria-hidden="true">'+escapeHtml(p.cta)+'</span></a>';}).join('');
+  const cards=members.map(p=>{const ext=isExternal(p);return '<a class="app-card" href="'+escapeHtml(p.href)+'" data-project-id="'+escapeHtml(p.id)+'" aria-label="'+escapeHtml(p.ariaLabel+(ext?' ('+c.external+')':''))+'"><span class="glyph" aria-hidden="true">'+glyph(p)+'</span><h3>'+escapeHtml(p.title)+'</h3><span class="app-cat">'+escapeHtml(p.categoryLabel+(/^v\d/.test(p.status)?' · '+p.status:''))+'</span><p>'+escapeHtml(description(p))+'</p>'+chips(p)+'<span class="app-go" aria-hidden="true">'+escapeHtml(p.cta)+'</span></a>';}).join('');
   return '<section class="catalog-group tone-'+id+'" aria-labelledby="'+id+'-title"><h2 class="section-heading" id="'+id+'-title">'+c.names[i]+'</h2><div class="card-grid">'+cards+'</div></section>';
  }).join('');
  if(!visible.length)library.innerHTML='<div class="catalog-state"><h3>'+c.empty+'</h3><p>'+c.hint+'</p><button type="button" class="ui-button" data-clear>'+c.clear+'</button></div>';

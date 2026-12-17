@@ -54,6 +54,7 @@
 .fa-book-open-reader::before { content: "\f5da"; }
 .fa-chart-area::before { content: "\f1fe"; }
 .fa-chart-line::before { content: "\f201"; }
+.fa-chess-board::before { content: "\f43c"; }
 .fa-circle::before { content: "\f111"; }
 .fa-clone::before { content: "\f24d"; }
 .fa-cubes-stacked::before { content: "\e4e6"; }
@@ -74,6 +75,7 @@
 .fa-people-arrows::before { content: "\e068"; }
 .fa-pause::before { content: "\f04c"; }
 .fa-play::before { content: "\f04b"; }
+.fa-plane::before { content: "\f072"; }
 .fa-puzzle-piece::before { content: "\f12e"; }
 .fa-satellite-dish::before { content: "\f7c0"; }
 .fa-shield-halved::before { content: "\f3ed"; }
