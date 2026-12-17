@@ -92,9 +92,17 @@ Home, Apps and Community support EN, VI, JA and ZH through `js/site-locale.mjs`,
 
 ## Support dialog
 
-`js/support-dialog.js` and `css/support-dialog.css` provide one shared dialog with a Ko-fi QR (global) and a ShopeePay QR
+`js/support-dialog.js` and `css/support-dialog.css` provide one shared dialog with a Ko-fi QR and link (global) and a ShopeePay QR
 (Vietnam). Pages with `<div id="supportSlot">` in the header get an inline trigger; on narrow screens it becomes a compact
 icon button. Pages without a slot get a floating button. Payment destinations must not change without the owner's approval.
+On phones the Ko-fi QR is hidden and only the Ko-fi button shows, because a page cannot scan its own QR.
+
+Apps can call `window.thangSupport.prompt(context)` after a moment of value (a finished exam, a won game). It opens the
+dialog at most once per calendar day per browser, with a "Don't remind me" button that stops prompts for good; the
+trigger button always works. The script sends `support_open`, `support_click` and `support_prompt_mute` events to Umami
+when the page already runs Umami (the portfolio), or when the embedding script tag has `data-analytics="umami"` (custom
+events only, no page views). Do Not Track, Global Privacy Control and the key named in `data-analytics-optout-key` turn
+events off.
 
 ## Japan PR Guide
 
