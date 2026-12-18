@@ -93,8 +93,9 @@ html:root[data-theme] #siteHeader .locale-switch button[aria-pressed="true"]{bac
 html:root[data-theme] #siteHeader .site-theme-toggle{border:1px solid var(--header-line);background:var(--track-bg);color:var(--color-text-body)}
 html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){background:var(--color-accent-soft);color:var(--color-accent)}
 .resume-home .home-header :is(button,a):focus-visible{outline-color:var(--color-accent)}
-.resume-home .home-header .support-inline-trigger{min-height:40px;padding:8px 16px;border:0;border-radius:12px;background:var(--color-accent);color:var(--color-on-accent)}
-.resume-home .home-header .support-inline-trigger:hover{background:var(--brand-strong);color:var(--color-on-accent)}
+/* Support is secondary to contact: an outlined button, so Email stays the one filled call to action. */
+.resume-home .home-header .support-inline-trigger{min-height:40px;padding:8px 16px;border:1px solid var(--color-accent);border-radius:12px;background:transparent;color:var(--color-accent)}
+.resume-home .home-header .support-inline-trigger:hover{background:var(--color-accent-soft);color:var(--color-accent);filter:none}
 
 .home{max-width:calc(var(--home-width) + 2 * var(--home-gutter));margin:0 auto;padding:0 var(--home-gutter)}
 .section-heading{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.025em;color:var(--color-text)}
@@ -209,9 +210,13 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
  html:root[data-theme] #siteHeader .locale-switch button{min-height:34px;padding:0 8px}
  .page-head{padding-top:28px}
  .page-title{font-size:34px;letter-spacing:-.03em}
- .intro{padding-top:28px}
+ .intro{display:flex;flex-direction:column;padding-top:28px}
+ /* Phones: bio and contact links come before the hero so they sit on the first screen. */
+ .intro .hero-grid{order:1;margin-top:16px}
+ .intro .hero-art{order:2;margin-top:28px}
+ /* The support button sits after the footer instead of floating over content. */
+ .resume-home>button.support-floating-trigger.support-compact-trigger[aria-controls="supportDialog"]{position:static;display:flex !important;margin:0 auto max(16px,env(safe-area-inset-bottom))}
  .statement{font-size:36px;letter-spacing:-.03em}
- .hero-grid{margin-top:32px}
  .bio p{font-size:18px}
  .areas{margin-top:40px}
  .areas{padding:20px}
@@ -222,7 +227,7 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
  .pr-row{grid-template-columns:1fr;padding:16px 20px}
  .repo>header{padding:16px 20px}
  .sr-box{padding:20px}
- .home-foot{padding-bottom:calc(48px + var(--control-size-touch))}
+ .home-foot{padding-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){
  html:has(.resume-home){scroll-behavior:auto}
