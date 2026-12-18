@@ -1,6 +1,6 @@
 /* Portfolio pages: Home, Apps and Community share this file and the .resume-home body class.
    Colors, type scale and controls come from tokens.css and site-shell.css; this file places
-   content and sets the sage palette for these pages only (white header, deep sage brand, warm
+   content and sets the blue palette for these pages only (white header, blue #3f57d1 brand, warm
    off-white canvas, white cards and soft pastel tones). Product pages keep tokens.css. */
 
 .resume-home{
@@ -8,11 +8,11 @@
  --home-gutter:56px;
  --home-rule:var(--color-section-divider);
  --header-bg:#ffffff;--header-line:#ebe7e0;
- --card-bg:#ffffff;--card-border:#ebe7e0;--card-hover:#bcd3c3;
- --card-radius:20px;--card-shadow:0 1px 2px rgb(31 42 35 / .04);--card-lift:0 14px 30px -20px rgb(47 74 58 / .45);
- --chip-bg:#f3f7f4;--chip-ink:#3f604b;
- --track-bg:#f4f2ee;--track-active:#ffffff;--track-shadow:0 1px 3px rgb(31 42 35 / .1);
- --brand-strong:#3f604b;
+ --card-bg:#ffffff;--card-border:#ebe7e0;--card-hover:#c4ccf3;
+ --card-radius:20px;--card-shadow:0 1px 2px rgb(29 34 51 / .04);--card-lift:0 14px 30px -20px rgb(50 66 150 / .45);
+ --chip-bg:#f0f2fd;--chip-ink:#3246b2;
+ --track-bg:#f4f2ee;--track-active:#ffffff;--track-shadow:0 1px 3px rgb(29 34 51 / .1);
+ --brand-strong:#3246b2;
  /* Pastel tones: soft fill, matching border and an ink that passes AA on the fill. */
  --tone-rose-bg:#fcf2f2;--tone-rose-line:#f4dada;--tone-rose-ink:#b04a4a;--tone-rose-dot:#d67272;
  --tone-mustard-bg:#fefaea;--tone-mustard-line:#f3e5b5;--tone-mustard-ink:#8f6512;--tone-mustard-dot:#e2b53e;
@@ -25,30 +25,30 @@
 }
 html:root .resume-home{
  --color-canvas:#faf8f5;--color-surface:#faf8f5;--color-surface-raised:#ffffff;--color-surface-subtle:#f4f2ee;
- --color-text:#1f2a23;--color-text-strong:#1f2a23;--color-text-body:#4d5750;--color-text-muted:#4d5750;--color-text-description:#535c55;
+ --color-text:#1d2233;--color-text-strong:#1d2233;--color-text-body:#4b5162;--color-text-muted:#4b5162;--color-text-description:#525868;
  --color-border:#e4e0d8;--color-section-divider:#ebe7e0;--color-border-strong:#cfcac0;
- --color-accent:#4d735b;--color-on-accent:#ffffff;--color-accent-soft:#eaf2ec;
- --color-support:#4d735b;--color-on-support:#ffffff;--color-contact:#4d735b;
+ --color-accent:#3f57d1;--color-on-accent:#ffffff;--color-accent-soft:#eef0fc;
+ --color-support:#3f57d1;--color-on-support:#ffffff;--color-contact:#3f57d1;
  --color-control:var(--color-surface-subtle);--color-control-hover:var(--color-accent-soft);--color-control-active:var(--color-border);
  --site-brand-ink:var(--color-text);--site-brand-accent:var(--color-accent);
 }
 html:root[data-theme="dark"] .resume-home{
- --header-bg:#161d18;--header-line:#26302a;
- --card-bg:#1a211c;--card-border:#2a342d;--card-hover:#466553;
+ --header-bg:#161925;--header-line:#262a39;
+ --card-bg:#1a1d28;--card-border:#2a2f40;--card-hover:#4b5694;
  --card-shadow:none;--card-lift:0 14px 30px -20px rgb(0 0 0 / .7);
- --chip-bg:#223027;--chip-ink:#b9d6c3;
- --track-bg:#202923;--track-active:#2d3a31;--track-shadow:0 1px 3px rgb(0 0 0 / .4);
- --brand-strong:#a6d0b5;
+ --chip-bg:#222846;--chip-ink:#c0c8f5;
+ --track-bg:#212536;--track-active:#2d3247;--track-shadow:0 1px 3px rgb(0 0 0 / .4);
+ --brand-strong:#b6c0f6;
  --tone-rose-bg:#2a1d1d;--tone-rose-line:#4a2e2e;--tone-rose-ink:#f0a8a8;--tone-rose-dot:#e08585;
  --tone-mustard-bg:#29240f;--tone-mustard-line:#4a3f17;--tone-mustard-ink:#ecc970;--tone-mustard-dot:#e2b53e;
  --tone-mint-bg:#16271b;--tone-mint-line:#284631;--tone-mint-ink:#8fdca1;--tone-mint-dot:#5ec269;
  --tone-sky-bg:#172331;--tone-sky-line:#2a3e55;--tone-sky-ink:#9cc7f0;--tone-sky-dot:#6aa3d8;
  --tone-cream-bg:#24221a;--tone-cream-line:#3f3a26;
- --color-canvas:#121713;--color-surface:#121713;--color-surface-raised:#1a211c;--color-surface-subtle:#202923;
- --color-text:#e7ece8;--color-text-strong:#e7ece8;--color-text-body:#b4bfb7;--color-text-muted:#b4bfb7;--color-text-description:#b4bfb7;
- --color-border:#2c3730;--color-section-divider:#26302a;--color-border-strong:#46534a;
- --color-accent:#8cc0a0;--color-on-accent:#102015;--color-accent-soft:#1f2f25;
- --color-support:#8cc0a0;--color-on-support:#102015;--color-contact:#0d110e;
+ --color-canvas:#12141c;--color-surface:#12141c;--color-surface-raised:#1a1d28;--color-surface-subtle:#212536;
+ --color-text:#e6e8f0;--color-text-strong:#e6e8f0;--color-text-body:#b3b8c8;--color-text-muted:#b3b8c8;--color-text-description:#b3b8c8;
+ --color-border:#2c3142;--color-section-divider:#262a39;--color-border-strong:#454b60;
+ --color-accent:#9aa8f2;--color-on-accent:#10153a;--color-accent-soft:#232a4a;
+ --color-support:#9aa8f2;--color-on-support:#10153a;--color-contact:#0d0f16;
  --color-control:var(--color-surface-subtle);--color-control-hover:var(--color-accent-soft);--color-control-active:var(--color-border);
  --site-brand-ink:var(--color-text);--site-brand-accent:var(--color-accent);
 }
@@ -57,7 +57,7 @@ html:has(.resume-home){scroll-behavior:smooth;scroll-padding-top:92px;color-sche
 html[data-theme=dark]:has(.resume-home){color-scheme:dark}
 /* The canvas tokens live on body, so paint the root too or tall windows show white below the footer. */
 html:root:has(.resume-home){background:#faf8f5}
-html:root[data-theme=dark]:has(.resume-home){background:#121713}
+html:root[data-theme=dark]:has(.resume-home){background:#12141c}
 .resume-home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .resume-home .home{flex:1 0 auto;width:100%}
 .resume-home .home-foot{margin-top:auto;width:100%}
@@ -72,7 +72,7 @@ html:root[data-theme=dark]:has(.resume-home){background:#121713}
 .resume-home :is(.fa-solid,.fas,.fa-regular,.far){font-family:"Portfolio Icons"}
 .resume-home :is(.fa-brands,.fab){font-family:"Portfolio Brands"}
 
-/* Header: one white bar on every portfolio page, a sage logo tile and pill-shaped segmented
+/* Header: one white bar on every portfolio page, a blue logo tile and pill-shaped segmented
    controls (the active item sits on white). */
 .resume-home .home-header{position:sticky;top:0;height:76px;background:var(--header-bg);color:var(--color-text);border-bottom:1px solid var(--header-line);-webkit-backdrop-filter:none;backdrop-filter:none}
 .resume-home .home-header .site-shell-inner{max-width:calc(var(--home-width) + 2 * var(--home-gutter));padding-inline:var(--home-gutter);justify-content:flex-start;gap:12px}
@@ -118,7 +118,7 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
 .engage-links a:hover{border-color:var(--color-accent);background:var(--color-accent-soft);color:var(--color-accent)}
 .engage-links a:first-child:hover{background:var(--brand-strong);border-color:var(--brand-strong);color:var(--color-on-accent)}
 .hero-art{margin-top:16px}
-.hero-art div{overflow:hidden;border-radius:28px;background:#4d735b;box-shadow:0 28px 56px -36px rgb(47 74 58 / .6)}
+.hero-art div{overflow:hidden;border-radius:28px;background:#3f57d1;box-shadow:0 28px 56px -36px rgb(50 66 150 / .6)}
 .hero-art :is(img,svg){display:block;width:100%;height:auto}
 .areas{margin-top:32px}
 .areas{padding:28px;border:1px solid var(--card-border);border-radius:var(--card-radius);background:var(--card-bg);box-shadow:var(--card-shadow)}

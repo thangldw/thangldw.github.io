@@ -54,26 +54,28 @@ Family, size, line height, weight, and tracking are independent shared tokens. U
 
 ## Layout
 
-Portfolio pages (Home, `/apps/`, `/community/`): one centered column (1120px content, 56/32/20px gutters) under one white `.site-header` with the sage `t:>` tile, Apps · Community links as a pill-shaped segmented control, an EN/VI/JA/CN switch in the same control style and the theme toggle; the header is static at ≤720px. Home is a hero (headline, bio, availability line, contact buttons, and `js/hero-graph.mjs`: a 1232×480 floating isometric city of five work areas joined by data roads (shaded faces, soft shadows, traffic, a glowing AI core), with numbered markers matched to cards on both sides, built in sequence on load, static under `prefers-reduced-motion` and stacked at ≤900px) followed by "Where I work". `/apps/` is a uniform card grid per group; `/community/` lists one row per PR with Problem and Approach, plus a security-reports placeholder that stays empty until disclosures are public. Section headings are sentence case without eyebrow labels.
+Portfolio pages (Home, `/apps/`, `/community/`): one centered column (1120px content, 56/32/20px gutters) under one white `.site-header` with the blue `t:>` tile, Apps · Community links as a pill-shaped segmented control, an EN/VI/JA/CN switch in the same control style and the theme toggle; the header is static at ≤720px. Home is a hero (headline, bio, availability line, contact buttons, and `js/hero-graph.mjs`: a 1232×480 floating isometric city of five work areas joined by data roads (shaded faces, soft shadows, traffic, a glowing AI core), with numbered markers matched to cards on both sides, built in sequence on load, static under `prefers-reduced-motion` and stacked at ≤900px) followed by "Where I work". `/apps/` is a uniform card grid per group; `/community/` lists one row per PR with Problem and Approach, plus a security-reports placeholder that stays empty until disclosures are public. Section headings are sentence case without eyebrow labels.
 
 The `--space-*` tokens preserve accepted spacing while removing local literals; semantic legacy spacing aliases remain supported. Dimensions that express a layout (column width, breakpoint, or frame maximum) can stay route-specific. Pages with a floating support action must keep the bottom-right safe area clear of essential links. Home (header) places the trigger inline through `#supportSlot` instead, so they have no floating action. There is one trigger: with a `#supportSlot` (Home, product pages, 404 and Japan PR Guide headers) it sits in that slot at full size, and at ≤720px `js/support-dialog.js` turns it into a compact 44px icon button fixed to the bottom-right corner (`.support-compact-trigger`, label kept for assistive tech) with the footer padded clear of it. Pages without a slot keep the legacy floating button. Portfolio subpages, case studies, and product introductions use the opt-in `css/compact-footer.css` layout: a centered signature with the page or app name, the current year, and the English line “thang. crafted with care. stay steadfast, stay free”. Portfolio pages use the same floating support button as Japan PR Guide. Load the shared support stylesheet and script and let the script mount the button directly on the page body.
 
-## Portfolio palette (sage)
+## Portfolio palette (blue)
 
-Home, `/apps/`, `/community/`, 404 and the Japan PR Guide header share the `.resume-home` palette in `css/homepage.css`, which overrides the core roles for those pages only. The look is a deep sage brand on a warm off-white canvas, white cards with large radii, thin warm borders and very light shadows, and soft pastel tones for grouped content.
+Home, `/apps/`, `/community/`, 404 and the Japan PR Guide header share the `.resume-home` palette in `css/homepage.css`, which overrides the core roles for those pages only. The look is a blue `#3f57d1` brand on a warm cream canvas, white cards and tabs with large radii, thin warm borders and very light shadows. Pastel green, amber and red stay reserved as signal colors (ready, caution, risk), so the brand blue never reads as a status. Sister apps that adopt this look should copy these values.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Canvas | `#faf8f5` | `#121713` |
-| Card / raised surface | `#ffffff` | `#1a211c` |
-| Segmented track (`--track-bg`) | `#f4f2ee` | `#202923` |
-| Text / body | `#1f2a23` / `#4d5750` | `#e7ece8` / `#b4bfb7` |
-| Border / card border | `#e4e0d8` / `#ebe7e0` | `#2c3730` / `#2a342d` |
-| Accent, primary buttons, logo tile | `#4d735b` (white text 5.4:1) | `#8cc0a0` (dark text) |
-| Accent hover (`--brand-strong`) | `#3f604b` | `#a6d0b5` |
-| Accent soft (chips, counts) | `#eaf2ec` | `#1f2f25` |
+| Canvas | `#faf8f5` | `#12141c` |
+| Card / raised surface | `#ffffff` | `#1a1d28` |
+| Segmented track (`--track-bg`) / active tab | `#f4f2ee` / `#ffffff` | `#212536` / `#2d3247` |
+| Text / body | `#1d2233` / `#4b5162` | `#e6e8f0` / `#b3b8c8` |
+| Border / card border | `#e4e0d8` / `#ebe7e0` | `#2c3142` / `#2a2f40` |
+| Accent, primary buttons, logo tile, hero banner | `#3f57d1` (white text 6.0:1) | `#9aa8f2` (text `#10153a`, 7.8:1) |
+| Accent hover (`--brand-strong`) | `#3246b2` | `#b6c0f6` |
+| Accent soft (hover fills) / chips | `#eef0fc` / `#f0f2fd` on `#3246b2` ink | `#232a4a` / `#222846` on `#c0c8f5` ink |
+| Card hover border | `#c4ccf3` | `#4b5694` |
+| Banner gradient (hero) | `#3448b8` → `#3f57d1` → `#5367da` | same |
 
-Pastel tones (`--tone-{sky,mustard,rose,mint,cream}-{bg,line,ink,dot}`) give each group a fill, a matching border and an ink that meets WCAG AA on that fill: sky `#f4f9ff`/`#2f6aa3`, mustard `#fefaea`/`#8f6512`, rose `#fcf2f2`/`#b04a4a`, mint `#f0faf3`/`#2e7d46`, cream `#fffdf4`. The "Where I work" areas, app glyphs per catalog group and the security-reports box use them. Cards use `--card-radius` (20px), segmented controls 16px tracks with 12px items, buttons 12–14px. The hero city (`js/hero-graph.mjs`) sits in a 28px sage banner; its marker and card colors follow the same tones.
+Translucent tiles on the blue banner use white at 12–18% alpha with white text. Signal tones (`--tone-{mint,mustard,rose}-{bg,line,ink,dot}`): ready/green `#f0faf3`/`#cdebd6`/`#2e7d46`/`#5ec269`, caution/amber `#fefaea`/`#f3e5b5`/`#8f6512`/`#e2b53e`, risk/red `#fcf2f2`/`#f4dada`/`#b04a4a`/`#d67272`. Neutral groups also use sky `#f4f9ff`/`#2f6aa3` and cream `#fffdf4`. Each ink meets WCAG AA on its fill; dark variants are in `css/homepage.css`. The "Where I work" areas, app glyphs per catalog group and the security-reports box use them. Cards use `--card-radius` (20px), segmented controls 16px tracks with 12px items, buttons 12–14px. The hero city (`js/hero-graph.mjs`) sits in a 28px blue banner; its marker and card colors follow the same tones. The 404 terminal is deep navy `#192144` (dark `#141a33`) with `#cbd1eb` text and `#99a7e6` links.
 
 ## Elevation & Depth
 
