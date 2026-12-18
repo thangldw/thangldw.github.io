@@ -12,7 +12,7 @@ export const projectTranslations = {
   igo: 'Học cờ vây bằng tiếng Việt qua bài học, luyện chiến thuật, chơi và xem lại SGF.',
   kowairo: 'Luyện phát âm tiếng Nhật, tiếng Trung, tiếng Anh cho người Việt: trọng âm cao độ, thanh điệu, nhấn âm và chấm từng âm, phân tích ngay trên máy.',
   bjt: 'Luyện BJT với bài nghe, nghe–đọc, đọc hiểu, lời giải, ôn tập và đề thi thử 80 câu.',
-  thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, có khóa ứng dụng.',
+  thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, nhiều tài khoản, lịch tập trung tắt thông báo và khóa ứng dụng.',
  },
  ja: {
   'japan-pr-guide': '日本の永住ルート、HSPポイント、必要な証明資料を確認できる英越バイリンガルガイド。',
@@ -27,7 +27,7 @@ export const projectTranslations = {
   igo: 'レッスン、戦術練習、対局、SGF棋譜レビューで、ベトナム語で囲碁を学習。',
   kowairo: 'ベトナム語話者向けの日本語・中国語・英語の発音練習アプリ。アクセント、声調、強勢と個々の音を端末上で採点します。',
   bjt: 'BJTの聴解・聴読解・読解を練習。解説、復習、80問の模擬試験に対応。',
-  thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、アプリロック付き。',
+  thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、複数アカウント、通知の集中スケジュール、アプリロックに対応。',
  },
  zh: {
   'japan-pr-guide': '英越双语指南，涵盖日本永住途径、HSP 积分及所需证明材料。',
@@ -42,6 +42,6 @@ export const projectTranslations = {
   igo: '通过课程、战术练习、对局和 SGF 棋谱复盘，用越南语学习围棋。',
   kowairo: '面向越南语使用者的日语、汉语、英语发音练习：音高重音、声调、重音和逐音评分，均在本机分析。',
   bjt: '通过听力、听读和阅读练习备考 BJT，提供解析、复习和 80 题模拟考试。',
-  thrum: '适用于 macOS、Windows 和 Linux 的 Facebook Messenger 桌面应用：没有动态消息，支持应用锁。',
+  thrum: '适用于 macOS、Windows 和 Linux 的 Facebook Messenger 桌面应用：没有动态消息，支持多账户、通知专注时间表和应用锁。',
  }
 };
