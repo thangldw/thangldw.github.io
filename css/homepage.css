@@ -56,8 +56,8 @@ html:root[data-theme="dark"] .resume-home{
 html:has(.resume-home){scroll-behavior:smooth;scroll-padding-top:92px;color-scheme:light}
 html[data-theme=dark]:has(.resume-home){color-scheme:dark}
 /* The canvas tokens live on body, so paint the root too or tall windows show white below the footer. */
-html:root:has(.resume-home){background:#faf8f5}
-html:root[data-theme=dark]:has(.resume-home){background:#12141c}
+html:root:has(.resume-home){background:#faf8f5;--color-scrollbar:#8a90a6}
+html:root[data-theme=dark]:has(.resume-home){background:#12141c;--color-scrollbar:#6b7290}
 .resume-home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .resume-home .home{flex:1 0 auto;width:100%}
 .resume-home .home-foot{margin-top:auto;width:100%}
