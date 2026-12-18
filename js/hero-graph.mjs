@@ -12,6 +12,8 @@ const R2 = Math.SQRT2;
 const figure = document.getElementById('heroArt');
 const frame = figure?.querySelector('div');
 const COLORS = ['#6aa3d8', '#d67272', '#d8a73a', '#4656a0', '#4fae5c'];
+// Number ink on each marker colour: dark where white would fall below 4.5:1 (WCAG AA).
+const INK = ['#1d2233', '#1d2233', '#1d2233', '#fff', '#1d2233'];
 // done (0), now (1) or next (2), shown as a status pill on each card
 const ERA = [0, 0, 1, 1, 2];
 const ERA_PILL = [['#eef0fc', '#3246b2'], ['#fdf3d6', '#7d570c'], ['#e8f1fb', '#2f6aa3']];
@@ -495,7 +497,7 @@ function build(layout) {
   el('circle', { cx: f(mx), cy: f(my0), r: 2.6, fill: '#fff' }, d.marker);
   d.ring = el('circle', { cx: f(mx), cy: f(my), r: 12, fill: 'none', stroke: COLORS[i], 'stroke-width': 2, opacity: 0 }, markers);
   el('circle', { cx: f(mx), cy: f(my), r: 12, fill: COLORS[i], stroke: '#fff', 'stroke-width': 2.5 }, d.marker);
-  el('text', { x: f(mx), y: f(my + 4.5), fill: '#fff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.marker).textContent = String(i + 1);
+  el('text', { x: f(mx), y: f(my + 4.5), fill: INK[i], 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.marker).textContent = String(i + 1);
   const [cardX, cardY] = layout.cards[i];
   if (layout.leaders) {
    const right = cardX > ox;
@@ -508,7 +510,7 @@ function build(layout) {
   el('rect', { x: cardX, y: cardY, width: card.w, height: card.h, rx: 12, fill: '#fff' }, d.cardNode);
   el('rect', { x: cardX, y: cardY + 14, width: 4, height: card.h - 28, rx: 2, fill: COLORS[i] }, d.cardNode);
   el('circle', { cx: cardX + 26, cy: cardY + card.h / 2, r: 12, fill: COLORS[i] }, d.cardNode);
-  el('text', { x: cardX + 26, y: cardY + card.h / 2 + 4.5, fill: '#fff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.cardNode).textContent = String(i + 1);
+  el('text', { x: cardX + 26, y: cardY + card.h / 2 + 4.5, fill: INK[i], 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.cardNode).textContent = String(i + 1);
   d.pill = el('rect', { x: cardX + 46, y: cardY + 9, width: 40, height: 16, rx: 8, fill: ERA_PILL[ERA[i]][0] }, d.cardNode);
   d.era = el('text', { x: cardX + 53, y: cardY + 20.5, fill: ERA_PILL[ERA[i]][1], 'font-size': 9.5, 'font-weight': 800, 'letter-spacing': '.08em' }, d.cardNode);
   d.title = el('text', { x: cardX + 47, y: cardY + 43, fill: '#1d2233', 'font-size': card.title, 'font-weight': 700 }, d.cardNode);
@@ -589,32 +591,40 @@ function animate(scene) {
 }
 
 if (figure && frame) {
- try {
-  const compact = matchMedia('(max-width: 900px)').matches;
-  const layout = compact ? LAYOUTS.compact : LAYOUTS.wide;
-  const scene = build(layout);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  frame.replaceChildren(scene.svg);
-  if (!still && typeof scene.svg.animate === 'function') animate(scene);
-  // Shrink a line that would overflow its card (long translations) instead of letting it spill.
-  const fit = (node, size) => {
-   node.setAttribute('font-size', size);
-   const room = layout.card.w - 58;
-   for (let s = size; s > 9 && node.getComputedTextLength() > room; s -= .5) node.setAttribute('font-size', s - .5);
-  };
-  const setText = copy => {
-   scene.svg.setAttribute('aria-label', copy.heroAlt);
-   scene.districts.forEach((d, i) => {
-    d.title.textContent = copy.heroCallouts[i][0]; d.sub.textContent = copy.heroCallouts[i][1];
-    d.era.textContent = copy.heroEras[ERA[i]].toUpperCase();
-    d.pill.setAttribute('width', f(d.era.getComputedTextLength() + 14));
-    fit(d.title, layout.card.title); fit(d.sub, layout.card.sub);
-   });
-  };
-  const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
-  setText(locales[lang] || locales.en);
-  document.addEventListener('homelocale', e => setText(e.detail.copy));
- } catch (error) {
-  console.warn('Hero unavailable; keeping the static image.', error);
- }
+ const narrow = matchMedia('(max-width: 900px)');
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
+ let copy = locales[lang] || locales.en;
+ let setText = () => {};
+ // Build for the current width; crossing the breakpoint (window resize, rotation) rebuilds the scene.
+ const render = () => {
+  try {
+   const layout = narrow.matches ? LAYOUTS.compact : LAYOUTS.wide;
+   const scene = build(layout);
+   frame.replaceChildren(scene.svg);
+   if (!still && typeof scene.svg.animate === 'function') animate(scene);
+   // Shrink a line that would overflow its card (long translations) instead of letting it spill.
+   const fit = (node, size) => {
+    node.setAttribute('font-size', size);
+    const room = layout.card.w - 58;
+    for (let s = size; s > 9 && node.getComputedTextLength() > room; s -= .5) node.setAttribute('font-size', s - .5);
+   };
+   setText = next => {
+    copy = next;
+    scene.svg.setAttribute('aria-label', copy.heroAlt);
+    scene.districts.forEach((d, i) => {
+     d.title.textContent = copy.heroCallouts[i][0]; d.sub.textContent = copy.heroCallouts[i][1];
+     d.era.textContent = copy.heroEras[ERA[i]].toUpperCase();
+     d.pill.setAttribute('width', f(d.era.getComputedTextLength() + 14));
+     fit(d.title, layout.card.title); fit(d.sub, layout.card.sub);
+    });
+   };
+   setText(copy);
+  } catch (error) {
+   console.warn('Hero unavailable; keeping the static image.', error);
+  }
+ };
+ render();
+ narrow.addEventListener('change', render);
+ document.addEventListener('homelocale', e => setText(e.detail.copy));
 }
