@@ -47,6 +47,10 @@ const steps = [
   ["Application plan", "Your next steps"],
 ];
 
+// Phone step columns are narrower than the longest words; soft hyphens let them break at a syllable, never mid-letter.
+const softHyphens = { Calculate: "Calcu\u00ADlate", historical: "histor\u00ADical", requirements: "require\u00ADments", Application: "Appli\u00ADcation" };
+const breakableLabel = (label) => label.split(" ").map((word) => softHyphens[word] ?? word).join(" ");
+
 const warningCopy = {
   innovationDependency: "The supported-SME addition requires a qualifying employer innovation-support claim.",
   jicaOverlap: "JICA training that used Japanese university or graduate-school classes cannot be combined with Japanese-university graduation points.",
@@ -101,7 +105,7 @@ export function StepProgress({ currentStep, onNavigate }) {
         return (
           <button className={state} disabled={step > currentStep} key={label} onClick={() => onNavigate?.(step)} type="button">
             <span>{state === "complete" ? <Check size={15} weight="bold" /> : step}</span>
-            <span><strong>{label}</strong><small>{helper}</small></span>
+            <span><strong>{breakableLabel(label)}</strong><small>{helper}</small></span>
           </button>
         );
       })}

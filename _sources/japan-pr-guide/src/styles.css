@@ -433,7 +433,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { 
  .workflow-steps { gap:0; padding:var(--space-8) 0; }
  .workflow-steps small,.workflow-steps button::before { display: none; }
  .workflow-steps button { padding:var(--space-6); }
- .workflow-steps strong { font-size: var(--text-caption); overflow-wrap: anywhere; }
+ /* Narrow step columns: long words break at the soft hyphens in the labels ("require-ments"), not at any letter. */
+ .workflow-steps strong { font-size: var(--text-caption); overflow-wrap: break-word; }
  .score-inspector-inner { grid-template-columns: 1fr 1fr; }
  .score-inspector .primary-button { grid-column: 1 / -1; grid-row: 3; }
  .activity-grid { grid-template-columns: 1fr; }
