@@ -51,7 +51,7 @@ always gets a new URL.
 
 ```sh
 node scripts/sync-shell.mjs          # write changes
-node scripts/sync-shell.mjs --check  # fail if anything would change (used by npm test and CI)
+node scripts/sync-shell.mjs --check  # fail if anything would change (used by npm test)
 ```
 
 Run it after editing `shared/shell.mjs`, any file under `css/` or `js/`, or after rebuilding the Japan PR Guide.
@@ -67,7 +67,7 @@ npm test
 
 `npm test` runs `tests/site.test.mjs`: shell and version sync, local `href`/`src` resolution, sitemap entries,
 detection of unreferenced CSS/JS, CSP compliance (no inline styles or scripts), catalog schema and the 404 suggestions.
-`.github/workflows/check.yml` runs the same command on every push and pull request to `master`.
+There is no hosted CI, so run it before every push.
 Before pushing, also open Home, Apps, Community and any changed route in light and dark themes and at mobile width.
 
 `npm run check-links` asks every external link in `js/projects-data.json` whether it still answers and exits 1 on
