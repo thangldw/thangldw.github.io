@@ -76,6 +76,7 @@
 /* Ko-fi opens as a link everywhere; on phones the QR is hidden because a page cannot scan itself. */
 .support-dialog .support-kofi-link { display: flex; align-items: center; justify-content: center; width: 212px; max-width: 100%; min-height: 44px; margin: 8px auto 0; padding: 8px 16px; border-radius: var(--radius-control); background: var(--color-support); color: var(--color-on-support); font: 700 14px/1.2 var(--font-ui, Inter, system-ui, sans-serif); text-align: center; text-decoration: none; }
 .support-dialog .support-kofi-link:hover { filter: brightness(1.06); }
+.support-dialog .support-bank-note { margin: 8px 0 0; color: var(--color-text-body); font-size: 12px; line-height: 1.4; text-align: center; }
 .support-dialog .support-save-qr { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0 auto; color: var(--color-accent); font: 500 13px/1.5 var(--font-ui, Inter, system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; }
 .support-dialog-kicker { margin: 0 0 4px; color: var(--color-accent); font-size: 13px; font-weight: 600; }
 .support-dialog .support-mute { display: block; min-height: 44px; margin: 4px auto 0; padding: 4px 8px; border: 0; background: transparent; color: var(--color-text-body); font: 500 12px/1.5 var(--font-ui, Inter, system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

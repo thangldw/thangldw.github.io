@@ -92,8 +92,8 @@ Home, Apps and Community support EN, VI, JA and ZH through `js/site-locale.mjs`,
 
 ## Support dialog
 
-`js/support-dialog.js` and `css/support-dialog.css` provide one shared dialog with a Ko-fi QR and link (global) and a ShopeePay QR
-(Vietnam). Pages with `<div id="supportSlot">` in the header get an inline trigger; on narrow screens it becomes a compact
+`js/support-dialog.js` and `css/support-dialog.css` provide one shared dialog with a Ko-fi QR and link (global) and a VietQR bank-transfer QR
+(Vietnam; any Vietnamese banking app or ShopeePay scans it, and it can be saved). Pages with `<div id="supportSlot">` in the header get an inline trigger; on narrow screens it becomes a compact
 icon button. Pages without a slot get a floating button. Payment destinations must not change without the owner's approval.
 On phones the Ko-fi QR is hidden and only the Ko-fi button shows, because a page cannot scan its own QR.
 

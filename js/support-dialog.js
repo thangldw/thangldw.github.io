@@ -65,8 +65,9 @@
           '</section>' +
           '<article class="support-option support-bank">' +
             '<h3>Vietnam</h3>' +
-            '<figure><img src="/assets/support-shopeepay.jpg" width="1096" height="1096" alt="ShopeePay QR for voluntary support"></figure>' +
-            '<a class="support-save-qr" href="/assets/support-shopeepay.jpg" download="thangldw-support-shopeepay.jpg" data-support-channel="vn_qr_save">Save QR image</a>' +
+            '<figure><img src="/assets/support-shopeepay.jpg" width="1096" height="1096" alt="VietQR bank transfer QR for voluntary support"></figure>' +
+            '<p class="support-bank-note">Scan with any Vietnamese banking app or ShopeePay.</p>' +
+            '<a class="support-save-qr" href="/assets/support-shopeepay.jpg" download="thangldw-support-vietqr.jpg" data-support-channel="vn_qr_save">Save QR image</a>' +
           '</article>' +
         '</div>' +
         '<button class="support-mute" id="supportMute" type="button" hidden>Don’t remind me</button>' +
@@ -90,7 +91,8 @@
         intro: 'Help cover AI credits and hosting so I can keep improving these free apps.',
         close: 'Close support options', global: 'Global', vietnam: 'Vietnam',
         international: 'International support options', kofi: 'QR code to support Thang Luu on Ko-fi',
-        shopee: 'ShopeePay QR for voluntary support', kofiLink: 'Support on Ko-fi', saveQr: 'Save QR image',
+        shopee: 'VietQR bank transfer QR for voluntary support', kofiLink: 'Support on Ko-fi', saveQr: 'Save QR image',
+        bankNote: 'Scan with any Vietnamese banking app or ShopeePay.',
         kicker: 'Nice work!', mute: 'Don’t remind me'
       },
       vi: {
@@ -98,7 +100,8 @@
         intro: 'Góp phần trang trải chi phí AI và hosting để tôi tiếp tục cải thiện các ứng dụng miễn phí này.',
         close: 'Đóng hộp hỗ trợ', global: 'Quốc tế', vietnam: 'Việt Nam',
         international: 'Các cách hỗ trợ quốc tế', kofi: 'Mã QR ủng hộ Thang Luu qua Ko-fi',
-        shopee: 'Mã QR ShopeePay để ủng hộ tự nguyện', kofiLink: 'Ủng hộ qua Ko-fi', saveQr: 'Lưu ảnh QR',
+        shopee: 'Mã VietQR chuyển khoản để ủng hộ tự nguyện', kofiLink: 'Ủng hộ qua Ko-fi', saveQr: 'Lưu ảnh QR',
+        bankNote: 'Quét bằng app ngân hàng bất kỳ hoặc ShopeePay.',
         kicker: 'Làm tốt lắm!', mute: 'Không nhắc lại'
       },
       ja: {
@@ -106,7 +109,8 @@
         intro: '無料アプリの改善を続けるため、AIの利用料やサーバー費用へのご支援をお願いします。',
         close: '支援方法を閉じる', global: '海外から', vietnam: 'ベトナム国内',
         international: '海外からの支援方法', kofi: 'Ko-fiでThang Luuを支援するQRコード',
-        shopee: '任意の支援用ShopeePay QRコード', kofiLink: 'Ko-fiで応援する', saveQr: 'QR画像を保存',
+        shopee: '任意の支援用VietQR（銀行振込）コード', kofiLink: 'Ko-fiで応援する', saveQr: 'QR画像を保存',
+        bankNote: 'ベトナムの銀行アプリまたはShopeePayで読み取れます。',
         kicker: 'お疲れさまでした！', mute: '今後表示しない'
       },
       zh: {
@@ -114,7 +118,8 @@
         intro: '帮助分担 AI 和服务器费用，让我能继续改进这些免费应用。',
         close: '关闭支持选项', global: '国际', vietnam: '越南',
         international: '国际支持方式', kofi: '通过 Ko-fi 支持 Thang Luu 的二维码',
-        shopee: '用于自愿支持的 ShopeePay 二维码', kofiLink: '在 Ko-fi 上支持', saveQr: '保存二维码图片',
+        shopee: '用于自愿支持的 VietQR 转账二维码', kofiLink: '在 Ko-fi 上支持', saveQr: '保存二维码图片',
+        bankNote: '可用任意越南银行 App 或 ShopeePay 扫码。',
         kicker: '做得好！', mute: '不再提醒'
       }
     };
@@ -142,6 +147,7 @@
       dialog.querySelector('.support-bank img').alt = copy.shopee;
       dialog.querySelector('.support-kofi-link').textContent = copy.kofiLink;
       dialog.querySelector('.support-save-qr').textContent = copy.saveQr;
+      dialog.querySelector('.support-bank-note').textContent = copy.bankNote;
     }
     new MutationObserver(syncSupportLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 

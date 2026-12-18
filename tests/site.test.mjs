@@ -117,3 +117,10 @@ test('sitemap lists every app served on this host', () => {
     if (url.startsWith('https://thangldw.github.io/')) assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${id}: ${url} missing from sitemap.xml`);
   }
 });
+
+test('support dialog says the Vietnam QR works in any banking app, in every language', () => {
+  const js = readFileSync(join(root, 'js/support-dialog.js'), 'utf8');
+  assert.match(js, /class="support-bank-note"/);
+  assert.equal(js.match(/\bbankNote: '/g)?.length, 4);
+  assert.match(js, /class="support-link support-kofi-link" href="' \+ KOFI_URL \+ '"/);
+});
