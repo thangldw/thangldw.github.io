@@ -11,10 +11,10 @@ const C = Math.cos(Math.PI / 6);
 const R2 = Math.SQRT2;
 const figure = document.getElementById('heroArt');
 const frame = figure?.querySelector('div');
-const COLORS = ['#38bdf8', '#a78bfa', '#f59e0b', '#60a5fa', '#22c55e'];
+const COLORS = ['#6aa3d8', '#d67272', '#d8a73a', '#5d896d', '#4fae5c'];
 // done (0), now (1) or next (2), shown as a status pill on each card
 const ERA = [0, 0, 1, 1, 2];
-const ERA_PILL = [['#e0ecff', '#1d4ed8'], ['#dbe4ff', '#1e3a8a'], ['#dcfce7', '#15803d']];
+const ERA_PILL = [['#eaf2ec', '#3f604b'], ['#fdf3d6', '#7d570c'], ['#e8f1fb', '#2f6aa3']];
 const DISTRICTS = [[-4, -4], [-4, 4], [0, 0], [4, -4], [4, 4]];
 const LAYOUTS = {
  wide: {
@@ -56,18 +56,18 @@ function build(layout) {
  const defs = el('defs', {}, svg);
  const linear = (id, stops, x2 = 1, y2 = 1) => { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c, a = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); };
  const radial = (id, stops) => { const g = el('radialGradient', { id, cx: .5, cy: .5, r: .5 }, defs); stops.forEach(([o, c, a = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); };
- linear('hg-bg', [[0, '#0a1630'], [.55, '#102a5c'], [1, '#1d3f86']]);
+ linear('hg-bg', [[0, '#3f6350'], [.55, '#4d735b'], [1, '#5f8b6e']]);
  linear('hg-shine', [[0, '#fff', .32], [.6, '#fff', .06], [1, '#fff', 0]]);
  linear('hg-shade', [[0, '#000', 0], [1, '#000', .28]], 0, 1);
  linear('hg-cyl', [[0, '#fff', .25], [.45, '#fff', 0], [1, '#000', .32]], 1, 0);
  linear('hg-holo', [[0, '#7dd3fc', .35], [1, '#7dd3fc', .05]], 0, 1);
  linear('hg-holo-g', [[0, '#5fe0a8', .35], [1, '#5fe0a8', .05]], 0, 1);
- linear('hg-beam', [[0, '#c4b5fd', 0], [1, '#c4b5fd', .55]], 0, 1);
+ linear('hg-beam', [[0, '#fde68a', 0], [1, '#fde68a', .55]], 0, 1);
  linear('hg-smoke', [[0, '#e2e8f0', .7], [1, '#e2e8f0', 0]], 0, 1);
- radial('hg-glow', [[0, '#3b6bef', .5], [1, '#3b6bef', 0]]);
- radial('hg-under', [[0, '#60a5fa', .45], [1, '#60a5fa', 0]]);
+ radial('hg-glow', [[0, '#d7ecd9', .35], [1, '#d7ecd9', 0]]);
+ radial('hg-under', [[0, '#bfe3cb', .35], [1, '#bfe3cb', 0]]);
  radial('hg-next', [[0, '#22c55e', .45], [1, '#22c55e', 0]]);
- radial('hg-orb', [[0, '#ffffff'], [.35, '#f5f3ff'], [.75, '#a78bfa'], [1, '#7c3aed']]);
+ radial('hg-orb', [[0, '#ffffff'], [.35, '#fffbeb'], [.75, '#f0c55a'], [1, '#c48f1e']]);
  radial('hg-lamp', [[0, '#fde68a', .9], [1, '#fde68a', 0]]);
  const blur = el('filter', { id: 'hg-blur', x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs);
  el('feGaussianBlur', { stdDeviation: 3 * k }, blur);
@@ -75,7 +75,7 @@ function build(layout) {
  el('feGaussianBlur', { stdDeviation: 3.5 * k, result: 'b' }, glowF);
  const merge = el('feMerge', {}, glowF); el('feMergeNode', { in: 'b' }, merge); el('feMergeNode', { in: 'SourceGraphic' }, merge);
  const drop = el('filter', { id: 'hg-drop', x: '-20%', y: '-20%', width: '140%', height: '160%' }, defs);
- el('feDropShadow', { dx: 0, dy: 3, stdDeviation: 4, 'flood-color': '#020617', 'flood-opacity': .45 }, drop);
+ el('feDropShadow', { dx: 0, dy: 3, stdDeviation: 4, 'flood-color': '#1b2d22', 'flood-opacity': .35 }, drop);
  const dots = el('pattern', { id: 'hg-dots', width: 22, height: 22, patternUnits: 'userSpaceOnUse' }, defs);
  el('circle', { cx: 2, cy: 2, r: 1.1, fill: '#fff', opacity: .08 }, dots);
 
@@ -87,7 +87,7 @@ function build(layout) {
  const sky = el('g', {}, svg);
  for (let i = 0; i < 46; i++) {
   const sx = rnd() * w, sy = rnd() * h, r = (.6 + rnd() * 1.4) * k;
-  sparkles.push(el('circle', { cx: f(sx), cy: f(sy), r: f(r), fill: rnd() > .8 ? '#a5f3fc' : '#fff', opacity: f(.15 + rnd() * .45) }, sky));
+  sparkles.push(el('circle', { cx: f(sx), cy: f(sy), r: f(r), fill: rnd() > .8 ? '#fdf3c4' : '#fff', opacity: f(.15 + rnd() * .45) }, sky));
  }
  const meteors = [0, 1].map(() => el('line', { x1: 0, y1: 0, x2: f(-46 * k), y2: f(-20 * k), stroke: '#e0f2fe', 'stroke-width': 1.6, 'stroke-linecap': 'round', opacity: 0 }, svg));
  const leaderLayer = el('g', {}, svg);
@@ -127,7 +127,7 @@ function build(layout) {
   const shadow = (parent, x, y, bw, bd, bh, z = .2) => {
    const s = bh * .55, foot = [[x, y], [x + bw, y], [x + bw, y + bd], [x, y + bd]];
    const pts2 = [...foot, ...foot.map(([a, b]) => [a + s, b - s * .35])].map(([a, b]) => L(a, b, z));
-   return el('polygon', { points: hull(pts2).map(p => p.map(f).join(',')).join(' '), fill: '#020617', opacity: .4, filter: 'url(#hg-blur)' }, parent);
+   return el('polygon', { points: hull(pts2).map(p => p.map(f).join(',')).join(' '), fill: '#1b2d22', opacity: .4, filter: 'url(#hg-blur)' }, parent);
   };
   const windows = (parent, x, y, z, bw, bd, rows, cols, lit = '#fef9c3') => {
    const g = el('g', {}, parent);
@@ -137,9 +137,9 @@ function build(layout) {
     const zz = z + .25 + r2 * (rowH + .14);
     const on = rnd() > .25;
     const a = x + gap + c2 * (.22 + gap), b = y + gapD + c2 * (.22 + gapD);
-    const pane = poly([[a, y + bd + .01, zz + rowH], [a + .22, y + bd + .01, zz + rowH], [a + .22, y + bd + .01, zz], [a, y + bd + .01, zz]], on ? lit : '#334a6e', g, { opacity: on ? .95 : .7 });
+    const pane = poly([[a, y + bd + .01, zz + rowH], [a + .22, y + bd + .01, zz + rowH], [a + .22, y + bd + .01, zz], [a, y + bd + .01, zz]], on ? lit : '#3d5a48', g, { opacity: on ? .95 : .7 });
     if (on) g.lit.push(pane);
-    poly([[x + bw + .01, b, zz + rowH], [x + bw + .01, b + .22, zz + rowH], [x + bw + .01, b + .22, zz], [x + bw + .01, b, zz]], on ? '#dbeafe' : '#26385a', g, { opacity: on ? .75 : .7 });
+    poly([[x + bw + .01, b, zz + rowH], [x + bw + .01, b + .22, zz + rowH], [x + bw + .01, b + .22, zz], [x + bw + .01, b, zz]], on ? '#eef6e8' : '#30493a', g, { opacity: on ? .75 : .7 });
    }
    return g;
   };
@@ -157,14 +157,14 @@ function build(layout) {
  const ground = el('g', {}, svg);
  const [ux, uy] = P(0, 0, -2.2);
  el('ellipse', { cx: ux, cy: uy, rx: 10 * C * S, ry: 3.2 * S, fill: 'url(#hg-under)', filter: 'url(#hg-blur)' }, ground);
- G.box(ground, -5.5, -5.5, -1.25, 11, 11, .8, '#13264d', '#0c1a38', '#091430');
- G.box(ground, -6, -6, -.45, 12, 12, .45, '#182f5e', '#13285a', '#0d1f47');
+ G.box(ground, -5.5, -5.5, -1.25, 11, 11, .8, '#2a4536', '#213a2d', '#1a3125');
+ G.box(ground, -6, -6, -.45, 12, 12, .45, '#355643', '#2d4c3a', '#243f30');
  const tiles = el('g', { opacity: .55 }, ground);
  for (let i = -5; i <= 5; i++) {
-  G.seg(tiles, [i, -6, .002], [i, 6, .002], { stroke: '#2c4a86', 'stroke-width': .5 });
-  G.seg(tiles, [-6, i, .002], [6, i, .002], { stroke: '#2c4a86', 'stroke-width': .5 });
+  G.seg(tiles, [i, -6, .002], [i, 6, .002], { stroke: '#4b7a5e', 'stroke-width': .5 });
+  G.seg(tiles, [-6, i, .002], [6, i, .002], { stroke: '#4b7a5e', 'stroke-width': .5 });
  }
- G.poly([[-6, -6], [6, -6], [6, 6], [-6, 6]], 'none', ground, { stroke: '#7dd3fc', 'stroke-opacity': .9, 'stroke-width': 1.6, filter: 'url(#hg-gl)' });
+ G.poly([[-6, -6], [6, -6], [6, 6], [-6, 6]], 'none', ground, { stroke: '#d4ecd9', 'stroke-opacity': .9, 'stroke-width': 1.6, filter: 'url(#hg-gl)' });
 
  // Roads: a ring through the four edge cells plus spokes into the core, each running the way
  // data flows, from the data platform at the back toward the factory at the front.
@@ -180,7 +180,7 @@ function build(layout) {
   const [ea, eb] = vert ? [[a[0], a[1] - (i < 4 ? ext : 0)], [b[0], b[1] + (i < 4 ? ext : 0)]] : [[a[0] - (i < 4 ? ext : 0), a[1]], [b[0] + (i < 4 ? ext : 0), b[1]]];
   const quad = vert ? [[ea[0] - hw, ea[1]], [ea[0] + hw, ea[1]], [eb[0] + hw, eb[1]], [eb[0] - hw, eb[1]]]
    : [[ea[0], ea[1] - hw], [eb[0], eb[1] - hw], [eb[0], eb[1] + hw], [ea[0], ea[1] + hw]];
-  G.poly(quad.map(([x, y]) => [x, y, .006]), '#0b1630', roads, { stroke: '#4b6aa8', 'stroke-opacity': .6, 'stroke-width': .8 });
+  G.poly(quad.map(([x, y]) => [x, y, .006]), '#22392b', roads, { stroke: '#7ba48a', 'stroke-opacity': .6, 'stroke-width': .8 });
   const lane = G.seg(roads, [...a, .012], [...b, .012], { stroke: i >= 6 ? '#5fe0a8' : '#fde68a', 'stroke-width': 1.3 * k, 'stroke-dasharray': `${4 * k} ${5 * k}`, opacity: .75 });
   traffic.push({ lane });
  });
@@ -200,8 +200,8 @@ function build(layout) {
   vehicles.push({ node: car, dx: v[0] - u[0], dy: v[1] - u[1], i });
  });
 
- const slab = ['#2b4fb5', '#1f3fa0', '#16307f'];
- const blue = ['#c7d7ff', '#3b6bef', '#2447b8'];
+ const slab = ['#5d896d', '#4f7a60', '#426b53'];
+ const blue = ['#d6e6f7', '#6aa3d8', '#4f86bd'];
  const idleAll = [];
 
  // street lamps and greenery in the edge cells, plus a cloud over the back-right one
@@ -228,18 +228,18 @@ function build(layout) {
    // server racks beside the pipeline road
    [[-1.65, -1.65], [.95, 1.0]].forEach(([x, y]) => {
     D.shadow(g, x, y, .7, .55, .95, 0);
-    D.box(g, x, y, 0, .7, .55, .95, '#c7d7ff', '#334a6e', '#1f2f50');
+    D.box(g, x, y, 0, .7, .55, .95, '#d6e6f7', '#3d5a48', '#2a4034');
     for (let r2 = 0; r2 < 4; r2++) D.seg(g, [x + .1, y + .56, .18 + r2 * .2], [x + .6, y + .56, .18 + r2 * .2], { stroke: r2 % 2 ? '#22c55e' : '#38bdf8', 'stroke-width': 1.4 * k });
    });
    tree(1.3, -1.3); tree(-1.3, 1.35, .85); lamp(.65, -.65); lamp(-.65, .65);
   } else if (cx === 0 && cy === -4) {
    tree(-1.35, 1.3, .9); tree(1.3, 1.3); lamp(-.65, -.65); lamp(.65, .65);
    D.shadow(g, -1.7, -1.7, .7, .7, .5, 0);
-   D.box(g, -1.7, -1.7, 0, .7, .7, .5, '#c7d7ff', '#3b6bef', '#2447b8');
+   D.box(g, -1.7, -1.7, 0, .7, .7, .5, ...blue);
    const [cl, ct] = D.L(-.9, -.2, 2.5);
    const cloud = el('g', { filter: 'url(#hg-drop)' }, g);
    [[0, 0, 12], [13, -7, 14], [27, -1, 11], [14, 3, 11], [-10, 3, 8], [37, 4, 7]].forEach(([dx, dy, r]) => el('circle', { cx: f(cl + dx * k), cy: f(ct + dy * k), r: f(r * k), fill: '#eef4ff' }, cloud));
-   el('text', { x: f(cl + 13 * k), y: f(ct + 4 * k), fill: '#2447b8', 'font-size': f(9 * k), 'font-weight': 800, 'text-anchor': 'middle' }, cloud).textContent = 'GCP';
+   el('text', { x: f(cl + 13 * k), y: f(ct + 4 * k), fill: '#4f86bd', 'font-size': f(9 * k), 'font-weight': 800, 'text-anchor': 'middle' }, cloud).textContent = 'GCP';
    const rain = el('g', {}, g);
    for (let q = 0; q < 3; q++) { const [a1, b1] = [cl + (4 + q * 10) * k, ct + 14 * k]; el('line', { x1: f(a1), y1: f(b1), x2: f(a1), y2: f(b1 + 26 * k), stroke: '#7dd3fc', 'stroke-width': 1.6 * k, 'stroke-dasharray': `${3 * k} ${5 * k}`, opacity: .8 }, rain); }
    idleAll.push({ node: cloud, bob: true }, { node: rain, flowDown: true, list: [...rain.children] });
@@ -258,7 +258,7 @@ function build(layout) {
   const rise = [], dropN = [], pop = [], idle = [];
   let hot;
   if (index === 4) { const [hx, hy] = L(0, 0); el('ellipse', { cx: hx, cy: hy, rx: 130 * k, ry: 78 * k, fill: 'url(#hg-next)' }, g); }
-  const pad = index === 4 ? ['#1d6b52', '#165c45', '#0f4733'] : slab;
+  const pad = index === 4 ? ['#4f8a5f', '#43784f', '#376642'] : slab;
   rise.push(box(g, -1.9, -1.9, 0, 3.8, 3.8, .2, ...pad, index === 4 ? { stroke: '#5fe0a8', 'stroke-width': .9, 'stroke-dasharray': '4 4' } : {}));
   if (index === 0) {
    // Data platforms: a lake, warehouses, an ETL plant and pipelines, with a live dashboard
@@ -293,16 +293,16 @@ function build(layout) {
    // Software engineering: a dev studio, an editor wall, CI checks and shipped containers
    shadow(g, -1.75, -1.75, 1.5, 1.3, 1.4);
    const studio = el('g', {}, g);
-   box(studio, -1.75, -1.75, .2, 1.5, 1.3, 1.4, '#ede9fe', '#8b5cf6', '#6d28d9');
-   windows(studio, -1.75, -1.75, .2, 1.5, 1.3, 2, 3, '#f5f3ff');
+   box(studio, -1.75, -1.75, .2, 1.5, 1.3, 1.4, '#fbe3e3', '#d67272', '#b04a4a');
+   windows(studio, -1.75, -1.75, .2, 1.5, 1.3, 2, 3, '#fff5f5');
    box(studio, -1.55, -1.55, 1.6, .5, .4, .25, '#e2e8f0', '#94a3b8', '#64748b');
    rise.push(studio);
    // editor wall: a thin standing screen facing left with code lines
    shadow(g, .05, -1.65, 1.7, .14, 1.5);
    const wall = el('g', {}, g);
-   box(wall, .05, -1.65, .2, 1.7, .14, 1.5, '#c9d6f2', '#0f1b33', '#7c8fb8');
+   box(wall, .05, -1.65, .2, 1.7, .14, 1.5, '#dfe9e2', '#1c2b22', '#8aa294');
    const face = -1.65 + .14 + .012;
-   [[.35, .9, '#a78bfa'], [.55, 1.3, '#e2e8f0'], [.75, .7, '#38bdf8'], [.95, 1.45, '#e2e8f0'], [1.15, 1.0, '#f59e0b'], [1.35, .55, '#e2e8f0']].forEach(([z, len], q, arr) => {
+   [[.35, .9, '#d67272'], [.55, 1.3, '#e2e8f0'], [.75, .7, '#38bdf8'], [.95, 1.45, '#e2e8f0'], [1.15, 1.0, '#f59e0b'], [1.35, .55, '#e2e8f0']].forEach(([z, len], q, arr) => {
     const x0 = .18 + (q % 3 === 1 ? .2 : 0);
     idle.push({ type: true, q, node: seg(wall, [x0, face, z + .2], [x0 + len * .9, face, z + .2], { stroke: arr[q][2], 'stroke-width': 2.2 * k, opacity: .95, pathLength: 1 }) });
    });
@@ -328,13 +328,13 @@ function build(layout) {
    hot = L(.9, -1.6, 1.85);
   } else if (index === 2) {
    // Generative AI and RAG: a glowing core tower with orbits, retrieval arcs and a vector store
-   const plaza = cyl(g, 0, 0, .2, 1.55, .12, '#3b6bef', '#1f3fa0');
+   const plaza = cyl(g, 0, 0, .2, 1.55, .12, '#8fb39a', '#4f7a60');
    rise.push(plaza);
-   const ring1 = el('ellipse', { cx: 0, cy: 0, rx: f(1.75 * R2 * C * S), ry: f(1.75 * R2 * .5 * S), fill: 'none', stroke: '#c4b5fd', 'stroke-width': 1.4 * k, 'stroke-dasharray': `${6 * k} ${8 * k}`, opacity: .8 });
+   const ring1 = el('ellipse', { cx: 0, cy: 0, rx: f(1.75 * R2 * C * S), ry: f(1.75 * R2 * .5 * S), fill: 'none', stroke: '#fde68a', 'stroke-width': 1.4 * k, 'stroke-dasharray': `${6 * k} ${8 * k}`, opacity: .8 });
    const [r1x, r1y] = L(0, 0, .5); ring1.setAttribute('cx', f(r1x)); ring1.setAttribute('cy', f(r1y)); g.appendChild(ring1);
    shadow(g, -.7, -.7, 1.4, 1.4, 2.2, .32);
    const tower = el('g', {}, g);
-   const tints = [['#ddd6fe', '#8b5cf6', '#6d28d9'], ['#e4dcff', '#9a6bfa', '#7442e0'], ['#ebe4ff', '#a97cfb', '#7c4ce8'], ['#f3eeff', '#b892fc', '#8b5cf6']];
+   const tints = [['#fdf0c8', '#e2b53e', '#b8891c'], ['#fdf3d4', '#e8be50', '#c29426'], ['#fef6df', '#edc765', '#cc9e32'], ['#fff9ea', '#f1d07a', '#d6a83e']];
    tints.forEach((c3, q) => box(tower, -.7 + q * .04, -.7 + q * .04, .32 + q * .52, 1.4 - q * .08, 1.4 - q * .08, .44, ...c3));
    for (let q = 0; q < 4; q++) seg(tower, [-.66 + q * .04, .7 - q * .04 + .01, .5 + q * .52], [.66 - q * .04, .7 - q * .04 + .01, .5 + q * .52], { stroke: '#fff', 'stroke-opacity': .5, 'stroke-width': 1 });
    rise.push(tower);
@@ -342,14 +342,14 @@ function build(layout) {
    const beam = el('rect', { x: f(ox2 - 7 * k), y: 0, width: f(14 * k), height: f(oy2), fill: 'url(#hg-beam)', opacity: .7 }, g);
    idle.push({ node: beam, glowPulse: true });
    const orbG = el('g', {}, g);
-   const halo = el('circle', { cx: f(ox2), cy: f(oy2), r: f(17 * k), fill: '#a78bfa', opacity: .35, filter: 'url(#hg-blur)' }, orbG);
+   const halo = el('circle', { cx: f(ox2), cy: f(oy2), r: f(17 * k), fill: '#f0c55a', opacity: .35, filter: 'url(#hg-blur)' }, orbG);
    el('circle', { cx: f(ox2), cy: f(oy2), r: f(10 * k), fill: 'url(#hg-orb)', filter: 'url(#hg-gl)' }, orbG);
    // neural nodes around the orb
    const nodes = [[-26, -6], [-16, -22], [8, -26], [26, -12], [24, 10], [-22, 12]];
-   nodes.forEach(([dx, dy]) => el('line', { x1: f(ox2), y1: f(oy2), x2: f(ox2 + dx * k), y2: f(oy2 + dy * k), stroke: '#ddd6fe', 'stroke-width': 1, opacity: .7 }, orbG));
-   nodes.forEach(([dx, dy], q) => { const a = nodes[(q + 1) % nodes.length]; el('line', { x1: f(ox2 + dx * k), y1: f(oy2 + dy * k), x2: f(ox2 + a[0] * k), y2: f(oy2 + a[1] * k), stroke: '#c4b5fd', 'stroke-width': .8, opacity: .45 }, orbG); });
+   nodes.forEach(([dx, dy]) => el('line', { x1: f(ox2), y1: f(oy2), x2: f(ox2 + dx * k), y2: f(oy2 + dy * k), stroke: '#fef3c7', 'stroke-width': 1, opacity: .7 }, orbG));
+   nodes.forEach(([dx, dy], q) => { const a = nodes[(q + 1) % nodes.length]; el('line', { x1: f(ox2 + dx * k), y1: f(oy2 + dy * k), x2: f(ox2 + a[0] * k), y2: f(oy2 + a[1] * k), stroke: '#fde68a', 'stroke-width': .8, opacity: .45 }, orbG); });
    nodes.forEach(([dx, dy], q) => idle.push({ node: el('circle', { cx: f(ox2 + dx * k), cy: f(oy2 + dy * k), r: f(2.6 * k), fill: '#fff' }, orbG), twinkle: true, q }));
-   for (let q = 0; q < 3; q++) idle.push({ node: el('circle', { r: f(2.4 * k), fill: '#f5f3ff', opacity: 0 }, g), along: `M${f(ox2)} ${f(oy2 - 12 * k)}V0`, dur: 2400, q });
+   for (let q = 0; q < 3; q++) idle.push({ node: el('circle', { r: f(2.4 * k), fill: '#fffbeb', opacity: 0 }, g), along: `M${f(ox2)} ${f(oy2 - 12 * k)}V0`, dur: 2400, q });
    pop.push(orbG); idle.push({ node: halo, pulse: true });
    const ring2 = el('ellipse', { cx: f(ox2), cy: f(oy2 + 4 * k), rx: f(36 * k), ry: f(12 * k), fill: 'none', stroke: '#fde68a', 'stroke-width': 1.3 * k, 'stroke-dasharray': `${3 * k} ${7 * k}`, opacity: .85 }, g);
    pop.push(ring2); idle.push({ node: ring1, flow: true }, { node: ring2, flow: true, reverse: true });
@@ -377,7 +377,7 @@ function build(layout) {
    // Forward deployed engineering: the customer's HQ, with a deployed pod working alongside it
    shadow(g, -1.75, -1.75, 1.45, 1.45, 2.8);
    const hq = el('g', {}, g);
-   box(hq, -1.75, -1.75, .2, 1.45, 1.45, 2.8, '#e2ebff', '#8fa6d6', '#5f78ad');
+   box(hq, -1.75, -1.75, .2, 1.45, 1.45, 2.8, '#eef3ef', '#a9c0b0', '#7d9a87');
    windows(hq, -1.75, -1.75, .2, 1.45, 1.45, 5, 3).lit.filter((_, q) => q % 3 === 1).forEach((n, q) => idle.push({ node: n, flicker: true, q }));
    box(hq, -1.45, -1.45, 3, .85, .85, .14, '#cbd5e1', '#94a3b8', '#64748b');
    seg(hq, [-1.05, -1.05, 3.14], [-1.05, -1.05, 3.6], { stroke: '#cbd5e1', 'stroke-width': 1.4 * k });
@@ -387,7 +387,7 @@ function build(layout) {
    rise.push(hq);
    shadow(g, .05, -1.75, 1.6, 1.05, 1.1);
    const annex = el('g', {}, g);
-   box(annex, .05, -1.75, .2, 1.6, 1.05, 1.1, '#f1f5f9', '#a5b4cf', '#7084a8');
+   box(annex, .05, -1.75, .2, 1.6, 1.05, 1.1, '#f6f8f6', '#b8c7bc', '#8aa294');
    windows(annex, .05, -1.75, .2, 1.6, 1.05, 2, 4);
    rise.push(annex);
    // deployed pod with glowing seams and a cable into the HQ
@@ -401,7 +401,7 @@ function build(layout) {
    pop.push(cable); idle.push({ node: cable, flow: true, reverse: true });
    // plaza with a bench and a small tree
    const plaza = el('g', {}, g);
-   box(plaza, -1.7, .45, .2, 1.4, 1.2, .04, '#dbe4ff', '#9fb2d9', '#7c8fb8');
+   box(plaza, -1.7, .45, .2, 1.4, 1.2, .04, '#e6efe8', '#adc4b4', '#8aa294');
    box(plaza, -1.45, .7, .24, .7, .18, .14, '#a16207', '#854d0e', '#713f12');
    const [tx, ty] = L(-.7, 1.3, .7);
    el('circle', { cx: f(tx), cy: f(ty), r: f(8 * k), fill: '#16a34a' }, plaza); el('circle', { cx: f(tx - 2 * k), cy: f(ty - 2 * k), r: f(5.5 * k), fill: '#4ade80' }, plaza);
@@ -511,8 +511,8 @@ function build(layout) {
   el('text', { x: cardX + 26, y: cardY + card.h / 2 + 4.5, fill: '#fff', 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.cardNode).textContent = String(i + 1);
   d.pill = el('rect', { x: cardX + 46, y: cardY + 9, width: 40, height: 16, rx: 8, fill: ERA_PILL[ERA[i]][0] }, d.cardNode);
   d.era = el('text', { x: cardX + 53, y: cardY + 20.5, fill: ERA_PILL[ERA[i]][1], 'font-size': 9.5, 'font-weight': 800, 'letter-spacing': '.08em' }, d.cardNode);
-  d.title = el('text', { x: cardX + 47, y: cardY + 43, fill: '#10213a', 'font-size': card.title, 'font-weight': 700 }, d.cardNode);
-  d.sub = el('text', { x: cardX + 47, y: cardY + 59, fill: '#51607a', 'font-size': card.sub }, d.cardNode);
+  d.title = el('text', { x: cardX + 47, y: cardY + 43, fill: '#1f2a23', 'font-size': card.title, 'font-weight': 700 }, d.cardNode);
+  d.sub = el('text', { x: cardX + 47, y: cardY + 59, fill: '#5b655e', 'font-size': card.sub }, d.cardNode);
  });
  return { svg, ground, roads, traffic, vehicles, carLayer, decorNodes, districts, sparkles, idleAll, meteors, w, h };
 }
