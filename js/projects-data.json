@@ -101,13 +101,13 @@
     {
       "id": "stormfinal",
       "title": "Stormfinal",
-      "description": "An airliner takeoff and landing simulation built with React and Three.js: fly by hand at Tokyo Haneda and Hanoi Nội Bài over scenery made from satellite and aerial photos, through crosswind, windshear, low cloud and engine failures. Twelve scored missions, a daily challenge and replays. Plays offline in Vietnamese, English and Japanese. Entertainment only, not for flight training.",
-      "featuredDescription": "Land an airliner by hand at Haneda and Nội Bài, over real scenery and in bad weather.",
+      "description": "An airliner takeoff and landing simulation built with React and Three.js: fly by hand at Tokyo Haneda, Hanoi Nội Bài and Đà Nẵng over scenery made from satellite and aerial photos, through crosswind, windshear, low cloud and engine failures. Twenty-one scored missions, a storm ladder, a daily challenge and replays. Plays offline in Vietnamese, English and Japanese. Entertainment only, not for flight training.",
+      "featuredDescription": "Land an airliner by hand at Haneda, Nội Bài and Đà Nẵng, over real scenery and in bad weather.",
       "href": "https://thangldw.github.io/stormfinal/",
       "ariaLabel": "Play Stormfinal",
       "icon": "fa-plane",
       "accent": "ochre",
-      "status": "v1.0.0",
+      "status": "v1.4.0",
       "tags": [
         "Flight simulation",
         "Three.js",
@@ -119,7 +119,7 @@
       "cta": "Play Stormfinal",
       "featured": false,
       "catalogGroup": "experiments",
-      "catalogDescription": "Take off and land an airliner by hand at Haneda and Nội Bài, over scenery made from satellite and aerial photos. Twelve scored missions, a daily challenge and replays. Plays offline in Vietnamese, English or Japanese."
+      "catalogDescription": "Take off and land an airliner by hand at Haneda, Nội Bài and Đà Nẵng, over scenery made from satellite and aerial photos. Twenty-one scored missions, a storm ladder, a daily challenge and replays. Plays offline in Vietnamese, English or Japanese."
     },
     {
       "id": "hinata",
