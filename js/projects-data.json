@@ -78,8 +78,8 @@
     {
       "id": "bluestrait",
       "title": "Blue Strait",
-      "description": "A 3D arcade air-combat game in the browser. Fly an F-35, J-35, Su-57 or KF-21 over an island strait, lock missiles and shoot down waves of AI fighters.",
-      "featuredDescription": "Arcade dogfights over an island strait with four fighters, missile lock-on, and escalating AI waves.",
+      "description": "A browser air-combat game built with React and Three.js: ten campaigns from 1940 to 2099, Ace Duels, a Daily Sortie and short story films about the battles behind the historical missions. Plays offline in English, Vietnamese and Japanese.",
+      "featuredDescription": "Ten air-combat campaigns from 1940 to 2099, playable offline in the browser.",
       "href": "https://thangldw.github.io/bluestrait/",
       "ariaLabel": "Play Blue Strait",
       "icon": "fa-paper-plane",
@@ -96,7 +96,7 @@
       "cta": "Play Blue Strait",
       "featured": false,
       "catalogGroup": "experiments",
-      "catalogDescription": "Dogfight AI fighters over an island strait in a Three.js arcade air-combat game."
+      "catalogDescription": "Fly ten campaigns from 1940 to 2099, with Ace Duels, a Daily Sortie and story films. Plays offline in English, Vietnamese or Japanese."
     },
     {
       "id": "hinata",
@@ -129,13 +129,13 @@
     {
       "id": "macinity",
       "title": "Macinity",
-      "description": "A native macOS workspace for monitoring, hardware sensors, files, applications, Wi-Fi/LAN and reviewed utility actions, now with a menu-bar quick panel, ⌘K tool search, opt-in clipboard and snippets, and a weekly Mac report.",
-      "featuredDescription": "Your Mac. Everything connected: monitoring, diagnostics and everyday utilities.",
+      "description": "A free, open-source native Mac app that says in plain words how your Mac is doing and helps you tidy it up: free up space, check health, find what slows it down, sort photos, fix Wi-Fi problems and use everyday tools. Runs on your Mac only and removes nothing without your review. Available in English, Vietnamese, Japanese and Simplified Chinese.",
+      "featuredDescription": "See how your Mac is doing in plain words, and tidy it up.",
       "href": "https://github.com/thangldw/macinity",
       "ariaLabel": "View Macinity on GitHub",
       "icon": "fa-cubes-stacked",
       "accent": "blue",
-      "status": "v3.2.0",
+      "status": "v3.6.4",
       "tags": [
         "macOS",
         "Monitoring",
@@ -148,7 +148,7 @@
       "featured": true,
       "featuredOrder": 4,
       "catalogGroup": "utilities",
-      "catalogDescription": "Monitor your Mac from the menu bar, search every tool with ⌘K, keep text-only clipboard history and snippets, and get a weekly Mac report, all in one local-first workspace."
+      "catalogDescription": "Check your Mac’s health, free up space, find what slows it down and fix Wi-Fi problems. Local-only, with nothing removed until you review it."
     },
     {
       "id": "ragops",
@@ -372,13 +372,13 @@
     {
       "id": "it-cert",
       "title": "IT Cert Prep",
-      "description": "Unofficial practice for Japanese IT and AI certifications and AWS: G検定, IPA 情報セキュリティマネジメント, 基本情報, 応用情報, データベース, ネットワーク and 情報処理安全確保支援士, plus AWS SAA-C03, DEA-C01 and AIP-C01, with explanations and optional translations.",
-      "featuredDescription": "Practice for G検定, IPA exams (SG, FE, AP, DB, NW, SC) and AWS certifications, with explanations and optional translations.",
-      "catalogDescription": "Prepare for G検定, the IPA information-technology exams and AWS certifications with 3,561 questions, explanations, spaced review and optional English, Vietnamese or Chinese translations.",
+      "description": "Unofficial practice for Japanese IT and AI certifications and AWS: G検定, IPA 情報セキュリティマネジメント, 基本情報 and 情報処理安全確保支援士, plus AWS SAA-C03, DEA-C01 and AIP-C01, with explanations and optional translations.",
+      "featuredDescription": "Practice for G検定, IPA exams (SG, FE, SC) and AWS certifications, with explanations and optional translations.",
+      "catalogDescription": "Prepare for G検定, IPA information-technology exams (SG, FE, SC) and AWS certifications with explanations, spaced review and optional translations.",
       "localizedDescriptions": {
-        "vi": "Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/AP/DB/NW/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.",
-        "ja": "G検定、IPAの情報処理技術者試験（SG・FE・AP・DB・NW・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。",
-        "zh": "日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/AP/DB/NW/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。"
+        "vi": "Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.",
+        "ja": "G検定、IPAの情報処理技術者試験（SG・FE・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。",
+        "zh": "日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。"
       },
       "href": "https://it.cert-apps.workers.dev/",
       "ariaLabel": "Open IT Cert Prep",
@@ -430,13 +430,13 @@
     {
       "id": "biz-cert",
       "title": "Biz Cert Prep",
-      "description": "Unofficial practice for the JAFP Level 3 and Level 2 FP tests, 日商簿記 1–3級 and 統計検定2級: 2,430 reviewed Japanese questions with explanations, optional Vietnamese, English or Chinese subtitles, study notes, trap cards, a predicted score and spaced review.",
-      "featuredDescription": "FP, 簿記 and 統計 practice with explanations, multilingual subtitles, trap cards and a predicted score.",
-      "catalogDescription": "Prepare for 3級・2級FP, 簿記 1–3級 and 統計検定2級 with reviewed questions, explanations, study notes, trap cards, quick review and multilingual subtitles.",
+      "description": "Unofficial practice for the JAFP Level 3 and Level 2 FP tests, 日商簿記 1–3級, 統計検定2級 and TOEIC Reading: Japanese exam questions with explanations and optional Vietnamese, English or Chinese subtitles, ten TOEIC Reading practice tests, study notes, trap cards, a predicted score and spaced review.",
+      "featuredDescription": "FP, 簿記, 統計 and TOEIC Reading practice with explanations, trap cards and a predicted score.",
+      "catalogDescription": "Prepare for 3級・2級FP, 簿記 1–3級, 統計検定2級 and TOEIC Reading with explanations, study notes, trap cards, review and multilingual support.",
       "localizedDescriptions": {
-        "vi": "Luyện thi FP 3級・2級, 簿記 1–3級 và 統計検定2級 (không chính thức): 2.430 câu đã duyệt kèm lời giải, phụ đề Việt/Anh/Trung, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
-        "ja": "FP技能検定3級・2級、日商簿記1〜3級、統計検定2級の学習用練習問題（非公式）。レビュー済み2,430問、解説、ベトナム語・英語・中国語の字幕、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
-        "zh": "FP 3 级与 2 级、日商簿记 1–3 级和统计检定 2 级的非官方练习：2,430 道审核过的日语题目，附解析、越南语／英语／中文字幕、要点笔记、陷阱卡、预测分数与间隔复习。"
+        "vi": "Luyện thi FP 3級・2級, 簿記 1–3級, 統計検定2級 và TOEIC Reading (không chính thức): lời giải, phụ đề đa ngôn ngữ, 10 đề TOEIC Reading, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
+        "ja": "FP技能検定3級・2級、日商簿記1〜3級、統計検定2級、TOEIC Readingの学習用練習問題（非公式）。解説、多言語表示、TOEIC Reading模試10回分、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
+        "zh": "FP 3 级与 2 级、日商簿记 1–3 级、统计检定 2 级和 TOEIC 阅读的非官方练习：解析、多语言辅助、10 套 TOEIC 阅读模拟题、要点笔记、陷阱卡、预测分数与间隔复习。"
       },
       "href": "https://biz.cert-apps.workers.dev/",
       "ariaLabel": "Open Biz Cert Prep",
@@ -445,8 +445,8 @@
       "status": "Live",
       "tags": [
         "FP・簿記・統計",
+        "TOEIC Reading",
         "JAFP exam",
-        "Japanese",
         "Multilingual subtitles"
       ],
       "category": "learning",

@@ -2,8 +2,8 @@ export const projectTranslations = {
  vi: {
   'japan-pr-guide': 'Hướng dẫn song ngữ về thường trú Nhật Bản, điểm HSP và hồ sơ chứng minh.',
   bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI, thương lượng mua bán, thẻ hành động, reaction nhanh, rematch và chu kỳ thị trường.',
-  bluestrait: 'Trò chơi không chiến arcade 3D bằng Three.js: lái F-35, J-35, Su-57 hoặc KF-21, khóa tên lửa và hạ các đợt máy bay AI.',
-  macinity: 'Macinity: giám sát Mac từ thanh menu, tìm công cụ bằng ⌘K, lịch sử clipboard và snippet cục bộ, báo cáo Mac hằng tuần.',
+  bluestrait: 'Trò chơi không chiến trên trình duyệt: 10 chiến dịch từ 1940 đến 2099, đấu át chủ bài, phi vụ hằng ngày và phim cốt truyện; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
+  macinity: 'Ứng dụng Mac miễn phí cho biết tình trạng máy bằng lời dễ hiểu: giải phóng dung lượng, kiểm tra máy, tìm thứ làm chậm và sửa lỗi Wi-Fi; chạy cục bộ, không tự xóa gì.',
   ragops: 'Đánh giá và kiểm soát phát hành cho hệ thống RAG và AI agent trong production.',
   'maintainer-defense': 'Kiểm tra bảo mật ngoại tuyến và cấu hình phòng vệ có thể hoàn tác cho dự án mã nguồn mở.',
   proofline: 'Lưu lại quyết định kỹ thuật với nguồn bất biến và trích dẫn chính xác.',
@@ -17,8 +17,8 @@ export const projectTranslations = {
  ja: {
   'japan-pr-guide': '日本の永住ルート、HSPポイント、必要な証明資料を確認できる英越バイリンガルガイド。',
   bizroll: 'マルチプレイ、AI対戦、交渉購入と取引オファー、アクションカード、リアクション、再戦、市場サイクルを備えた経済戦略ボードゲーム。',
-  bluestrait: 'Three.js製の3Dアーケード空戦ゲーム。F-35・J-35・Su-57・KF-21を操り、ミサイルでAI戦闘機の編隊を撃墜。',
-  macinity: 'Macinity：メニューバーからMacを監視し、⌘Kでツール検索、ローカルのクリップボード履歴とスニペット、毎週のMacレポート。',
+  bluestrait: 'ブラウザー空戦ゲーム。1940年から2099年まで10のキャンペーン、エース対決、デイリー出撃、ストーリー映像。オフライン対応、英語・ベトナム語・日本語。',
+  macinity: 'Macの状態をわかりやすく伝える無料アプリ。空き容量の確保、状態チェック、遅さの原因調査、Wi-Fiの問題解決に対応。Mac内だけで動作し、勝手に削除しません。',
   ragops: '本番環境のRAG・エージェントシステム向け評価・リリース判定。',
   'maintainer-defense': 'OSS保守者向けの、オフラインで実行できる可逆的な監査と防御設定。',
   proofline: '変更されない原資料と正確な引用で、技術上の意思決定を追跡。',
@@ -32,8 +32,8 @@ export const projectTranslations = {
  zh: {
   'japan-pr-guide': '英越双语指南，涵盖日本永住途径、HSP 积分及所需证明材料。',
   bizroll: '支持多人房间、AI 对手、协商购买与交易提议、行动卡、快速表情、再来一局及市场周期的经济策略桌游。',
-  bluestrait: '基于 Three.js 的 3D 街机空战游戏：驾驶 F-35、J-35、Su-57 或 KF-21，锁定导弹并击落成波的 AI 战机。',
-  macinity: 'Macinity：从菜单栏监控 Mac，用 ⌘K 搜索工具，本地剪贴板历史与片段，以及每周 Mac 报告。',
+  bluestrait: '浏览器空战游戏：从 1940 年到 2099 年的 10 场战役、王牌对决、每日出击与剧情短片，可离线游玩，支持英语、越南语和日语。',
+  macinity: '用通俗语言说明 Mac 状况的免费应用：释放空间、检查健康、找出拖慢原因、排查 Wi-Fi 问题；仅在本机运行，不会擅自删除。',
   ragops: '面向生产环境 RAG 与智能体系统的评估与发布门禁。',
   'maintainer-defense': '为开源维护者提供离线、可撤销的安全审计与防御配置。',
   proofline: '通过不可变的原始资料和精确引用，追溯工程决策。',
