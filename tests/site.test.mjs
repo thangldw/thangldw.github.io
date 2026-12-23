@@ -18,7 +18,7 @@ test('shared header, footer and asset versions are in sync', () => {
 });
 
 // Project sites served from their own repositories under the same origin.
-const projectSites = ['/igo/', '/bizroll/', '/jetrise/', '/bluestrait/', '/hinata/'];
+const projectSites = ['/igo/', '/bizroll/', '/jetrise/', '/bluestrait/', '/stormfinal/', '/hinata/'];
 
 test('every local href and src resolves to a file', () => {
   const missing = [];

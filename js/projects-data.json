@@ -99,6 +99,29 @@
       "catalogDescription": "Fly ten campaigns from 1940 to 2099, with Ace Duels, a Daily Sortie and story films. Plays offline in English, Vietnamese or Japanese."
     },
     {
+      "id": "stormfinal",
+      "title": "Stormfinal",
+      "description": "An airliner takeoff and landing simulation built with React and Three.js: fly by hand at Tokyo Haneda and Hanoi Nội Bài over scenery made from satellite and aerial photos, through crosswind, windshear, low cloud and engine failures. Twelve scored missions, a daily challenge and replays. Plays offline in Vietnamese, English and Japanese. Entertainment only, not for flight training.",
+      "featuredDescription": "Land an airliner by hand at Haneda and Nội Bài, over real scenery and in bad weather.",
+      "href": "https://thangldw.github.io/stormfinal/",
+      "ariaLabel": "Play Stormfinal",
+      "icon": "fa-plane",
+      "accent": "ochre",
+      "status": "v1.0.0",
+      "tags": [
+        "Flight simulation",
+        "Three.js",
+        "VI · EN · JA",
+        "Offline"
+      ],
+      "category": "games",
+      "categoryLabel": "Flight simulation",
+      "cta": "Play Stormfinal",
+      "featured": false,
+      "catalogGroup": "experiments",
+      "catalogDescription": "Take off and land an airliner by hand at Haneda and Nội Bài, over scenery made from satellite and aerial photos. Twelve scored missions, a daily challenge and replays. Plays offline in Vietnamese, English or Japanese."
+    },
+    {
       "id": "hinata",
       "title": "Hinata",
       "description": "A cat lane-defense browser game with a drifting sunbeam: cats nap in the sun and earn fish, cats in the shade stay awake and fight. Five days with star ratings, an endless Moonlight mode, combos, synth sound, a garden album, photo mode, seasonal weather and cats you can pet, with local saves.",
