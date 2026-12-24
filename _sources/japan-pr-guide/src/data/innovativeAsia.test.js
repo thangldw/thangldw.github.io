@@ -28,3 +28,22 @@ describe("Innovative Asia university search", () => {
     });
   });
 });
+
+describe("searching the way people type", () => {
+  const names = (query) => searchInnovativeAsiaUniversities(query).map(({ name }) => name);
+  test("ignores accents, case and word order, and knows Vietnamese names and abbreviations", () => {
+    expect(names("bach khoa")).toEqual(names("Bách Khoa"));
+    expect(names("bach khoa")).toHaveLength(2);
+    expect(names("hust")).toEqual(["Hanoi University of Science and Technology"]);
+    expect(names("nhật việt")).toEqual(["Vietnam-Japan University"]);
+    expect(names("iit bombay")).toEqual(["Indian Institute of Technology Bombay"]);
+  });
+  test("finds countries and schools in Chinese", () => {
+    expect(names("泰国")).toHaveLength(12);
+    expect(names("新加坡国立")).toEqual(["National University of Singapore"]);
+  });
+  test("returns nothing for unknown schools or symbols", () => {
+    expect(names("tokyo")).toEqual([]);
+    expect(names("<!>")).toEqual([]);
+  });
+});

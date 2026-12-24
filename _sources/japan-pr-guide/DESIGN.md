@@ -1,50 +1,45 @@
-# Japan PR Guide design and product contract
+# Japan Kodo & PR Guide design and product contract
 
-Visual tokens, shell and theme come from the portfolio (`/css/site-shell.css`, `/js/site-shell.js`). This document covers only
-what is specific to the tool.
+The header, footer, theme and Support dialog come from the portfolio (`/css/site-shell.css`, `/js/site-shell.js`). This document covers only what is specific to the tool. The URL stays `/japan-pr-guide/`.
 
-## Product flow
+## Purpose
 
-1. Calculate the HSP score.
-2. Review score claims and proof coverage.
-3. Recalculate the score at the route-specific historical checkpoint.
-4. Confirm PR requirements.
-5. Prepare the application plan and evidence checklist.
+The tool serves three purposes, and the first question asks which: Kodo 1 (高度専門職1号), Kodo 2 (高度専門職2号), or permanent residence through the HSP points route. J-Skip appears only as a short remark. Spouse, child and ten-year routes are out of scope.
 
-Future steps stay unavailable until reached. State is session-only React state: no `localStorage`, URL state, upload or remote
-persistence.
+## Flow
+
+1. **Count points.** One question open at a time. Choosing an answer stamps its points and opens the next unanswered question.
+2. **Look back** (permanent residence only). Points are counted again on a date computed from the filing date: one year earlier for the 80-point route, three years earlier for the 70-point route. Age, experience and salary are asked again; the other answers are copied from today and stay editable. Then the user is asked whether pay fell, the job changed, or they turned 30, 35 or 40 in between.
+3. **Prepare.** Conditions beyond points, documents grouped by where to get them, reminders, rule changes with sources, and a printable A4 checklist.
+
+- 80+ points today but fewer than 80 a year ago leads to the three-year route, never to a dead end.
+- An unanswered salary is not reported as a salary below the minimum.
+- All stages are always reachable. The stage lives in the URL hash, so the browser's Back button works.
+- State is session-only React state: no `localStorage`, upload or remote persistence. Only the language is written to the URL (`?lang=`).
 
 ## Scoring rules
 
-- One estimated HSP score per reference date. Evidence is shown as proof coverage (documented claims over active point claims) and never produces a second or adjusted score.
-- The total is uncapped; 100 is a route-comparison reference, not a ceiling.
-- A current 70-79 result selects the potential three-year route and recalculates at 18 August 2023 with a 70-point threshold. A current 80+ result selects the potential one-year route and recalculates at 18 August 2025 with an 80-point threshold.
-- Historical age, experience, remuneration, qualifications and additions are independently editable and scored by the same engine.
-- Every applicable item is always visible with criterion, selected value, maximum points, current points, historical value, historical points, required proof and overlap or dependency note.
-- Each of the three activity types exposes its own degree, experience, remuneration, age or position, research, qualification and bonus rules from the current MOJ table.
-- Innovative Asia partner universities are chosen through search over the official list (English name, Japanese name or country), not a Yes/No self-certification. University additions are capped at 10 points; the multiple-degree addition needs an eligible advanced degree in more than one field.
-- JICA training adds 5 points alongside Japanese-university graduation only when the training did not use Japanese university or graduate-school classes; otherwise the overlap removes the JICA addition.
-- Age is a manual field per reference date. Do not add date-of-birth input or DOB-based age calculation.
-- Do not make unsupported legal claims. Route labels say potential route or assessment path until requirements are confirmed.
+- `src/domain/scoring.js` owns the point math; the UI never sums option values. Row points always add up to the total (tested with random answers).
+- The total is uncapped. Each activity has its own degree, experience, salary, age or position, research, qualification and bonus rules from the current MOJ table.
+- Innovative Asia partner universities are chosen by searching the official list (English, Vietnamese or Chinese name, abbreviation or country), not by a yes/no claim. Keep the note about the BUET difference between the two official lists. University additions are capped at 10 points.
+- JICA training adds 5 points alongside Japanese-university graduation only when it used no Japanese university classes.
+- Age is chosen per date. Do not add date-of-birth input.
+- Say "you may apply" or "enough points", never that an application will be approved. Results are guidance only.
 
-## Ownership
+## Rule changes
 
-| Capability | Owner |
-| --- | --- |
-| Point math, itemized breakdown, overlap warnings, eligibility gates | `src/domain/scoring.js` |
-| Route checkpoint, reference date, historical defaults | `src/domain/historical.js` |
-| Date validation | `src/domain/policy.js`; the input is a native date-only field |
-| Enumerated factors | Native `select`; university search is an authored accessible combobox |
-| Theme persistence | Portfolio `js/site-shell.js`; `CalculatorHeader` only syncs its icon on `themechange` |
-| Proof coverage | `ClaimsScreen` in `src/components/ScoreCalculator.jsx` |
+Each notice in `NOTICES` has a source and the date it was checked. Reports that are not law are marked `decided: false`, shown open, and never change the calculation.
 
-React owns input state and renders engine results. UI option values are never summed directly.
+## Languages
 
-## Layout and visuals
+Vietnamese, English and Simplified Chinese, one at a time. The first visit follows the device language; the switch sits at the top of the app. Japanese document names appear in every language because offices use them. Adding text means adding it to all three files.
 
-- Desktop (1440 x 1024 target): compact header with Official sources and a horizontal five-step rail; summary row with current score, selected route, required checkpoint and proof coverage; route selector; wide current-versus-historical table beside a narrow route checklist; MOJ source strip and guidance-only footer. No language toggle or Save plan action.
-- Mobile: the table becomes aligned current and historical rows without hiding any category; 44px minimum targets; no hover-only evidence; no horizontal page overflow.
-- Inter Variable at 14-16px, 22-28px page title; radii 6-8px; almost no shadow; no gradients, glass or nested card grids; Phosphor icons at 16-22px.
-- Reduced motion removes smooth scrolling and nonessential transitions.
-- Content is English and Vietnamese; Japanese and Chinese product translations are not implemented.
-- Keep the shared floating Support dialog. Do not show an "Explore more apps" link below the source notes.
+## Look
+
+- Moku is a low, wide wooden stamp block with a sprout, a cherry blossom and a red ink base. Do not make it tall or round-headed. Do not rename it "Pon".
+- Cherry-blossom pink (`#fef4f4`) page, white cards, stamp red (`#d02c46`) for the main action, yellow for chosen answers. Dark theme shows the mountain at night.
+- The mountain's height is the score: station 7 is 70 points, station 8 is 80. Station 8 shows only for permanent residence.
+- Device fonts only. Controls are at least 44px high. No horizontal scrolling from 320px up.
+- On phones the questions come first so the first one is on the opening screen, a bottom bar keeps the total and next step, and the mountain sums up below the list.
+- Reduced motion removes all animation.
+- Keep the shared Support dialog.

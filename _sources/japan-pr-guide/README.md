@@ -1,14 +1,16 @@
-# Japan PR Guide source
+# Japan Kodo & PR Guide source
 
-React 19 and Vite source of the Japan permanent-residence planning tool published at
-<https://thangldw.github.io/japan-pr-guide/>. The tool is a dated policy snapshot (review date 2026-10-05), not a live government feed, and gives guidance only.
+React 19 and Vite source of the HSP (Kodo) visa and permanent-residence planning tool published at
+<https://thangldw.github.io/japan-pr-guide/>. The tool is a dated policy snapshot (review date: `POLICY_REVIEWED` in `src/domain/policy.js`), not a live government feed, and gives guidance only.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/domain/` | Scoring engine (`scoring.js`), historical checkpoints (`historical.js`), eligibility policy (`policy.js`), suggestions (`suggestions.js`) |
-| `src/components/` | UI; `ScoreCalculator.jsx` owns the five-step flow |
+| `src/domain/` | Scoring engine (`scoring.js`), question flow and answers (`answers.js`), purpose, route and past check (`goals.js`), document lists (`papers.js`), rule-change notices (`policy.js`), reference dates (`historical.js`), suggestions (`suggestions.js`) |
+| `src/i18n/` | All interface text: `vi.js`, `en.js`, `zh.js` with identical keys (`i18n.test.js` enforces it) |
+| `src/App.jsx`, `src/components/` | State and stages; question list, university search, past check, preparation and print sheet |
+| `src/art.jsx` | Moku, the mountain, question icons and blossom stamps |
 | `src/scoreDefinitions.js`, `src/data/innovativeAsia.js` | MOJ scoring definitions and the Innovative Asia partner-university list |
 | `scripts/release-pages.mjs` | Copies the build into `../../japan-pr-guide/` with the portfolio shell |
 
@@ -28,5 +30,5 @@ After a release, from the repository root:
 
 The release script inserts the Content Security Policy `<meta>` into `japan-pr-guide/index.html`, keeps the hashed assets of the previous release (so cached HTML still works during Pages propagation) and deletes anything older.
 
-The app uses the portfolio's Inter font from `/assets/fonts/InterVariable.woff2` (declared in `css/site-shell.css`); it does not bundle its own copy.
+The app uses the fonts already on the device; the site header keeps the portfolio's Inter.
 See [DESIGN.md](DESIGN.md) for the product contract.

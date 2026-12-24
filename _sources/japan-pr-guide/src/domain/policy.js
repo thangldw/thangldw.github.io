@@ -1,9 +1,11 @@
-export const POLICY_REVIEWED = "2026-10-05";
+export const POLICY_REVIEWED = "2026-12-24";
 export const POLICY_EFFECTIVE = "2027-04-01";
 export const SOURCES = {
   guideline: "https://www.moj.go.jp/isa/10_00279.html",
   previous: "https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan50.html",
   application: "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
+  hspStatus: "https://www.moj.go.jp/isa/applications/status/designatedactivities02_00004",
+  comments: "https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000321729",
   reducedFee: "https://www.moj.go.jp/isa/10_00273.html",
   hsp: "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00131.html",
   minister: "https://www.moj.go.jp/hisho/kouhou/hisho08_01198.html",
@@ -29,3 +31,22 @@ export function policyForFiling(date) {
     threeYearTreatment: date < POLICY_EFFECTIVE ? "accepted" : "conditional",
   };
 }
+
+// Reviewed notices, newest concerns first. `decided: false` marks reports that are not law.
+// `checked` is the date the item was last compared with its source. Text lives in src/i18n under `news`.
+export const NOTICES = [
+  { id: "salary", goals: ["k1", "k2", "pr"], source: "minister", checked: "2026-12-24", decided: false },
+  { id: "changeFee", goals: ["k1", "k2"], source: "reducedFee", checked: "2026-12-24", decided: true },
+  { id: "visaFee", goals: ["k1"], source: "visa", checked: "2026-10-05", decided: true },
+  { id: "keepPoints", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },
+  { id: "income", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
+  { id: "pension", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
+  { id: "japanese", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
+  { id: "threeYear", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },
+  { id: "absence", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },
+  { id: "revoke", goals: ["pr"], source: "revocation", checked: "2026-12-24", decided: true },
+  { id: "prFee", goals: ["pr"], source: "application", checked: "2026-12-24", decided: true },
+  { id: "family", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },
+  { id: "bicycle", goals: ["k2", "pr"], source: "police", checked: "2026-10-05", decided: true },
+  { id: "licence", goals: ["k1", "k2", "pr"], source: "licence", checked: "2026-10-05", decided: true },
+];

@@ -3,7 +3,7 @@ export const routes = [
   ['/', 'Home'],
   ['/apps/', 'Apps'],
   ['/community/', 'Open-source contributions'],
-  ['/japan-pr-guide/', 'Japan PR Guide'],
+  ['/japan-pr-guide/', 'Japan Kodo & PR Guide'],
   ['/igo/', 'Igo'],
   ['/bizroll/', 'Bizroll'],
   ['/jetrise/', 'JetRise'],
