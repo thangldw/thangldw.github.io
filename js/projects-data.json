@@ -273,8 +273,8 @@
     {
       "id": "kakeflow",
       "title": "KakeFlow",
-      "description": "An open-source, Apache-2.0-licensed local-first household finance app for macOS. It turns bank, card, wallet, receipt, spreadsheet, PDF, and securities data into a reviewable ledger with source evidence and reconciliation, plus read-only integrity checks and planning aids.",
-      "featuredDescription": "Open-source local-first household finance for macOS, with reviewable reconciliation and source evidence.",
+      "description": "An open-source, Apache-2.0-licensed local-first household finance app for Japan, on macOS. Review-first imports turn bank, card, wallet, receipt, spreadsheet, PDF and securities data into an encrypted double-entry ledger with source evidence, plus budgets, reports and investments. In Japanese, English and Vietnamese.",
+      "featuredDescription": "Local-first household finance for Japan on macOS: you review every import before it reaches the ledger.",
       "href": "https://github.com/thangldw/kakeflow",
       "ariaLabel": "View KakeFlow on GitHub",
       "icon": "fa-wallet",
@@ -293,14 +293,14 @@
       "featuredOrder": 2,
       "catalogGroup": "utilities",
       "evidenceLabel": "Released product · synthetic workflow evidence",
-      "catalogDescription": "Bring household finances into a local macOS ledger, with reconciliation, source evidence, read-only integrity checks and planning aids such as safe-to-spend and payment reminders."
+      "catalogDescription": "Keep household finances for Japan in an encrypted ledger on your Mac: review-first imports, on-device receipt reading, budgets, reports and investments."
     },
     {
       "id": "igo",
       "title": "Igo",
-      "description": "Learn Go in Vietnamese through guided lessons, tactical practice and games against the computer, up to a KataGo neural-network AI that runs in your browser. Confirmed games build an estimated rank, and post-game review charts the win rate move by move.",
-      "featuredDescription": "Learn Go in Vietnamese and play a KataGo AI that runs in your browser.",
-      "catalogDescription": "Learn Go in Vietnamese, play bots up to a browser-based KataGo AI, track an estimated rank, and review games with a win-rate chart.",
+      "description": "Learn Go in Vietnamese through card-style lessons with Kuro as your guide, 210 extra training problems with spaced review, games against the computer up to a KataGo neural network that runs in your browser, and SGF review.",
+      "featuredDescription": "Learn Go in Vietnamese with short lesson cards, daily problems and a KataGo AI in your browser.",
+      "catalogDescription": "Learn Go in Vietnamese with 18 lessons and 210 training problems, play bots up to a browser-based KataGo AI, and review games.",
       "href": "https://thangldw.github.io/igo/",
       "ariaLabel": "Open Igo",
       "icon": "fa-chess-board",
@@ -322,7 +322,7 @@
     {
       "id": "kowairo",
       "title": "Kowairo",
-      "description": "A free pronunciation trainer for Vietnamese speakers learning Japanese, Mandarin or English: pitch accent, tones, stress and per-sound scoring, shadowing and dictation. Runs on macOS, Windows and Linux; recordings are analysed on the device and never uploaded.",
+      "description": "A free pronunciation trainer for Vietnamese speakers learning Japanese, Mandarin or English: pitch accent, tones, stress and per-sound scoring, shadowing and dictation. Recordings are analysed on the device and never uploaded. The published pre-release is for macOS; Windows and Linux builds can be made from source.",
       "featuredDescription": "Pronunciation practice for Japanese, Mandarin and English, scored on your device.",
       "catalogDescription": "Practise Japanese pitch accent, Mandarin tones and English stress with per-sound scoring, shadowing and dictation, all analysed on your computer.",
       "href": "https://github.com/thangldw/kowairo/releases",
@@ -345,9 +345,9 @@
     {
       "id": "bjt",
       "title": "Kotonari",
-      "description": "Practise BJT business Japanese with listening, listening–reading and reading exercises, answer explanations, targeted review and an 80-question mock exam.",
-      "featuredDescription": "BJT listening and reading practice, with explanations, targeted review and an 80-question mock exam.",
-      "catalogDescription": "Prepare for BJT with listening and reading practice, explanations, review and an 80-question mock exam.",
+      "description": "Practise BJT business Japanese with listening, listening–reading and reading exercises, vocabulary review with spaced repetition, answer explanations in Vietnamese, English or Chinese, and timed 80-question mock exams.",
+      "featuredDescription": "BJT listening and reading practice, vocabulary review and timed 80-question mock exams.",
+      "catalogDescription": "Prepare for BJT with listening and reading practice, vocabulary review, explanations and timed mock exams.",
       "href": "https://kotonari.cert-apps.workers.dev/",
       "ariaLabel": "Open Kotonari",
       "icon": "fa-language",
