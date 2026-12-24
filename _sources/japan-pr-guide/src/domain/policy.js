@@ -6,6 +6,8 @@ export const SOURCES = {
   application: "https://www.moj.go.jp/isa/applications/procedures/16-4.html",
   reducedFee: "https://www.moj.go.jp/isa/10_00273.html",
   hsp: "https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00131.html",
+  minister: "https://www.moj.go.jp/hisho/kouhou/hisho08_01198.html",
+  revocation: "https://www.moj.go.jp/isa/11_00118.html",
   police: "https://www.npa.go.jp/bureau/traffic/bicycle/info.html",
   licence: "https://www.npa.go.jp/bureau/traffic/keikaku/R8_keikaku.pdf",
   visa: "https://www.mofa.go.jp/j_info/visit/visa/procedure/pagewe_000001_00391.html",
