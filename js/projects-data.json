@@ -107,7 +107,7 @@
       "ariaLabel": "Play Stormfinal",
       "icon": "fa-plane",
       "accent": "ochre",
-      "status": "v1.10.0",
+      "status": "v1.9.0",
       "tags": [
         "Flight simulation",
         "Three.js",
