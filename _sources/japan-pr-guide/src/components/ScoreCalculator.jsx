@@ -437,10 +437,12 @@ const evidenceItems = [
   ["application", "Permanent residence application form", "Đơn xin vĩnh trú"],
   ["photo", "Photograph (4 cm × 3 cm)", "Ảnh 4 cm × 3 cm"],
   ["reasons", "Statement of reasons and Japanese translation if required", "Bản trình bày lý do"],
+  ["understanding", "Letter of understanding (了解書)", "Bản xác nhận đã hiểu nghĩa vụ thông báo"],
   ["residentRecord", "Household resident record", "Jūminhyō của toàn hộ"],
   ["occupation", "Employment or occupation proof", "Bằng chứng việc làm"],
   ["incomeTax", "Income and residence-tax certificates", "Chứng nhận thu nhập và thuế"],
   ["taxPayment", "Proof that required taxes were paid on time", "Bằng chứng nộp thuế đúng hạn"],
+  ["nationalTax", "National tax payment certificate, type 3 (納税証明書その3)", "Giấy chứng nhận không nợ thuế quốc gia, loại 3"],
   ["pension", "Pension coverage and payment records", "Hồ sơ lương hưu"],
   ["healthInsurance", "Health-insurance coverage and payment records", "Hồ sơ bảo hiểm y tế"],
   ["currentPoints", "Current HSP points calculation table", "Bảng điểm HSP hiện tại"],
@@ -485,7 +487,7 @@ export function SourceNotes() {
         <a href="https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan50.html" target="_blank" rel="noreferrer">PR guideline · before Apr 2027 <ArrowSquareOut size={13} /></a>
         <a href="https://www.moj.go.jp/isa/10_00279.html" target="_blank" rel="noreferrer">Published 2027 guideline <ArrowSquareOut size={13} /></a>
       </nav>
-      <p className="source-reviewed"><strong>Sources checked: ISA <time dateTime="2026-11-12">12 Nov 2026</time> · NPA, MOFA <time dateTime="2026-10-05">05 Oct 2026</time></strong><span lang="vi">Đối chiếu nguồn: ISA 12/11/2026 · NPA, MOFA 05/10/2026</span></p>
+      <p className="source-reviewed"><strong>Sources checked: ISA <time dateTime="2026-11-12">12 Nov 2026</time>, updated items <time dateTime="2026-12-24">24 Dec 2026</time> · NPA, MOFA <time dateTime="2026-10-05">05 Oct 2026</time></strong><span lang="vi">Đối chiếu nguồn: ISA 12/11/2026, mục cập nhật 24/12/2026 · NPA, MOFA 05/10/2026</span></p>
     </section>
   );
 }
