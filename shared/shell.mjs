@@ -14,7 +14,7 @@ export function header(variant) {
   return lines.join('\n');
 }
 
-export function footer(variant) {
-  const motto = variant === 'localized' ? '<span data-home="motto">' : '<span>';
-  return `<footer class="home-foot"><p class="footer-signature">${motto}Crafted with care, stay steadfast, stay free</span><span>© <span data-footer-year>2026</span> Thang Luu</span></p></footer>`;
+// The signature stays in English in every language, on one line.
+export function footer() {
+  return `<footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <span data-footer-year>2026</span> <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>`;
 }
