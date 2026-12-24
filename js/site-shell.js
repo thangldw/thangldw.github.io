@@ -88,8 +88,6 @@
   }
 
   function initializeShell() {
-    var footerYear = document.querySelector(".footer-signature [data-footer-year]");
-    if (footerYear) footerYear.textContent = String(Math.max(2027, new Date().getFullYear()));
     bindThemeControl();
     observeThemeControl();
   }
