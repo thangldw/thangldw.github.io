@@ -16,5 +16,5 @@ export function header(variant) {
 
 // The signature stays in English in every language, on one line.
 export function footer() {
-  return `<footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <span data-footer-year>2026</span> <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>`;
+  return `<footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <span data-footer-year>2027</span> <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>`;
 }
