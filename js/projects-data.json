@@ -3,11 +3,11 @@
   "projects": [
     {
       "id": "japan-pr-guide",
-      "title": "Japan PR Guide",
-      "description": "A bilingual English–Vietnamese HSP points calculator, permanent-residence route diagnosis, university bonus lookup, and route-specific evidence checklist for Japan.",
-      "featuredDescription": "Bilingual HSP scoring and permanent-residence planning for Japan.",
+      "title": "Japan Kodo & PR Guide",
+      "description": "An HSP (Kodo) points calculator for Japan in English, Vietnamese and Chinese: check HSP 1, HSP 2 and permanent residence, look up bonus universities and print a document checklist.",
+      "featuredDescription": "HSP (Kodo) points, visas and permanent residence in Japan, in three languages.",
       "href": "/japan-pr-guide/",
-      "ariaLabel": "Open the Japan PR Guide",
+      "ariaLabel": "Open the Japan Kodo & PR Guide",
       "icon": "fa-file-lines",
       "accent": "rust",
       "status": "Live",
@@ -15,14 +15,14 @@
         "Japan immigration",
         "HSP points",
         "PR checklist",
-        "English · Vietnamese"
+        "English · Vietnamese · Chinese"
       ],
       "category": "developer-tools",
       "categoryLabel": "Japan immigration",
       "cta": "Open guide",
       "featured": false,
       "catalogGroup": "utilities",
-      "catalogDescription": "Calculate HSP points and explore permanent-residence routes in Japan, in English or Vietnamese."
+      "catalogDescription": "Count HSP (Kodo) points and prepare for HSP 1, HSP 2 or permanent residence in Japan, in English, Vietnamese or Chinese."
     },
     {
       "id": "jetrise",

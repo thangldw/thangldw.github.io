@@ -1,6 +1,6 @@
 export const projectTranslations = {
  vi: {
-  'japan-pr-guide': 'Hướng dẫn song ngữ về thường trú Nhật Bản, điểm HSP và hồ sơ chứng minh.',
+  'japan-pr-guide': 'Tính điểm Kodo, chuẩn bị xin Kodo 1, Kodo 2 hoặc vĩnh trú Nhật, in checklist giấy tờ. Có tiếng Việt, Anh, Trung.',
   bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI, thương lượng mua bán, thẻ hành động, reaction nhanh, rematch và chu kỳ thị trường.',
   bluestrait: 'Trò chơi không chiến trên trình duyệt: 10 chiến dịch từ 1940 đến 2099, đấu át chủ bài, phi vụ hằng ngày và phim cốt truyện; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
   stormfinal: 'Mô phỏng cất hạ cánh máy bay chở khách: tự tay lái ở Haneda, Nội Bài và Đà Nẵng trên cảnh dựng từ ảnh vệ tinh và ảnh hàng không, với 21 nhiệm vụ chấm điểm, leo bão, thử thách mỗi ngày và xem lại chuyến bay; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
@@ -16,7 +16,7 @@ export const projectTranslations = {
   thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, nhiều tài khoản, lịch tập trung tắt thông báo và khóa ứng dụng.',
  },
  ja: {
-  'japan-pr-guide': '日本の永住ルート、HSPポイント、必要な証明資料を確認できる英越バイリンガルガイド。',
+  'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請準備と書類チェックリストの印刷ができるガイド。英語・ベトナム語・中国語対応。',
   bizroll: 'マルチプレイ、AI対戦、交渉購入と取引オファー、アクションカード、リアクション、再戦、市場サイクルを備えた経済戦略ボードゲーム。',
   bluestrait: 'ブラウザー空戦ゲーム。1940年から2099年まで10のキャンペーン、エース対決、デイリー出撃、ストーリー映像。オフライン対応、英語・ベトナム語・日本語。',
   stormfinal: '旅客機の離着陸シミュレーション。衛星写真と空中写真から作った羽田・ノイバイ・ダナンの風景の中を手動で操縦。採点付き21ミッション、嵐のはしご、デイリーチャレンジ、リプレイ。オフライン対応、ベトナム語・英語・日本語。',
@@ -32,7 +32,7 @@ export const projectTranslations = {
   thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、複数アカウント、通知の集中スケジュール、アプリロックに対応。',
  },
  zh: {
-  'japan-pr-guide': '英越双语指南，涵盖日本永住途径、HSP 积分及所需证明材料。',
+  'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请，并可打印材料清单。支持中文、英文和越南文。',
   bizroll: '支持多人房间、AI 对手、协商购买与交易提议、行动卡、快速表情、再来一局及市场周期的经济策略桌游。',
   bluestrait: '浏览器空战游戏：从 1940 年到 2099 年的 10 场战役、王牌对决、每日出击与剧情短片，可离线游玩，支持英语、越南语和日语。',
   stormfinal: '客机起降模拟游戏：在由卫星与航拍照片制作的羽田、内排和岘港机场场景中手动驾驶，包含 21 个计分任务、风暴阶梯、每日挑战与飞行回放，可离线游玩，支持越南语、英语和日语。',

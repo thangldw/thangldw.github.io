@@ -13,7 +13,7 @@ There is no build step and no runtime dependency. Node scripts only check and sy
 | `/` | Profile, hero graph, areas of work, contact | `index.html`, `js/homepage.js`, `js/hero-graph.mjs` |
 | `/apps/` | Project cards grouped by purpose, filterable with `?group=` | `apps/index.html`, `js/projects-data.json` |
 | `/community/` | Merged open-source pull requests per upstream repository | `community/index.html`, `js/community-section.mjs` |
-| `/japan-pr-guide/` | Standalone Japan permanent-residence planning tool (generated) | `_sources/japan-pr-guide/` |
+| `/japan-pr-guide/` | Standalone Japan HSP (Kodo) and permanent-residence planning tool (generated) | `_sources/japan-pr-guide/` |
 | `/404.html` | Terminal-style not-found page that lists the real routes and suggests the closest one | `404.html`, `css/404.css`, `js/not-found.mjs` |
 
 Browser apps Igo (`/igo/`), BizRoll (`/bizroll/`), JetRise (`/jetrise/`), Blue Strait (`/bluestrait/`), Stormfinal (`/stormfinal/`) and Hinata (`/hinata/`)
@@ -28,8 +28,8 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ```text
 .
 ├── index.html, apps/, community/, 404.html     Pages that carry the shared shell
-├── japan-pr-guide/                             Generated Japan PR Guide (do not edit by hand)
-├── _sources/japan-pr-guide/                    React/Vite source of the Japan PR Guide
+├── japan-pr-guide/                             Generated Japan Kodo & PR Guide (do not edit by hand)
+├── _sources/japan-pr-guide/                    React/Vite source of the Japan Kodo & PR Guide
 ├── css/                                        tokens.css, site-shell.css, support-dialog.css, route styles
 ├── js/                                         Shared behaviour, locales, project data
 ├── shared/shell.mjs                            Canonical header and footer markup
@@ -45,7 +45,7 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ## Shared shell
 
 `shared/shell.mjs` holds the single copy of the header and footer. `scripts/sync-shell.mjs` writes it into every
-page listed in `shellPages` (`localized` variant on Home, Apps and Community; `plain` on 404 and Japan PR Guide)
+page listed in `shellPages` (`localized` variant on Home, Apps and Community; `plain` on 404 and Japan Kodo & PR Guide)
 and appends a content-hash `?v=` to every `/css` and `/js` reference, including module imports, so a changed file
 always gets a new URL.
 
@@ -54,7 +54,7 @@ node scripts/sync-shell.mjs          # write changes
 node scripts/sync-shell.mjs --check  # fail if anything would change (used by npm test)
 ```
 
-Run it after editing `shared/shell.mjs`, any file under `css/` or `js/`, or after rebuilding the Japan PR Guide.
+Run it after editing `shared/shell.mjs`, any file under `css/` or `js/`, or after rebuilding the Japan Kodo & PR Guide.
 
 ## Development and verification
 
@@ -104,7 +104,7 @@ when the page already runs Umami (the portfolio), or when the embedding script t
 events only, no page views). Do Not Track, Global Privacy Control and the key named in `data-analytics-optout-key` turn
 events off.
 
-## Japan PR Guide
+## Japan Kodo & PR Guide
 
 Source, tests and release instructions are in [`_sources/japan-pr-guide/README.md`](_sources/japan-pr-guide/README.md).
 The generated route in `japan-pr-guide/` is produced by `npm run release:pages` in that directory.
