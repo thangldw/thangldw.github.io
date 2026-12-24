@@ -1,4 +1,5 @@
-/* Portfolio pages: Home, Apps and Community share this file and the .resume-home body class.
+/* Portfolio pages: Home, Apps, Community, 404 and the Japan guide header share this file and the
+   .resume-home body class. css/city.css repaints the first four; the guide keeps this base palette.
    Colors, type scale and controls come from tokens.css and site-shell.css; this file places
    content and sets the blue palette for these pages only (white header, blue #3f57d1 brand, warm
    off-white canvas, white cards and soft pastel tones). Product pages keep tokens.css. */
@@ -118,20 +119,6 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
 .engage-links a:first-child{border-color:var(--color-accent);background:var(--color-accent);color:var(--color-on-accent)}
 .engage-links a:hover{border-color:var(--color-accent);background:var(--color-accent-soft);color:var(--color-accent)}
 .engage-links a:first-child:hover{background:var(--brand-strong);border-color:var(--brand-strong);color:var(--color-on-accent)}
-.hero-art{margin-top:16px}
-.hero-art div{overflow:hidden;border-radius:28px;background:#3f57d1;box-shadow:0 28px 56px -36px rgb(50 66 150 / .6)}
-.hero-art :is(img,svg){display:block;width:100%;height:auto}
-.areas{margin-top:32px}
-.areas{padding:28px;border:1px solid var(--card-border);border-radius:var(--card-radius);background:var(--card-bg);box-shadow:var(--card-shadow)}
-.areas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
-/* One soft pastel card per area, in the order sky, mustard, rose, mint. */
-.areas-grid>div{--tone-bg:var(--tone-sky-bg);--tone-line:var(--tone-sky-line);--tone-ink:var(--tone-sky-ink);--tone-dot:var(--tone-sky-dot);padding:20px;border:1px solid var(--tone-line);border-radius:18px;background:var(--tone-bg)}
-.areas-grid>div:nth-child(4n+2){--tone-bg:var(--tone-mustard-bg);--tone-line:var(--tone-mustard-line);--tone-ink:var(--tone-mustard-ink);--tone-dot:var(--tone-mustard-dot)}
-.areas-grid>div:nth-child(4n+3){--tone-bg:var(--tone-rose-bg);--tone-line:var(--tone-rose-line);--tone-ink:var(--tone-rose-ink);--tone-dot:var(--tone-rose-dot)}
-.areas-grid>div:nth-child(4n+4){--tone-bg:var(--tone-mint-bg);--tone-line:var(--tone-mint-line);--tone-ink:var(--tone-mint-ink);--tone-dot:var(--tone-mint-dot)}
-.areas-grid h3{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--tone-ink)}
-.areas-grid h3::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--tone-dot);transform:translateY(-1px)}
-.areas-grid p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--color-text-description)}
 
 /* Apps. */
 .pills{display:flex;flex-wrap:wrap;gap:2px;width:fit-content;max-width:100%;margin-top:28px;padding:4px;border-radius:16px;background:var(--track-bg)}
@@ -197,7 +184,6 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
 @media(max-width:1100px){
  .resume-home{--home-gutter:32px}
  .hero-copy{grid-template-columns:1fr;gap:24px}
- .areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:720px){
@@ -218,9 +204,6 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
  .resume-home>button.support-floating-trigger.support-compact-trigger[aria-controls="supportDialog"]{position:static;display:flex !important;margin:0 auto max(16px,env(safe-area-inset-bottom))}
  .statement{font-size:36px;letter-spacing:-.03em}
  .bio p{font-size:18px}
- .areas{margin-top:40px}
- .areas{padding:20px}
- .areas-grid{grid-template-columns:1fr;gap:12px}
  .card-grid{grid-template-columns:1fr}
  .library{margin-top:44px}
  .catalog-group+.catalog-group{margin-top:44px}

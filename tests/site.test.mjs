@@ -124,3 +124,23 @@ test('support dialog says the Vietnam QR works in any banking app, in every lang
   assert.equal(js.match(/\bbankNote: '/g)?.length, 4);
   assert.match(js, /class="support-link support-kofi-link" href="' \+ KOFI_URL \+ '"/);
 });
+
+test('home page numbers match the catalog and the community page', async () => {
+  const { locales } = await import('../js/home-locales.mjs');
+  const { projects } = JSON.parse(read('js/projects-data.json'));
+  const merged = read('community/index.html').split('id="merged"')[1];
+  const repos = merged.match(/<section class="repo"/g).length;
+  const prs = merged.match(/class="pr-row"/g).length;
+  for (const [lang, { districts }] of Object.entries(locales)) {
+    const numbers = districts[1].text.match(/\d+/g).map(Number).sort((a, b) => a - b);
+    assert.deepEqual(numbers, [repos, prs, projects.length].sort((a, b) => a - b), `${lang}: ${districts[1].text}`);
+  }
+});
+
+test('home page ships the same English districts the script renders', async () => {
+  const { buttons, panel, DEFAULT } = await import('../js/home-city.mjs');
+  const { locales } = await import('../js/home-locales.mjs');
+  const html = read('index.html').replaceAll(' &amp; ', ' & ');
+  assert.ok(html.includes(buttons(locales.en, DEFAULT)), 'district buttons');
+  assert.ok(html.includes(panel(locales.en, DEFAULT)), 'district panel');
+});

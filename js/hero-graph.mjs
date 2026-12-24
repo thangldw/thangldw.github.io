@@ -1,33 +1,28 @@
 // Hero for the home page: one floating isometric "city" that gives the whole picture of the work.
 // Five districts share one island joined by data roads: data platforms at the back feed software
 // engineering, the generative AI core and the customer's site, and everything flows on to AI in
-// manufacturing at the front. Numbered markers match localized cards on either side. The city
-// builds in sequence, then traffic, data, screens and machines keep moving. Static only when the
-// visitor asks for reduced motion.
-import { locales } from './home-locales.mjs?v=5932586c';
-
+// manufacturing at the front. The picture is complete on load; traffic, data, screens and machines
+// keep moving unless the visitor asks for reduced motion. Colours here are the night city;
+// css/city.css repaints it for daylight. Buttons and the detail panel live in js/home-city.mjs.
 const NS = 'http://www.w3.org/2000/svg';
 const C = Math.cos(Math.PI / 6);
 const R2 = Math.SQRT2;
 const figure = document.getElementById('heroArt');
-const frame = figure?.querySelector('div');
-const COLORS = ['#6aa3d8', '#d67272', '#d8a73a', '#4656a0', '#4fae5c'];
+const frame = figure?.querySelector('.hero-picture');
+const COLORS = ['#1a56db', '#ff8466', '#ffcb2e', '#4a3fb5', '#0f7a55'];
 // Number ink on each marker colour: dark where white would fall below 4.5:1 (WCAG AA).
-const INK = ['#1d2233', '#1d2233', '#1d2233', '#fff', '#1d2233'];
-// done (0), now (1) or next (2), shown as a status pill on each card
-const ERA = [0, 0, 1, 1, 2];
-const ERA_PILL = [['#eef0fc', '#3246b2'], ['#fdf3d6', '#7d570c'], ['#e8f1fb', '#2f6aa3']];
+const INK = ['#fff', '#10234a', '#10234a', '#fff', '#fff'];
 const DISTRICTS = [[-4, -4], [-4, 4], [0, 0], [4, -4], [4, 4]];
 const LAYOUTS = {
  wide: {
   w: 1232, h: 480, S: 28, ox: 616, oy: 250, leaders: true,
-  card: { w: 228, h: 66, title: 15, sub: 12 },
-  cards: [[26, 56], [26, 200], [26, 344], [978, 118], [978, 296]]
+  // where the leader lines meet the district buttons that css/city.css places over the picture
+  card: { w: 228, h: 66 },
+  cards: [[10, 52], [10, 195], [10, 338], [994, 114], [994, 290]]
  },
  compact: {
-  w: 600, h: 830, S: 24, ox: 300, oy: 200, leaders: false,
-  card: { w: 540, h: 66, title: 17, sub: 14 },
-  cards: [[30, 420], [30, 500], [30, 580], [30, 660], [30, 740]]
+  w: 600, h: 400, S: 24, ox: 300, oy: 200, leaders: false,
+  card: null
  }
 };
 
@@ -58,7 +53,6 @@ function build(layout) {
  const defs = el('defs', {}, svg);
  const linear = (id, stops, x2 = 1, y2 = 1) => { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c, a = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); };
  const radial = (id, stops) => { const g = el('radialGradient', { id, cx: .5, cy: .5, r: .5 }, defs); stops.forEach(([o, c, a = 1]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); };
- linear('hg-bg', [[0, '#3448b8'], [.55, '#3f57d1'], [1, '#5367da']]);
  linear('hg-shine', [[0, '#fff', .32], [.6, '#fff', .06], [1, '#fff', 0]]);
  linear('hg-shade', [[0, '#000', 0], [1, '#000', .28]], 0, 1);
  linear('hg-cyl', [[0, '#fff', .25], [.45, '#fff', 0], [1, '#000', .32]], 1, 0);
@@ -78,10 +72,7 @@ function build(layout) {
  const merge = el('feMerge', {}, glowF); el('feMergeNode', { in: 'b' }, merge); el('feMergeNode', { in: 'SourceGraphic' }, merge);
  const drop = el('filter', { id: 'hg-drop', x: '-20%', y: '-20%', width: '140%', height: '160%' }, defs);
  el('feDropShadow', { dx: 0, dy: 3, stdDeviation: 4, 'flood-color': '#121936', 'flood-opacity': .35 }, drop);
- const dots = el('pattern', { id: 'hg-dots', width: 22, height: 22, patternUnits: 'userSpaceOnUse' }, defs);
- el('circle', { cx: 2, cy: 2, r: 1.1, fill: '#fff', opacity: .08 }, dots);
 
- for (const fill of ['url(#hg-bg)', 'url(#hg-dots)']) el('rect', { width: w, height: h, fill }, svg);
  const [gx, gy] = P(0, 0);
  el('ellipse', { cx: gx, cy: gy, rx: 15 * C * S, ry: 9 * S, fill: 'url(#hg-glow)' }, svg);
  // twinkling particles
@@ -498,68 +489,41 @@ function build(layout) {
   d.ring = el('circle', { cx: f(mx), cy: f(my), r: 12, fill: 'none', stroke: COLORS[i], 'stroke-width': 2, opacity: 0 }, markers);
   el('circle', { cx: f(mx), cy: f(my), r: 12, fill: COLORS[i], stroke: '#fff', 'stroke-width': 2.5 }, d.marker);
   el('text', { x: f(mx), y: f(my + 4.5), fill: INK[i], 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.marker).textContent = String(i + 1);
-  const [cardX, cardY] = layout.cards[i];
   if (layout.leaders) {
+   const [cardX, cardY] = layout.cards[i];
    const right = cardX > ox;
    const sx = right ? cardX : cardX + card.w, sy = cardY + card.h / 2;
    const elbow = right ? sx - 26 : sx + 26;
    d.leader = el('path', { d: `M${f(sx)} ${f(sy)}H${f(elbow)}L${f(mx)} ${f(my)}`, fill: 'none', stroke: COLORS[i], 'stroke-width': 1.5, 'stroke-dasharray': '3 5', 'stroke-linecap': 'round', opacity: .85 }, leaderLayer);
    d.spark = el('circle', { r: 3, fill: COLORS[i], opacity: 0, filter: 'url(#hg-gl)' }, leaderLayer);
   }
-  d.cardNode = el('g', { filter: 'url(#hg-drop)' }, svg);
-  el('rect', { x: cardX, y: cardY, width: card.w, height: card.h, rx: 12, fill: '#fff' }, d.cardNode);
-  el('rect', { x: cardX, y: cardY + 14, width: 4, height: card.h - 28, rx: 2, fill: COLORS[i] }, d.cardNode);
-  el('circle', { cx: cardX + 26, cy: cardY + card.h / 2, r: 12, fill: COLORS[i] }, d.cardNode);
-  el('text', { x: cardX + 26, y: cardY + card.h / 2 + 4.5, fill: INK[i], 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle' }, d.cardNode).textContent = String(i + 1);
-  d.pill = el('rect', { x: cardX + 46, y: cardY + 9, width: 40, height: 16, rx: 8, fill: ERA_PILL[ERA[i]][0] }, d.cardNode);
-  d.era = el('text', { x: cardX + 53, y: cardY + 20.5, fill: ERA_PILL[ERA[i]][1], 'font-size': 9.5, 'font-weight': 800, 'letter-spacing': '.08em' }, d.cardNode);
-  d.title = el('text', { x: cardX + 47, y: cardY + 43, fill: '#1d2233', 'font-size': card.title, 'font-weight': 700 }, d.cardNode);
-  d.sub = el('text', { x: cardX + 47, y: cardY + 59, fill: '#52576e', 'font-size': card.sub }, d.cardNode);
+  d.g.dataset.district = d.marker.dataset.district = i;
  });
  return { svg, ground, roads, traffic, vehicles, carLayer, decorNodes, districts, sparkles, idleAll, meteors, w, h };
 }
 
 function animate(scene) {
- const ease = 'cubic-bezier(.2,.7,.2,1)';
- const rise = (n, delay) => n.animate([{ transform: 'translateY(26px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, delay, easing: ease, fill: 'backwards' });
- const drop = (n, delay) => n.animate([{ transform: 'translateY(-44px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .55 }, { transform: 'translateY(-4px)', offset: .8 }, { transform: 'translateY(0)' }], { duration: 620, delay, easing: 'ease-in', fill: 'backwards' });
- const grow = (n, delay) => { n.style.transformBox = 'fill-box'; n.style.transformOrigin = 'center'; n.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.15)', opacity: 1, offset: .7 }, { transform: 'scale(1)' }], { duration: 380, delay, easing: 'ease-out', fill: 'backwards' }); };
- const fade = (n, delay, duration = 500) => n.animate([{ opacity: 0 }, { opacity: 1 }], { duration, delay, fill: 'backwards' });
 
- scene.ground.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 100, easing: ease, fill: 'backwards' });
- fade(scene.roads, 500);
- fade(scene.carLayer, 3600);
- scene.decorNodes.forEach((n, i) => fade(n, 600 + i * 140));
  scene.sparkles.forEach((n, i) => n.animate([{ opacity: .1 }, { opacity: .7 }, { opacity: .1 }], { duration: 2400 + (i % 7) * 400, delay: (i % 11) * 230, iterations: Infinity, easing: 'ease-in-out' }));
- scene.districts.forEach((d, step) => {
-  const t0 = 700 + step * 560;
-  d.rise.forEach((n, q) => rise(n, t0 + q * 100));
-  d.drop.forEach((n, q) => drop(n, t0 + 120 + q * 110));
-  d.pop.forEach((n, q) => grow(n, t0 + 420 + q * 60));
-  grow(d.marker, t0 + 650);
-  if (d.leader) fade(d.leader, t0 + 700, 400);
-  // Cards carry the text visitors read, so they arrive early instead of waiting for each district's build (was t0 + 720, up to 3.7 s).
-  d.cardNode.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 250 + step * 120, easing: ease, fill: 'backwards' });
-  d.idle.forEach(item => loop(item, t0 + 1300));
- });
- scene.idleAll.forEach(item => loop(item, 3200));
+ scene.districts.forEach(d => d.idle.forEach(item => loop(item, 0)));
+ scene.idleAll.forEach(item => loop(item, 0));
  scene.districts.forEach((d, i) => {
   d.ring.style.transformBox = 'fill-box'; d.ring.style.transformOrigin = 'center';
-  d.ring.animate([{ transform: 'scale(1)', opacity: .8 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 2200, delay: 4200 + i * 440, iterations: Infinity, easing: 'ease-out' });
-  if (d.leader) loop({ node: d.spark, along: d.leader.getAttribute('d'), dur: 2600, q: i, back: true }, 4400);
-  if (d.leader) d.leader.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 16 }], { duration: 1100, delay: 4000, iterations: Infinity });
+  d.ring.animate([{ transform: 'scale(1)', opacity: .8 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 2200, delay: 600 + i * 440, iterations: Infinity, easing: 'ease-out' });
+  if (d.leader) loop({ node: d.spark, along: d.leader.getAttribute('d'), dur: 2600, q: i, back: true }, 600);
+  if (d.leader) d.leader.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 16 }], { duration: 1100, delay: 0, iterations: Infinity });
  });
  scene.meteors.forEach((m, q) => {
   const x0 = scene.w * (.45 + q * .3), y0 = 18 + q * 30;
-  m.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `translate(${x0 - 260}px,${y0 + 110}px)`, opacity: 0, offset: .4 }, { transform: `translate(${x0 - 260}px,${y0 + 110}px)`, opacity: 0 }], { duration: 7000, delay: 5000 + q * 3500, iterations: Infinity, easing: 'ease-out' });
+  m.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 0 }, { opacity: .9, offset: .15 }, { transform: `translate(${x0 - 260}px,${y0 + 110}px)`, opacity: 0, offset: .4 }, { transform: `translate(${x0 - 260}px,${y0 + 110}px)`, opacity: 0 }], { duration: 7000, delay: 1500 + q * 3500, iterations: Infinity, easing: 'ease-out' });
  });
  scene.traffic.forEach(({ lane }) => lane.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -18 }], { duration: 900, iterations: Infinity }));
  scene.vehicles.forEach(({ node, dx, dy, i }) => {
   const twin = node.cloneNode(true);
   scene.carLayer.appendChild(twin);
   const period = 2600 + (i % 3) * 500;
-  twin.animate([{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { transform: `translate(${f(dx)}px,${f(dy)}px)`, opacity: 0 }], { duration: period, delay: 3800 + (i % 4) * 520 + period / 2, iterations: Infinity, easing: 'linear' });
-  node.animate([{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { transform: `translate(${f(dx)}px,${f(dy)}px)`, opacity: 0 }], { duration: 2600 + (i % 3) * 500, delay: 3800 + (i % 4) * 520, iterations: Infinity, easing: 'linear' });
+  twin.animate([{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { transform: `translate(${f(dx)}px,${f(dy)}px)`, opacity: 0 }], { duration: period, delay: 200 + (i % 4) * 520 + period / 2, iterations: Infinity, easing: 'linear' });
+  node.animate([{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .88 }, { transform: `translate(${f(dx)}px,${f(dy)}px)`, opacity: 0 }], { duration: 2600 + (i % 3) * 500, delay: 200 + (i % 4) * 520, iterations: Infinity, easing: 'linear' });
  });
 
  function loop(item, delay) {
@@ -591,40 +555,22 @@ function animate(scene) {
 }
 
 if (figure && frame) {
- const narrow = matchMedia('(max-width: 900px)');
+ const narrow = matchMedia('(max-width: 1159px)');
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
- const lang = document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang;
- let copy = locales[lang] || locales.en;
- let setText = () => {};
+ let label = figure.querySelector('img')?.alt || '';
  // Build for the current width; crossing the breakpoint (window resize, rotation) rebuilds the scene.
  const render = () => {
   try {
-   const layout = narrow.matches ? LAYOUTS.compact : LAYOUTS.wide;
-   const scene = build(layout);
+   const scene = build(narrow.matches ? LAYOUTS.compact : LAYOUTS.wide);
+   scene.svg.setAttribute('aria-label', label);
    frame.replaceChildren(scene.svg);
    if (!still && typeof scene.svg.animate === 'function') animate(scene);
-   // Shrink a line that would overflow its card (long translations) instead of letting it spill.
-   const fit = (node, size) => {
-    node.setAttribute('font-size', size);
-    const room = layout.card.w - 58;
-    for (let s = size; s > 9 && node.getComputedTextLength() > room; s -= .5) node.setAttribute('font-size', s - .5);
-   };
-   setText = next => {
-    copy = next;
-    scene.svg.setAttribute('aria-label', copy.heroAlt);
-    scene.districts.forEach((d, i) => {
-     d.title.textContent = copy.heroCallouts[i][0]; d.sub.textContent = copy.heroCallouts[i][1];
-     d.era.textContent = copy.heroEras[ERA[i]].toUpperCase();
-     d.pill.setAttribute('width', f(d.era.getComputedTextLength() + 14));
-     fit(d.title, layout.card.title); fit(d.sub, layout.card.sub);
-    });
-   };
-   setText(copy);
+   frame.dispatchEvent(new CustomEvent('citybuilt'));
   } catch (error) {
    console.warn('Hero unavailable; keeping the static image.', error);
   }
  };
  render();
  narrow.addEventListener('change', render);
- document.addEventListener('homelocale', e => setText(e.detail.copy));
+ document.addEventListener('homelocale', e => { label = e.detail.copy.heroAlt; frame.querySelector('svg')?.setAttribute('aria-label', label); });
 }
