@@ -1,0 +1,159 @@
+/* City theme for Home, Apps, Community and 404: one sky from the header down, the isometric city,
+   and solid district colours. Daylight in the light theme, night in the dark theme. Loaded after
+   homepage.css and site-shell.css; the Japan guide does not load it. */
+html:root .resume-home{
+ --sky-top:#5cc8ff;--sky:linear-gradient(180deg,var(--sky-top) 76px,#b4e8ff 400px,#ecf9ff 620px,#fff 780px);
+ --blue:#1a56db;--coral:#ff8466;--yellow:#ffcb2e;--indigo:#4a3fb5;--green:#0f7a55;--navy:#10234a;
+ --color-canvas:#fff;--color-surface:#f3f9ff;--color-surface-subtle:#eaf4fd;
+ --color-text:var(--navy);--color-text-strong:var(--navy);--color-text-description:#33456b;--color-text-body:#33456b;--color-text-muted:#33456b;
+ --color-accent:var(--blue);--color-accent-soft:#e3f0ff;--color-support:var(--blue);--color-contact:var(--blue);--brand-strong:#123f9f;
+ --color-border:#cfe0f2;--color-section-divider:#dde9f6;--color-border-strong:#a9c3df;
+ --header-bg:var(--sky-top);--header-line:transparent;--track-bg:rgb(255 255 255 / .5);--track-active:#fff;
+ --card-border:#d5e4f4;--card-hover:var(--blue);--chip-bg:#e3f0ff;--chip-ink:#123f9f;
+ background:var(--sky) no-repeat var(--color-canvas);
+}
+html:root[data-theme=dark] .resume-home{
+ --sky-top:#1a2a7a;--sky:linear-gradient(180deg,var(--sky-top) 76px,#3a3f9e 380px,#1c2354 680px,#0f1430 860px);
+ --color-canvas:#0f1430;--color-surface:#182048;--color-surface-raised:#182048;--color-surface-subtle:#222b5c;
+ --color-text:#fff;--color-text-strong:#fff;--color-text-description:#ccd5f2;--color-text-body:#ccd5f2;--color-text-muted:#ccd5f2;
+ --color-accent:#ffd04a;--color-on-accent:var(--navy);--color-accent-soft:#2b3672;--color-support:#ffd04a;--color-on-support:var(--navy);--brand-strong:#ffe08a;
+ --color-border:#36427f;--color-section-divider:#2b3566;--color-border-strong:#5966ad;
+ --header-bg:var(--sky-top);--header-line:transparent;--track-bg:rgb(255 255 255 / .12);--track-active:rgb(255 255 255 / .2);
+ --card-bg:#182048;--card-border:#2b3566;--card-hover:#ffd04a;--chip-bg:#2b3672;--chip-ink:#dbe3ff;
+}
+html:root:has(.resume-home){background:#fff}
+html:root[data-theme=dark]:has(.resume-home){background:#0f1430}
+.resume-home .home-header .support-inline-trigger{border-color:transparent;background:#fff;color:var(--blue)}
+.resume-home .home-header .support-inline-trigger:hover{background:var(--navy);color:#fff}
+html:root[data-theme] #siteHeader .site-theme-toggle{border-color:transparent}
+
+/* Day and night versions of a static picture. */
+.resume-home .night,html[data-theme=dark] .resume-home .day{display:none}
+html[data-theme=dark] .resume-home .night{display:block}
+
+.resume-home .home-foot{padding-block:36px 20px}
+.not-found-code strong{font-family:inherit;font-weight:800}
+
+/* Page heads. */
+.page-title,.statement{font-size:clamp(38px,4.6vw,62px);font-weight:800;text-wrap:balance}
+.page-top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.page-top .page-lead{max-width:62ch}
+.mini-city img{width:100%;height:auto}
+
+/* Home: headline, city, district buttons and the panel they open. */
+.intro{padding-top:44px}
+.statement{text-align:center}
+.statement:lang(ja){word-break:auto-phrase}
+.resume-home .hero-grid{margin-top:36px}
+.hero-art{position:relative;margin-top:4px}
+.hero-picture{aspect-ratio:1232/480}
+.hero-picture :is(img,svg){width:100%;height:100%;object-fit:cover}
+.hero-picture svg{display:block}
+.resume-home [data-district="0"]{--o:var(--blue);--m:#fff}
+.resume-home [data-district="1"]{--o:var(--coral);--m:var(--navy)}
+.resume-home [data-district="2"]{--o:var(--yellow);--m:var(--navy)}
+.resume-home [data-district="3"]{--o:var(--indigo);--m:#fff}
+.resume-home [data-district="4"]{--o:var(--green);--m:#fff}
+.hero-picture svg [data-district]{cursor:pointer;transition:transform .25s ease-out}
+.hero-picture svg .is-hover{filter:brightness(1.08)}
+.hero-picture svg .is-selected{transform:translateY(-9px)}
+/* Light effects must not catch clicks meant for the building behind them. */
+.hero-picture svg :is([fill="url(#hg-next)"],[fill="url(#hg-holo-g)"],[fill="#5fe0a8"],[stroke="#5fe0a8"]){pointer-events:none}
+.resume-home .district{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 12px;border:2px solid transparent;border-radius:14px;background:#fff;color:var(--navy);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 14px -6px rgb(16 35 74 / .35);transition:border-color .15s,background-color .15s}
+.resume-home .district:is(:hover,.is-hover){border-color:var(--o)}
+.resume-home .district[aria-expanded=true]{background:var(--o);color:var(--m)}
+.district-no{display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--o);color:var(--m);font-size:14px;font-weight:800;line-height:1}
+.district[aria-expanded=true] .district-no{background:#fff;color:var(--navy)}
+.district>span:last-child{min-width:0}
+.district :is(small,b,em){display:block;font-style:normal;line-height:1.35}
+.district b{font-size:15px}.district em{font-size:12px}.district small{font-size:12px;font-weight:600}
+#districtPanel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;min-height:236px;padding:28px 32px;border-radius:24px;background:var(--o);color:var(--m)}
+.district-copy h2{font-size:28px;line-height:1.2;letter-spacing:-.025em}
+.district-copy p{margin-top:10px;font-size:17px;line-height:1.55;text-wrap:pretty}
+.district-copy .district-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.district-links a{padding-block:4px;font-size:15px;font-weight:600;text-underline-offset:4px}
+.district-products{display:grid;gap:16px}
+.district-products.n2{grid-template-columns:1fr 1fr}
+.district-products a{overflow:hidden;border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;transition:transform .15s}
+.district-products a:hover{transform:translateY(-3px)}
+.district-products img{display:block;width:100%;height:112px;object-fit:cover;object-position:top}
+.district-products span{display:block;padding:10px 14px 12px;font-size:13px;line-height:1.45}
+.district-products b,.district-items b{display:block;font-size:16px}
+.district-products.n1 a{display:grid;grid-template-columns:3fr 2fr;align-items:center}
+.district-products.n1 img{height:180px;object-position:top left}
+.district-products.n1 span{padding:16px 20px;font-size:14px}
+.district-items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.district-items li{padding:14px 18px;border-radius:14px;background:#fff;color:var(--navy);font-size:14px;line-height:1.45}
+.resume-home #districtPanel :focus-visible{outline-color:currentColor}
+
+/* Daylight repaint of js/hero-graph.mjs, whose own colours are the night city. */
+html:not([data-theme=dark]) .hero-picture{
+ & [fill="#243067"]{fill:#8ad67c}& [fill="#1e295b"]{fill:#5fb457}& [fill="#17214c"]{fill:#4a9c47}
+ & [fill="#1c2653"]{fill:#d9a066}& [fill="#151e46"]{fill:#c98b52}& [fill="#0f173c"]{fill:#ad7340}
+ & [stroke="#334592"]{stroke:#6fbf65}
+ & polygon[fill="#171f44"]{fill:#5b6b8c}
+ & polygon[fill="#4656a0"]{fill:#fdf6e3}& polygon[fill="#394990"]{fill:#e6d9b8}& polygon[fill="#2d3c80"]{fill:#d3c39c}
+ & polygon[fill="#3247a7"]{fill:#e3f1ff}& polygon[fill="#293c92"]{fill:#b9d3ee}& polygon[fill="#20317d"]{fill:#9dbce0}
+ & [filter="url(#hg-blur)"]{opacity:.22}
+ & [fill="url(#hg-glow)"],& [fill="url(#hg-beam)"]{display:none}
+}
+
+/* Apps: each group is one district-coloured block of white cards. */
+.library{margin-top:32px}
+.resume-home .catalog-group{--o:var(--blue);--m:#fff;padding:28px;border-radius:24px;background:var(--o)}
+.resume-home .catalog-group+.catalog-group{margin-top:24px}
+.resume-home .tone-utilities{--o:var(--green)}
+.resume-home .tone-learning{--o:var(--yellow);--m:var(--navy)}
+.resume-home .tone-experiments{--o:var(--coral);--m:var(--navy)}
+.catalog-group .section-heading{color:var(--m)}
+.resume-home .catalog-group .glyph{border:0;background:var(--o);color:var(--m)}
+.resume-home .catalog-group .app-card{padding:20px;border-color:transparent}
+.resume-home .catalog-group a:focus-visible{outline-color:var(--m)}
+
+/* Community: coral for security reports, blue for merged pull requests. */
+.resume-home .repo{--o:var(--blue);--m:#fff}
+.resume-home #security-reports .repo{--o:var(--coral);--m:var(--navy)}
+.resume-home .repo>header{border-bottom:0;background:var(--o);color:var(--m)}
+.resume-home .repo>header :is(.repo-desc,h3 a:hover){color:inherit}
+.resume-home .repo>header a:focus-visible{outline-color:var(--m)}
+.resume-home .pcount{background:#fff;color:var(--navy)}
+.community-block{margin-top:44px}
+
+@media(min-width:1160px){
+ /* Four cards to a row; a short last row stretches so no block ends half empty. */
+ .card-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+ .app-card{grid-column:span 3}
+ .card-grid:has(>:nth-child(4n+3):last-child)>:nth-last-child(-n+3){grid-column:span 4}
+ .card-grid:has(>:nth-child(4n+2):last-child)>:nth-last-child(-n+2){grid-column:span 6}
+ .card-grid:has(>:nth-child(4n+5):last-child)>:nth-last-child(-n+5){grid-column:span 4}
+ .card-grid:has(>:nth-child(4n+5):last-child)>:nth-last-child(-n+2){grid-column:span 6}
+ #districts .district{position:absolute;z-index:1;width:228px}
+ .district[data-district="0"]{left:0;top:40px}.district[data-district="1"]{left:0;top:170px}.district[data-district="2"]{left:0;top:300px}
+ .district[data-district="3"]{right:0;top:96px}.district[data-district="4"]{right:0;top:256px}
+}
+@media(max-width:1159px){
+ .hero-picture{aspect-ratio:600/400;max-width:680px;margin-inline:auto}
+ #districts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+ .resume-home .district{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+ .district em{display:none}
+ #districtPanel{order:9;grid-column:1/-1;min-height:0;padding:26px}
+}
+@media(max-width:900px){.page-top{grid-template-columns:minmax(0,1fr) 240px;gap:28px}}
+@media(max-width:720px){
+ .resume-home .home-header{background:none}
+ .intro{padding-top:28px}.statement{text-align:left}
+ .page-top{grid-template-columns:minmax(0,1fr);gap:8px}
+ .mini-city{max-width:260px;margin-inline:auto}
+ #districts{grid-template-columns:minmax(0,1fr)}
+ .resume-home .district{flex-direction:row;align-items:center;gap:12px;min-height:60px;padding:9px 14px 9px 12px}
+ .district b{font-size:17px}.district :is(em,small){display:block;font-size:14px}
+ #districtPanel{order:0;grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 20px;border-radius:18px}
+ .district-copy h2{display:none}.district-copy h2+p{margin-top:0}
+ .resume-home .catalog-group{padding:20px 16px;border-radius:20px}
+}
+@media(max-width:480px){
+ .district-products.n2,.district-products.n1 a{grid-template-columns:minmax(0,1fr)}
+ .district-products.n1 img{height:130px}
+ .district-items{gap:10px}.district-items li{padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){.hero-picture svg [data-district],.district-products a{transition:none}}
