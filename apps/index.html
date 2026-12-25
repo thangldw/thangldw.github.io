@@ -6,23 +6,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Apps — Unclear problems, made dependable</title>
   <meta name="description" content="Tools, utilities, study apps and games built by Thang Luu. The engineering tools link to their source and README on GitHub.">
-  <meta name="theme-color" content="#5cc8ff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a2a7a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eceff2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18212d" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://thangldw.github.io/apps/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Apps — Unclear problems, made dependable">
   <meta property="og:description" content="Tools, utilities, study apps and games built by Thang Luu. The engineering tools link to their source and README on GitHub.">
   <meta property="og:url" content="https://thangldw.github.io/apps/">
-  <meta property="og:image" content="https://thangldw.github.io/assets/social-home.jpg">
+  <meta property="og:image" content="https://thangldw.github.io/assets/social-home.jpg?v=20261225">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=20261125b">
+  <link rel="icon" href="/favicon.svg?v=20261225">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/icons.css?v=a996daa4">
   <link rel="stylesheet" href="/css/tokens.css?v=1a39b95d">
   <link rel="stylesheet" href="/css/support-dialog.css?v=731d8815">
-  <link rel="stylesheet" href="/css/homepage.css?v=4acec96f">
+  <link rel="stylesheet" href="/css/homepage.css?v=6b939d83">
   <link rel="stylesheet" href="/css/site-shell.css?v=1beef933">
-  <link rel="stylesheet" href="/css/city.css?v=d40c8856">
+  <link rel="stylesheet" href="/css/city.css?v=11117a3d">
   <script src="/js/site-shell.js?v=7d8f8a76"></script>
   <script defer src="/js/support-dialog.js?v=ff035f1a"></script>
   <script defer src="/js/analytics.js?v=de8ae68e"></script>
@@ -30,10 +31,10 @@
 <body class="site-page resume-home" data-page-kind="product" data-page="apps">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">
-  <a class="site-brand" href="/" aria-label="Thang Luu home"><span class="site-brand-mark" aria-hidden="true">t:&gt;</span><span>Thang Luu</span></a><nav class="site-nav" aria-label="Site"><a href="/apps/" data-site-nav="apps">Apps</a><a href="/community/" data-site-nav="community">Community</a></nav>
+  <a class="site-brand" href="/" aria-label="Thang Luu home"><span class="site-brand-mark" aria-hidden="true">t&gt;</span><span>Thang Luu</span></a><nav class="site-nav" aria-label="Site"><a href="/apps/" data-site-nav="apps">Apps</a><a href="/community/" data-site-nav="community">Community</a></nav>
   <div class="header-actions">
     <span id="supportSlot"></span>
-    <div class="locale-switch" role="group" aria-label="Display language"><button type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="vi" aria-label="Tiếng Việt" aria-pressed="false">VI</button><button type="button" data-lang="ja" aria-label="日本語" aria-pressed="false">JA</button><button type="button" data-lang="zh" aria-label="中文" aria-pressed="false">CN</button></div>
+    <div class="locale-switch" role="group" aria-label="Display language"><button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langList" aria-label="EN, English">EN</button><div class="lang-list" id="langList" hidden><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div>
     <button type="button" class="site-theme-toggle" id="themeToggle" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
   </div>
 </div></header>
@@ -43,15 +44,14 @@
   <div class="page-top"><div>
   <h1 class="page-title" id="apps-title" data-home="projects">Apps</h1>
   <p class="page-lead" data-copy="intro">Tools, utilities, study apps and games I built. The engineering tools link to their source and README on GitHub.</p>
-  </div><div class="mini-city" aria-hidden="true"><img class="day" src="/assets/city-day.svg#svgView(viewBox(316,0,600,480))" width="600" height="480" alt="" loading="lazy"><img class="night" src="/assets/city-night.svg#svgView(viewBox(316,0,600,480))" width="600" height="480" alt="" loading="lazy"></div></div>
-  <nav class="pills" aria-label="Browse project groups"><button type="button" data-group="all" aria-pressed="true" disabled>All</button><button type="button" data-group="engineering" aria-pressed="false" disabled>Engineering</button><button type="button" data-group="utilities" aria-pressed="false" disabled>Utilities</button><button type="button" data-group="learning" aria-pressed="false" disabled>Learning</button><button type="button" data-group="experiments" aria-pressed="false" disabled>Games and experiments</button></nav>
+  </div></div>
   <p class="sr-only" id="projectCount" role="status" aria-live="polite">Loading projects…</p>
   <div class="library" id="catalog" role="region" aria-label="Apps" tabindex="-1"><p class="catalog-state">Loading projects…</p></div>
 </section>
 </main>
 <footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>
 <script src="/js/projects-data.js?v=4f5d47a4"></script>
-<script type="module" src="/js/homepage.js?v=a348961a"></script>
-<script type="module" src="/js/apps-catalog.js?v=ab5355e3"></script>
+<script type="module" src="/js/homepage.js?v=d582db51"></script>
+<script type="module" src="/js/apps-catalog.js?v=c0042aa5"></script>
 </body>
 </html>

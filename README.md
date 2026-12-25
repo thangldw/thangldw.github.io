@@ -10,16 +10,16 @@ There is no build step and no runtime dependency. Node scripts only check and sy
 
 | Route | Content | Source |
 | --- | --- | --- |
-| `/` | Profile, hero graph, areas of work, contact | `index.html`, `js/homepage.js`, `js/hero-graph.mjs` |
-| `/apps/` | Project cards grouped by purpose, filterable with `?group=` | `apps/index.html`, `js/projects-data.json` |
-| `/community/` | Merged open-source pull requests per upstream repository | `community/index.html`, `js/community-section.mjs` |
+| `/` | Profile, contact, ink-drawn city and five areas of work | `index.html`, `js/homepage.js`, `js/hero-graph.mjs`, `js/home-city.mjs` |
+| `/apps/` | Index of every project with a reading pane; `?group=` opens the first project of a group | `apps/index.html`, `js/apps-catalog.js`, `js/projects-data.json` |
+| `/community/` | Security reports and merged pull requests, one repository at a time | `community/index.html`, `js/community-section.mjs` |
 | `/japan-pr-guide/` | Standalone Japan HSP (Kodo) and permanent-residence planning tool (generated) | `_sources/japan-pr-guide/` |
-| `/404.html` | Terminal-style not-found page that lists the real routes and suggests the closest one | `404.html`, `css/404.css`, `js/not-found.mjs` |
+| `/404.html` | Building lot with a crane; links the main pages and suggests the closest real route | `404.html`, `css/404.css`, `js/not-found.mjs` |
 
 Browser apps Igo (`/igo/`), BizRoll (`/bizroll/`), JetRise (`/jetrise/`), Blue Strait (`/bluestrait/`), Stormfinal (`/stormfinal/`) and Hinata (`/hinata/`)
 are published from their own repositories under the same origin. Desktop apps (Kowairo, KakeFlow, Macinity, Thrum) and
 tools link to their GitHub repositories or releases from the catalog.
-The 404 page lists their routes; the Cloudflare Workers study apps are linked from the catalog.
+The 404 page suggests their routes for mistyped addresses; the Cloudflare Workers study apps are linked from the catalog.
 Redirect stub pages are not allowed: link to the canonical route. Old `/#apps` and `/#community`
 links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwards retired `/cert/` routes from the 404 page.
 
@@ -45,7 +45,7 @@ links are forwarded by `js/homepage.js`, and `js/legacy-route-redirect.js` forwa
 ## Shared shell
 
 `shared/shell.mjs` holds the single copy of the header and footer. `scripts/sync-shell.mjs` writes it into every
-page listed in `shellPages` (`localized` variant on Home, Apps and Community; `plain` on 404 and Japan Kodo & PR Guide)
+page listed in `shellPages` (`localized` variant, with the language button, on Home, Apps, Community and 404; `plain` on Japan Kodo & PR Guide)
 and appends a content-hash `?v=` to every `/css` and `/js` reference, including module imports, so a changed file
 always gets a new URL.
 
@@ -83,11 +83,13 @@ access and is not part of `npm test`.
 1. Keep `id` unique and stable.
 2. Fill every required field and use an `https://` or root-relative destination.
 3. Add translations for the card in `js/project-translations.mjs` (vi, ja, zh).
-4. Run `npm test` and check `/apps/` locally.
+4. Optional: add a 1200×750 screenshot as `assets/shots/<id>.webp` and list the id in `shots` in `js/apps-catalog.js`.
+5. Run `npm test` and check `/apps/` locally.
 
 ## Localization
 
-Home, Apps and Community support EN, VI, JA and ZH through `js/site-locale.mjs`, `js/home-locales.mjs`,
+Home, Apps, Community and 404 support EN, VI, JA and ZH. `js/site-locale.mjs` picks `?lang=`, then the visitor's own choice
+(kept in `localStorage`), then the browser language, then English. Copy lives in `js/home-locales.mjs`, `js/not-found.mjs`,
 `js/community-locales/` and `js/project-translations.mjs`. Product names and identifiers stay untranslated.
 
 ## Support dialog

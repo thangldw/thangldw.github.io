@@ -1,25 +1,20 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=c3761274';
+import { locales } from './home-locales.mjs?v=42928ed7';
 
 const GITHUB = 'https://github.com/thangldw/';
 const MAIL = 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thangldw%40gmail.com';
-// done (0), now (1) or next (2)
-const ERA = [0, 0, 1, 1, 2];
 const LINKS = [[MAIL], ['/apps/', '/community/'], [`${GITHUB}ragops`], [MAIL], [MAIL]];
-const PRODUCTS = [[], [['KakeFlow', 'kakeflow', 800, 450], ['Fumint', 'fumint', 800, 500]], [['RAGOps', 'ragops', 800, 764]], [], []];
 export const DEFAULT = 2;
 
 export function buttons(copy, current) {
- return copy.heroCallouts.map(([title, sub], i) => `<button type="button" class="district" data-district="${i}" aria-controls="districtPanel" aria-expanded="${i === current}"><span class="district-no" aria-hidden="true">${i + 1}</span><span><small>${copy.heroEras[ERA[i]]}</small><b>${title}</b><em>${sub}</em></span></button>`).join('');
+ return copy.heroCallouts.map(([title, sub], i) => `<button type="button" class="district" data-district="${i}" aria-controls="districtPanel" aria-expanded="${i === current}"><b>${title}</b><em>${sub}</em></button>`).join('');
 }
 
 export function panel(copy, i) {
  const { text, items, links } = copy.districts[i];
- const list = PRODUCTS[i].length
-  ? `<div class="district-products n${PRODUCTS[i].length}">${PRODUCTS[i].map(([name, id, w, h], q) => `<a href="${GITHUB}${id}"><img src="/assets/shots/${id}.webp" width="${w}" height="${h}" alt=""><span><b>${name}</b>${items[q]}</span></a>`).join('')}</div>`
-  : `<ul class="district-items">${items.map(([name, note]) => `<li><b>${name}</b>${note}</li>`).join('')}</ul>`;
+ const list = `<ul class="district-items">${items.map(([name, note]) => `<li><b>${name}</b>${note}</li>`).join('')}</ul>`;
  return `<div class="district-copy"><h2>${copy.heroCallouts[i][0]}</h2><p>${text}</p><p class="district-links">${links.map((label, q) => `<a href="${LINKS[i][q]}">${label}</a>`).join('')}</p></div>${list}`;
 }
 
@@ -41,6 +36,7 @@ if (figure) {
   panelNode.dataset.district = i;
   panelNode.setAttribute('aria-label', copy.heroCallouts[i][0]);
   panelNode.innerHTML = panel(copy, i);
+  figure.dispatchEvent(new CustomEvent('districtchange', { detail: i }));
   // On phones the panel opens right under its button; wider layouts place it with CSS.
   box.querySelector(`button[data-district="${i}"]`).after(panelNode);
  }
@@ -49,7 +45,7 @@ if (figure) {
  for (const [type, on] of [['mouseover', true], ['mouseout', false]]) {
   figure.addEventListener(type, event => { const hit = pick(event); if (hit) all(hit.dataset.district).forEach(node => node.classList.toggle('is-hover', on)); });
  }
- picture.addEventListener('citybuilt', () => all(current).forEach(node => { if (!node.matches('button')) node.classList.add('is-selected'); }));
+ picture.addEventListener('citybuilt', () => select(current));
  document.addEventListener('homelocale', event => {
   copy = event.detail.copy;
   const focused = document.activeElement?.closest?.('#districts button')?.dataset.district;

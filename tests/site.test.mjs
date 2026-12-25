@@ -100,7 +100,7 @@ test('404 suggestions point at real pages and catch typos', async () => {
   const { routes, closest } = await import('../js/not-found.mjs');
   for (const [route] of routes.filter(([r]) => !projectSites.includes(r))) assert.ok(existsSync(join(root, route.endsWith('/') ? join(route, 'index.html') : route)), route);
   const html = read('404.html');
-  for (const [route] of routes) assert.ok(html.includes(`href="${route}"`), `404.html lacks ${route}`);
+  for (const route of ['/', '/apps/', '/community/', '/japan-pr-guide/']) assert.ok(html.includes(`href="${route}"`), `404.html lacks ${route}`);
   assert.equal(closest('/app'), '/apps/');
   assert.equal(closest('/Apps/index.html'), '/apps/');
   assert.equal(closest('/communty/'), '/community/');
@@ -129,7 +129,7 @@ test('home page numbers match the catalog and the community page', async () => {
   const { locales } = await import('../js/home-locales.mjs');
   const { projects } = JSON.parse(read('js/projects-data.json'));
   const merged = read('community/index.html').split('id="merged"')[1];
-  const repos = merged.match(/<section class="repo"/g).length;
+  const repos = merged.match(/<section class="repo[ "]/g).length;
   const prs = merged.match(/class="pr-row"/g).length;
   for (const [lang, { districts }] of Object.entries(locales)) {
     const numbers = districts[1].text.match(/\d+/g).map(Number).sort((a, b) => a - b);
@@ -143,4 +143,30 @@ test('home page ships the same English districts the script renders', async () =
   const html = read('index.html').replaceAll(' &amp; ', ' & ');
   assert.ok(html.includes(buttons(locales.en, DEFAULT)), 'district buttons');
   assert.ok(html.includes(panel(locales.en, DEFAULT)), 'district panel');
+});
+
+test('the first visit follows the browser language', async () => {
+  const { detectLocale } = await import('../js/site-locale.mjs');
+  assert.equal(detectLocale(['vi-VN', 'en-US']), 'vi');
+  assert.equal(detectLocale(['fr-FR', 'ja']), 'ja');
+  assert.equal(detectLocale(['zh-TW']), 'zh');
+  assert.equal(detectLocale(['fr-FR']), 'en');
+  assert.equal(detectLocale([undefined]), 'en');
+});
+
+test('catalog screenshots exist and belong to a project', () => {
+  const { projects } = JSON.parse(read('js/projects-data.json'));
+  const listed = [...read('js/apps-catalog.js').match(/const shots = new Set\(\[(.*?)\]\)/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).sort();
+  assert.deepEqual(readdirSync(join(root, 'assets/shots')).map(name => name.replace('.webp', '')).sort(), listed);
+  for (const id of listed) assert.ok(projects.some(p => p.id === id), id);
+});
+
+test('community index counts match the entries it opens', () => {
+  const html = read('community/index.html');
+  const lines = [...html.matchAll(/class="line" href="#([^"]+)"[^>]*>[^<]*<span>(\d+)</g)];
+  assert.equal(lines.length, html.match(/<section class="repo[ "]/g).length);
+  for (const [, id, count] of lines) {
+    const repo = html.split(`id="${id}"`)[1].split('</section>')[0];
+    assert.equal(repo.match(/class="pr-row"/g).length, Number(count), id);
+  }
 });

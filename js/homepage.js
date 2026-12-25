@@ -1,10 +1,9 @@
-import { locales } from './home-locales.mjs?v=c3761274';
-import { bindLocaleSwitch } from './site-locale.mjs?v=6fd22c76';
+import { locales } from './home-locales.mjs?v=42928ed7';
+import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
 const root = document.documentElement;
 const page = document.body.dataset.page;
 const themeButton = document.getElementById('themeToggle');
-const localeButtons = [...document.querySelectorAll('.locale-switch button')];
 let locale = 'en';
 
 // The home page used to carry #apps and #community sections; keep those links working.
@@ -37,7 +36,6 @@ function renderLocale() {
  document.querySelector('.skip-link').textContent = t.skip;
  document.querySelector('.site-brand').setAttribute('aria-label', t.home);
  document.querySelector('.locale-switch').setAttribute('aria-label', t.languageSwitch);
- localeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === locale)));
  document.querySelectorAll('[data-home]').forEach(el => {
   const key = el.dataset.home;
   el.textContent = derived[key] ? derived[key](t) : t[key];

@@ -34,7 +34,7 @@ components:
 
 ## Overview
 
-Thang Luu's homepage is the visual reference for a multilingual Data/AI/FDE portfolio and its application catalog. The interface should feel restrained, readable, and deliberate. The signature is the `t:>` mark; the content carries the identity. Avoid ornamental gradients, decorative panels, and a competing visual system per route.
+Thang Luu's homepage is the visual reference for a multilingual Data/AI/FDE portfolio and its application catalog. The interface should feel restrained, readable, and deliberate. The signature is the `t>` mark (favicon and Japan guide header); the content carries the identity. Avoid ornamental gradients, decorative panels, and a competing visual system per route.
 
 Official site design system (ownership model B): **`css/tokens.css` is the canonical runtime source**. This document mirrors accepted values and explains their purpose. `css/site-shell.css` owns reusable logo and control recipes. `css/support-dialog.css` owns the shared support overlay. Route CSS owns composition and responsive placement, and consumes tokens rather than another palette or type scale.
 
@@ -54,17 +54,19 @@ Family, size, line height, weight, and tracking are independent shared tokens. U
 
 ## Layout
 
-Portfolio pages (Home, `/apps/`, `/community/`): one centered column (1120px content, 56/32/20px gutters) under one sky-coloured `.site-header` that continues into the page background with the blue `t:>` tile, Apps · Community links as a pill-shaped segmented control, an EN/VI/JA/CN switch in the same control style and the theme toggle; the header is static at ≤720px. Home is a centred headline over `js/hero-graph.mjs` (an isometric city of five districts joined by data roads, static under `prefers-reduced-motion`), five district buttons, the panel for the selected district (`js/home-city.mjs`), then bio and contact buttons. `/apps/` is one district-coloured block of white cards per group; `/community/` lists one row per PR with Problem and Approach, plus a security-reports placeholder that stays empty until disclosures are public. Section headings are sentence case without eyebrow labels.
+Portfolio pages (Home, `/apps/`, `/community/`, 404): one centered column (1120px content, 56/32/20px gutters). The `.site-header` and the opening section share one cool paper colour that runs edge to edge; the rest of the page is white. The header is plain text: the name, Apps · Community, the support link, one language button with a list, and the theme toggle; it is static at ≤720px. Home puts the headline, biography and contact beside `js/hero-graph.mjs` (an ink-drawn city of five districts, static under `prefers-reduced-motion`), then five district buttons and the panel of the chosen one (`js/home-city.mjs`). `/apps/` and `/community/` are an index with a reading pane (`js/reading-pane.mjs`): everything is listed at once, the chosen entry opens beside the list, or under its line below 900px. Section headings are sentence case without eyebrow labels.
 
 The `--space-*` tokens preserve accepted spacing while removing local literals; semantic legacy spacing aliases remain supported. Dimensions that express a layout (column width, breakpoint, or frame maximum) can stay route-specific. Pages with a floating support action must keep the bottom-right safe area clear of essential links. Home (header) places the trigger inline through `#supportSlot` instead, so they have no floating action. There is one trigger: with a `#supportSlot` (Home, product pages, 404 and Japan PR Guide headers) it sits in that slot at full size, and at ≤720px `js/support-dialog.js` turns it into a compact 44px icon button fixed to the bottom-right corner (`.support-compact-trigger`, label kept for assistive tech) with the footer padded clear of it. Pages without a slot keep the legacy floating button. Portfolio subpages, case studies, and product introductions use the opt-in `css/compact-footer.css` layout: a centered signature with the page or app name, the current year, and the English line “thang. crafted with care. stay steadfast, stay free”. Portfolio pages use the same floating support button as Japan PR Guide. Load the shared support stylesheet and script and let the script mount the button directly on the page body.
 
-## City theme
+## Ink theme
 
-Home, `/apps/`, `/community/` and 404 load `css/city.css` after the shared sheets. Light is daytime: the header and page top are one sky gradient (`#5cc8ff` → `#b4e8ff` → white) with navy `#10234a` text and a `#1a56db` accent. Dark is night: `#1a2a7a` → `#3a3f9e` → `#0f1430` with white text and a `#ffd04a` accent. Solid district colours: blue `#1a56db`, green `#0f7a55` and indigo `#4a3fb5` carry white text; coral `#ff8466` and yellow `#ffcb2e` carry navy text. Apps groups, community repo headers and the home panel all use these. `assets/city-day.svg` and `assets/city-night.svg` are still copies of the hero for page heads and first paint. The Japan guide does not load this theme and keeps the base palette below.
+Home, `/apps/`, `/community/` and 404 load `css/city.css` after the shared sheets. The look is an architect's drawing: one deep blue ink (`#14243d`) on cool paper (`#eceff2`) and white, hairline rules, 4px corners, medium-weight headings, no gradients, glows or shadows. Dark reverses it: `#eaf0f6` ink on `#18212d` paper over `#111821`. The only strong colour is the inked-in part of a drawing (`--on-top`, `--on-left`, `--on-right`), which marks the selected district or the floors that have been built.
+
+Drawings come from `js/ink-draw.mjs`: isometric boxes and cylinders whose faces carry the classes `top`, `left`, `right`, `pane`, `shade` and `wire`; the stylesheet colours them, so both themes use the same drawing. `assets/city.svg` is a still of the city for visitors without JavaScript. The favicon is `t>` in white and light blue on ink. The Japan guide does not load this theme and keeps the base palette below.
 
 ## Base palette (blue)
 
-The Japan PR Guide header uses the `.resume-home` palette in `css/homepage.css`, which the city theme repaints for the other pages. It overrides the core roles. The look is a blue `#3f57d1` brand on a warm cream canvas, white cards and tabs with large radii, thin warm borders and very light shadows. Pastel green, amber and red stay reserved as signal colors (ready, caution, risk), so the brand blue never reads as a status. Sister apps that adopt this look should copy these values.
+The Japan PR Guide header uses the `.resume-home` palette in `css/homepage.css`, which the ink theme repaints for the other pages. It overrides the core roles. The look is a blue `#3f57d1` brand on a warm cream canvas, white cards and tabs with large radii, thin warm borders and very light shadows. Pastel green, amber and red stay reserved as signal colors (ready, caution, risk), so the brand blue never reads as a status. Sister apps that adopt this look should copy these values.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -78,7 +80,7 @@ The Japan PR Guide header uses the `.resume-home` palette in `css/homepage.css`,
 | Accent soft (hover fills) / chips | `#eef0fc` / `#f0f2fd` on `#3246b2` ink | `#232a4a` / `#222846` on `#c0c8f5` ink |
 | Card hover border | `#c4ccf3` | `#4b5694` |
 
-Translucent tiles on the blue banner use white at 12–18% alpha with white text. Signal tones (`--tone-{mint,mustard,rose}-{bg,line,ink,dot}`): ready/green `#f0faf3`/`#cdebd6`/`#2e7d46`/`#5ec269`, caution/amber `#fefaea`/`#f3e5b5`/`#8f6512`/`#e2b53e`, risk/red `#fcf2f2`/`#f4dada`/`#b04a4a`/`#d67272`. Neutral groups also use sky `#f4f9ff`/`#2f6aa3` and cream `#fffdf4`. Each ink meets WCAG AA on its fill; dark variants are in `css/homepage.css`. Cards use `--card-radius` (20px), segmented controls 16px tracks with 12px items, buttons 12–14px. The 404 terminal is deep navy `#192144` (dark `#141a33`) with `#cbd1eb` text and `#99a7e6` links.
+Translucent tiles on the blue banner use white at 12–18% alpha with white text. Signal tones (`--tone-{mint,mustard,rose}-{bg,line,ink,dot}`): ready/green `#f0faf3`/`#cdebd6`/`#2e7d46`/`#5ec269`, caution/amber `#fefaea`/`#f3e5b5`/`#8f6512`/`#e2b53e`, risk/red `#fcf2f2`/`#f4dada`/`#b04a4a`/`#d67272`. Neutral groups also use sky `#f4f9ff`/`#2f6aa3` and cream `#fffdf4`. Each ink meets WCAG AA on its fill; dark variants are in `css/homepage.css`. Cards use `--card-radius` (20px), segmented controls 16px tracks with 12px items, buttons 12–14px.
 
 ## Elevation & Depth
 
@@ -100,7 +102,7 @@ Controls use `--radius-control`; dialogs use `--radius-dialog`. The logo uses `-
 
 The logo never adopts link underline or changes its geometry on hover. Controls have hover, pressed, focus-visible and disabled recipes; keyboard/ARIA semantics remain the responsibility of runtime behavior. Touch controls are at least 44px high. Navigation links retain link semantics. Every theme toggle is `#themeToggle.site-theme-toggle` with a Font Awesome moon/sun icon that `js/site-shell.js` swaps; routes do not render their own glyph.
 
-Across the shared shell, language selectors, theme toggles and lesson pagination use neutral text on a transparent background in both themes. The selected language has a 1px underline. Hover and press add a neutral fill, and keyboard focus shows an outline.
+Across the shared shell, language selectors, theme toggles and lesson pagination use neutral text on a transparent background in both themes. On portfolio pages the language button shows the current code and the selected language is bold in its list. Hover and press add a neutral fill, and keyboard focus shows an outline.
 
 
 Before release, run `npm test` and check rendered Home, Apps, Community and 404 in both themes and at mobile width by hand.
