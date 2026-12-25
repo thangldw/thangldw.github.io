@@ -25,10 +25,6 @@ body {
   font-family: var(--site-font-ui);
 }
 
-.certification-hub {
-  font-family: var(--site-font-ui);
-}
-
 button,
 input,
 select,
@@ -112,10 +108,6 @@ textarea {
   transition: border-color .2s, color .2s, transform .2s;
 }
 
-.site-brand-dot {
-  color: var(--site-brand-accent);
-}
-
 .site-brand:any-link,
 .site-brand:any-link:is(:hover, :focus, :active),
 .site-brand:any-link span {
@@ -136,12 +128,6 @@ textarea {
   border-radius: 8px;
   outline: 2px solid var(--site-brand-accent);
   outline-offset: 4px;
-}
-
-.site-theme-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
 }
 
 .site-theme-toggle {
@@ -167,24 +153,6 @@ textarea {
 .site-theme-toggle:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-}
-
-.site-foot {
-  width: 100%;
-  margin: 0;
-  padding: 20px 0;
-  background: var(--color-canvas);
-  color: var(--color-text-muted);
-  font: 400 12px/1.5 var(--font-mono);
-  text-align: center;
-}
-
-.site-foot .site-shell-inner {
-  height: auto;
-}
-
-.site-foot span {
-  color: var(--color-text-strong);
 }
 
 @media (max-width: 900px) {
@@ -213,11 +181,6 @@ textarea {
     border-radius: 10px 4px;
     font-size: 13px;
   }
-
-  .site-foot {
-    padding-block: 20px;
-    font-size: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -234,32 +197,31 @@ textarea {
 
 /* Canonical recipes. Route CSS owns placement, not component appearance. */
 html:root { background: var(--color-canvas); scrollbar-color: var(--color-scrollbar) var(--color-canvas); }
-.site-brand, .app-owner-brand.site-brand {
+.site-brand {
  gap: var(--logo-gap); min-height: var(--logo-mark-size); color: var(--site-brand-ink);
  font-family: var(--font-ui); font-size: var(--logo-text-size); font-weight: var(--weight-bold);
  letter-spacing: var(--tracking-heading); text-decoration: none;
 }
-.site-brand .site-brand-mark, .app-owner-brand .site-brand-mark {
+.site-brand .site-brand-mark {
  width: var(--logo-mark-size); height: var(--logo-mark-size); padding: 0;
  border-width: var(--logo-border-width); border-radius: var(--logo-radius);
  font-family: var(--font-mono); font-size: var(--logo-mark-text); line-height: 1;
 }
-:is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button) {
+:is(.ui-button,.site-theme-toggle,.locale-switch button) {
  font-family: var(--font-ui); color: var(--color-text); background: var(--color-control);
  border: 1px solid var(--color-border); border-radius: var(--radius-control);
  cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
 }
-:is(.ui-button,.contact-actions button){font-size:var(--text-body-sm);padding:var(--space-10) var(--space-14);min-height:var(--control-size)}
-:is(.ui-icon-button,.site-theme-toggle,.carousel-controls button){display:grid;place-items:center;width:var(--control-size);height:var(--control-size);min-width:var(--control-size);padding:0;border-radius:50%}
-:is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button):hover:not(:disabled){border-color:var(--color-accent);background:var(--color-control-hover);color:var(--color-accent)}
-:is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button):active:not(:disabled){background:var(--color-control-active)}
-:is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button):focus-visible{outline:var(--focus-width) solid var(--color-accent);outline-offset:var(--focus-offset)}
-:is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button):disabled{opacity:var(--disabled-opacity);cursor:default}
+button.ui-button{font-size:var(--text-body-sm);padding:var(--space-10) var(--space-14);min-height:var(--control-size)}
+button.site-theme-toggle{display:grid;place-items:center;width:var(--control-size);height:var(--control-size);min-width:var(--control-size);padding:0;border-radius:50%}
+:is(.ui-button,.site-theme-toggle,.locale-switch button):hover:not(:disabled){border-color:var(--color-accent);background:var(--color-control-hover);color:var(--color-accent)}
+:is(.ui-button,.site-theme-toggle,.locale-switch button):active:not(:disabled){background:var(--color-control-active)}
+:is(.ui-button,.site-theme-toggle,.locale-switch button):focus-visible{outline:var(--focus-width) solid var(--color-accent);outline-offset:var(--focus-offset)}
+:is(.ui-button,.site-theme-toggle,.locale-switch button):disabled{opacity:var(--disabled-opacity);cursor:default}
 .locale-switch button{background:transparent;font-size:var(--text-caption);border-color:transparent}
 
-/* Standalone app headers and the classic certification shell use alternate theme controls. */
-html:root[data-theme] :is(.locale-switch button, .carousel-controls button, .lesson-pagination button,
-              .site-theme-toggle, #themeToggle, .hub-theme-toggle, .theme-button) {
+/* Language and theme controls stay neutral. */
+html:root[data-theme] :is(.locale-switch button, .site-theme-toggle, #themeToggle) {
   color: var(--color-neutral-control-text);
   background: transparent;
   border-color: transparent;
@@ -288,49 +250,20 @@ html:root[data-theme] :is(.locale-switch button, .carousel-controls button, .les
   }
 }
 
-/* An SVG loaded as an image cannot inherit the theme button's currentColor. */
-@media (forced-colors: none) {
-  html[data-theme="light"] #themeToggle > img[src$="/moon.svg"] {
-    filter: brightness(0) invert(35.7%);
-  }
-  html[data-theme="dark"] #themeToggle > img[src$="/sun.svg"] {
-    filter: brightness(0) invert(73.7%);
-  }
-}
-
 @media(max-width:720px){
  .site-page .site-header:has(> .site-shell-inner .locale-switch){height:auto}
  .site-header .site-shell-inner:has(.locale-switch){
    height:auto; min-height:var(--space-64); padding-block:var(--space-8);
    flex-wrap:wrap; gap:var(--space-4) var(--space-12);
  }
- .site-brand, .app-owner-brand.site-brand{min-height:var(--logo-mark-size-mobile)}
- .site-brand .site-brand-mark,.app-owner-brand .site-brand-mark{width:var(--logo-mark-size-mobile);height:var(--logo-mark-size-mobile);font-size:var(--logo-mark-text-mobile)}
- :is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button){min-height:var(--control-size-touch)}
- :is(.ui-icon-button,.site-theme-toggle,.carousel-controls button){width:var(--control-size-touch);height:var(--control-size-touch);min-width:var(--control-size-touch)}
+ .site-brand{min-height:var(--logo-mark-size-mobile)}
+ .site-brand .site-brand-mark{width:var(--logo-mark-size-mobile);height:var(--logo-mark-size-mobile);font-size:var(--logo-mark-text-mobile)}
+ :is(.ui-button,.site-theme-toggle,.locale-switch button){min-height:var(--control-size-touch)}
+ button.site-theme-toggle{width:var(--control-size-touch);height:var(--control-size-touch);min-width:var(--control-size-touch)}
 }
-@media(prefers-reduced-motion:reduce){.site-brand-mark,.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button{transition:none;transform:none}}
-
-/* Compatibility adapter: the generated cert bundle owns behavior and layout. */
-html:has(.certification-hub){
- --canvas:var(--color-canvas);--surface:var(--color-surface);--surface-strong:var(--color-surface-raised);--ink:var(--color-text);--muted:var(--color-text-body);--line:var(--color-border);--line-soft:var(--color-border);--teal:var(--color-accent);--teal-soft:var(--color-accent-soft);
-}
-html:root[data-theme] .certification-hub{
- --hub-canvas:var(--color-canvas);--hub-surface:var(--color-surface-raised);--hub-ink:var(--color-text);--hub-body:var(--color-text-body);--hub-strong:var(--color-text-strong);--hub-muted:var(--color-text-muted);--hub-border:var(--color-border);--hub-border-strong:var(--color-border-strong);
- font-family:var(--font-ui);background:var(--color-canvas);color:var(--color-text);
-}
-html:root[data-theme] .certification-hub .hub-hero .lead{font-size:var(--text-body);line-height:var(--leading-prose);color:var(--color-text-body)}
-html:root[data-theme] .certification-hub .hub-cert-card{border-color:var(--color-border);background:var(--color-surface-raised)}
-html:root[data-theme] .certification-hub .hub-cert-card h3{font-size:var(--text-body-md);color:var(--color-text);font-weight:var(--weight-semibold)}
-html:root[data-theme] .certification-hub .hub-cert-card>p{font-size:var(--text-caption);color:var(--color-text-body)}
-
+@media(prefers-reduced-motion:reduce){.site-brand-mark,.ui-button,.site-theme-toggle,.locale-switch button{transition:none;transform:none}}
 
 .locale-switch button{min-width:var(--space-40);min-height:var(--space-32)}
-.ui-link-button{display:block;border:0;padding:0;background:transparent;color:var(--color-text);font:inherit;font-size:var(--text-body);text-decoration:underline;text-underline-offset:var(--space-4)}
-.ui-link-button:hover{color:var(--color-accent)}
-.ui-link-button:focus-visible{outline:var(--focus-width) solid var(--color-accent);outline-offset:var(--focus-offset)}
-.ui-link-button:active{color:var(--color-text-strong)}
-.ui-link-button:disabled{opacity:var(--disabled-opacity);cursor:default}
 @media(max-width:720px){.locale-switch button{min-height:var(--control-size-touch)}}
 
 html,body{scrollbar-width:auto;scrollbar-color:var(--color-scrollbar) var(--color-canvas)}
@@ -339,17 +272,6 @@ html,body{scrollbar-width:auto;scrollbar-color:var(--color-scrollbar) var(--colo
 ::-webkit-scrollbar-track{background:var(--color-canvas)}
 ::-webkit-scrollbar-thumb:hover{background:var(--color-text-body)}
 @media(forced-colors:active){html:root{scrollbar-color:auto}.locale-switch button[aria-pressed=true]{outline:var(--focus-width) solid Highlight}}
-/* Cert owns its theme behavior; this adapter supplies the same icon-control recipe. */
-html:root .certification-hub .hub-theme-toggle{display:grid;place-items:center;width:var(--control-size);height:var(--control-size);padding:0;border-width:1px;border-radius:50%;cursor:pointer}
-html:root .certification-hub .hub-theme-toggle:disabled{opacity:var(--disabled-opacity);cursor:default}
-@media(max-width:720px){html:root .certification-hub .hub-theme-toggle{width:var(--control-size-touch);height:var(--control-size-touch)}}
-
-/* Group-navigation states share the selected/control contract. */
-.apps-group-nav button[aria-pressed="true"] { border-color: var(--apps-accent); background: var(--color-accent-soft); color: var(--apps-accent); font-weight:var(--weight-semibold); }
-.apps-group-nav button:hover { background: color-mix(in srgb, var(--apps-muted) 6%, var(--apps-canvas)); }
-.apps-group-nav button:disabled { opacity: .6; cursor: default; }
-.apps-group-nav button:focus-visible{outline:var(--focus-width) solid var(--color-accent);outline-offset:var(--focus-offset)}
-.apps-group-nav button:active:not(:disabled){background:var(--color-control-active)}
 
 /* Vietnamese headings keep text optical metrics and open spacing for diacritics. */
 :lang(vi) :is(h1,h2,h3,h4,h5,h6) {
@@ -357,21 +279,10 @@ html:root .certification-hub .hub-theme-toggle:disabled{opacity:var(--disabled-o
   letter-spacing: normal;
 }
 
-/* Reusable primary and selected button variants for product introductions. */
-.ui-button.ui-button-primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
-.ui-button.ui-button-primary:hover:not(:disabled){background:var(--color-text-strong);border-color:var(--color-text-strong);color:var(--color-canvas)}
-.ui-button.ui-button-primary:active:not(:disabled){background:var(--color-accent);color:var(--color-on-accent)}
-.ui-button[aria-pressed="true"]{background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent);font-weight:var(--weight-semibold)}
-
 /* Match the shared control recipe's specificity when reducing motion. */
 @media(prefers-reduced-motion:reduce){
- :is(.ui-button,.ui-icon-button,.site-theme-toggle,.carousel-controls button,.locale-switch button,.contact-actions button){transition:none;transform:none}
+ :is(.ui-button,.site-theme-toggle,.locale-switch button){transition:none;transform:none}
 }
-
-/* Shared project status badge (Home cards, Apps rows). */
-.project-status{display:inline-flex;align-items:center;gap:var(--space-6);font-size:var(--text-caption);font-weight:var(--weight-medium);line-height:var(--leading-body);color:var(--color-text-body)}
-.project-status::before{content:"";width:var(--space-6);height:var(--space-6);border-radius:50%;background:var(--color-border)}
-.project-status[data-status=live]::before{background:var(--color-success)}
 
 /* Site navigation shared by every content header. Route CSS owns header placement only. */
 .site-nav{display:flex;align-items:center;gap:var(--space-4);margin-inline:var(--space-24) auto}

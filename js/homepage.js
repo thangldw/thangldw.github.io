@@ -1,4 +1,4 @@
-import { locales } from './home-locales.mjs?v=8e0ea85b';
+import { locales } from './home-locales.mjs?v=2a351d53';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
 const root = document.documentElement;
@@ -18,8 +18,7 @@ function syncTheme() {
 // Values for [data-home] keys that are not plain strings in home-locales.
 const derived = {
  statement: t => t.headline,
- bio0: t => t.bio[0],
- motto: t => t.motto.join(', ')
+ bio0: t => t.bio[0]
 };
 
 const tagline = t => t.headline.replace(/[.。]$/, '');
@@ -40,8 +39,6 @@ function renderLocale() {
   const key = el.dataset.home;
   el.textContent = derived[key] ? derived[key](t) : t[key];
  });
- document.querySelectorAll('[data-area]').forEach(el => { el.textContent = t.areas[el.dataset.area][0]; });
- document.querySelectorAll('[data-area-text]').forEach(el => { el.textContent = t.areas[el.dataset.areaText][1]; });
  syncTheme();
  document.dispatchEvent(new CustomEvent('homelocale', { detail: { locale, copy: t } }));
 }

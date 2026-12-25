@@ -1,7 +1,7 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=8e0ea85b';
+import { locales } from './home-locales.mjs?v=2a351d53';
 
 export const DEFAULT = 2;
 

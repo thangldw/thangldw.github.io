@@ -70,8 +70,7 @@ html:root[data-theme=dark]:has(.resume-home){background:#12141c;--color-scrollba
 .resume-home :lang(ja){font-family:var(--font-jp-sans);line-break:strict}
 .resume-home :lang(zh){font-family:var(--font-cn-sans);line-break:strict}
 /* The CJK rules above match every descendant, including icon glyph elements; keep the icon fonts. */
-.resume-home :is(.fa-solid,.fas,.fa-regular,.far){font-family:"Portfolio Icons"}
-.resume-home :is(.fa-brands,.fab){font-family:"Portfolio Brands"}
+.resume-home .fa-solid{font-family:"Portfolio Icons"}
 
 /* Header: one white bar on every portfolio page, a blue logo tile and pill-shaped segmented
    controls (the active item sits on white). */
@@ -121,7 +120,6 @@ html:root[data-theme] #siteHeader .site-theme-toggle:hover:not(:disabled){backgr
 
 .home-foot{max-width:calc(var(--home-width) + 2 * var(--home-gutter));margin:0 auto;padding:12px var(--home-gutter) 12px}
 .home-foot p{text-align:center;white-space:nowrap;font-size:min(13px,3vw);line-height:1.5;color:var(--color-text-body)}
-.page-end{height:24px}
 
 /* Breakpoints. */
 @media(max-width:1100px){

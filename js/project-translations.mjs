@@ -1,9 +1,11 @@
 export const projectTranslations = {
  vi: {
   'japan-pr-guide': 'Tính điểm Kodo, chuẩn bị xin Kodo 1, Kodo 2 hoặc vĩnh trú Nhật, in checklist giấy tờ. Có tiếng Việt, Anh, Trung.',
+  jetrise: 'Game xây dựng hãng hàng không trên trình duyệt: từ 2 máy bay đến hãng toàn cầu, phát triển đội bay, mở tuyến, xếp lịch và theo dõi tài chính, với đối thủ AI tùy chọn. Hỗ trợ Việt, Anh, Nhật và lưu tiến trình trên thiết bị.',
   bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI, thương lượng mua bán, thẻ hành động, reaction nhanh, rematch và chu kỳ thị trường.',
   bluestrait: 'Trò chơi không chiến trên trình duyệt: 10 chiến dịch từ 1940 đến 2099, đấu át chủ bài, phi vụ hằng ngày và phim cốt truyện; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
   stormfinal: 'Mô phỏng cất hạ cánh máy bay chở khách: tự tay lái ở Haneda, Nội Bài và Đà Nẵng trên cảnh dựng từ ảnh vệ tinh và ảnh hàng không, với 21 nhiệm vụ chấm điểm, leo bão, thử thách mỗi ngày và xem lại chuyến bay; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
+  hinata: 'Game phòng thủ theo làn với mèo trên trình duyệt: mèo ngủ trong vệt nắng di chuyển để kiếm cá, mèo ở trong bóng râm tỉnh táo chiến đấu. 5 ngày có chấm sao, chế độ Moonlight vô tận, combo, âm thanh, album mèo, chụp ảnh, thời tiết theo mùa và vuốt ve mèo, lưu tiến trình trên thiết bị.',
   macinity: 'Ứng dụng Mac miễn phí cho biết tình trạng máy bằng lời dễ hiểu: giải phóng dung lượng, kiểm tra máy, tìm thứ làm chậm và sửa lỗi Wi-Fi; chạy cục bộ, không tự xóa gì.',
   ragops: 'Đánh giá và kiểm soát phát hành cho hệ thống RAG và AI agent trong production.',
   'maintainer-defense': 'Kiểm tra bảo mật ngoại tuyến và cấu hình phòng vệ có thể hoàn tác cho dự án mã nguồn mở.',
@@ -13,13 +15,19 @@ export const projectTranslations = {
   igo: 'Học cờ vây bằng tiếng Việt: bài học dạng thẻ cùng Kuro, 210 bài luyện, đấu với máy đến AI KataGo chạy ngay trên trình duyệt và xem lại SGF.',
   kowairo: 'Luyện phát âm tiếng Nhật, tiếng Trung, tiếng Anh cho người Việt: trọng âm cao độ, thanh điệu, nhấn âm và chấm từng âm, phân tích ngay trên máy.',
   bjt: 'Luyện BJT với bài nghe, nghe–đọc, đọc hiểu, ôn từ vựng ngắt quãng, lời giải và đề thi thử 80 câu tính giờ.',
-  thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, nhiều tài khoản, lịch tập trung tắt thông báo và khóa ứng dụng.',
+  'claude-cert': 'Luyện kiến thức chứng chỉ Claude và GitHub Copilot (GH-300) với lời giải, phụ đề Việt/Nhật/Trung và ôn tập ngắt quãng.',
+  'it-cert': 'Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.',
+  pmp: 'Luyện thi PMP về con người, quy trình và môi trường kinh doanh cho dự án predictive, agile và hybrid, kèm lời giải và phụ đề Việt/Nhật/Trung.',
+  'biz-cert': 'Luyện thi FP 3級・2級, 簿記 1–3級, 統計検定2級 và TOEIC Reading (không chính thức): lời giải, phụ đề đa ngôn ngữ, 10 đề TOEIC Reading, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.',
+  thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, nhiều tài khoản, lịch tập trung tắt thông báo và khóa ứng dụng.'
  },
  ja: {
   'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請準備と書類チェックリストの印刷ができるガイド。英語・ベトナム語・中国語対応。',
+  jetrise: 'ブラウザーで遊べる航空会社経営ゲーム。2機から世界的な航空会社へ。機材・路線・運航スケジュール・財務を管理し、任意でAI他社との競争も楽しめます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。',
   bizroll: 'マルチプレイ、AI対戦、交渉購入と取引オファー、アクションカード、リアクション、再戦、市場サイクルを備えた経済戦略ボードゲーム。',
   bluestrait: 'ブラウザー空戦ゲーム。1940年から2099年まで10のキャンペーン、エース対決、デイリー出撃、ストーリー映像。オフライン対応、英語・ベトナム語・日本語。',
   stormfinal: '旅客機の離着陸シミュレーション。衛星写真と空中写真から作った羽田・ノイバイ・ダナンの風景の中を手動で操縦。採点付き21ミッション、嵐のはしご、デイリーチャレンジ、リプレイ。オフライン対応、ベトナム語・英語・日本語。',
+  hinata: '動く日だまりを使うブラウザー向けの猫ガードゲーム。日なたで昼寝する猫は魚を稼ぎ、日陰の猫は目を覚まして戦います。星評価つきの5日間とエンドレスのMoonlightモード、コンボと効果音、猫のアルバム、写真モード、季節の演出、猫をなでる機能つき。進行状況は端末に保存されます。',
   macinity: 'Macの状態をわかりやすく伝える無料アプリ。空き容量の確保、状態チェック、遅さの原因調査、Wi-Fiの問題解決に対応。Mac内だけで動作し、勝手に削除しません。',
   ragops: '本番環境のRAG・エージェントシステム向け評価・リリース判定。',
   'maintainer-defense': 'OSS保守者向けの、オフラインで実行できる可逆的な監査と防御設定。',
@@ -29,13 +37,19 @@ export const projectTranslations = {
   igo: 'ベトナム語で囲碁を学習。Kuroと進めるカード形式のレッスン、210問の練習問題、ブラウザーで動くKataGo AIまでの対局、SGF棋譜レビュー。',
   kowairo: 'ベトナム語話者向けの日本語・中国語・英語の発音練習アプリ。アクセント、声調、強勢と個々の音を端末上で採点します。',
   bjt: 'BJTの聴解・聴読解・読解に加え、間隔反復の語彙復習、解説、時間制限つき80問の模擬試験。',
-  thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、複数アカウント、通知の集中スケジュール、アプリロックに対応。',
+  'claude-cert': 'Claude認定とGitHub Copilot（GH-300）の練習問題。解説、ベトナム語・日本語・中国語の字幕、間隔を空けた復習に対応。',
+  'it-cert': 'G検定、IPAの情報処理技術者試験（SG・FE・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。',
+  pmp: 'PMP試験の練習問題。人・プロセス・ビジネス環境をカバーし、解説とベトナム語・日本語・中国語の字幕に対応。',
+  'biz-cert': 'FP技能検定3級・2級、日商簿記1〜3級、統計検定2級、TOEIC Readingの学習用練習問題（非公式）。解説、多言語表示、TOEIC Reading模試10回分、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。',
+  thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、複数アカウント、通知の集中スケジュール、アプリロックに対応。'
  },
  zh: {
   'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请，并可打印材料清单。支持中文、英文和越南文。',
+  jetrise: '浏览器航空公司经营游戏：从两架飞机发展为全球航空公司，管理机队、航线、航班计划和财务，可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地。',
   bizroll: '支持多人房间、AI 对手、协商购买与交易提议、行动卡、快速表情、再来一局及市场周期的经济策略桌游。',
   bluestrait: '浏览器空战游戏：从 1940 年到 2099 年的 10 场战役、王牌对决、每日出击与剧情短片，可离线游玩，支持英语、越南语和日语。',
   stormfinal: '客机起降模拟游戏：在由卫星与航拍照片制作的羽田、内排和岘港机场场景中手动驾驶，包含 21 个计分任务、风暴阶梯、每日挑战与飞行回放，可离线游玩，支持越南语、英语和日语。',
+  hinata: '浏览器猫咪分路防守游戏：猫在移动的阳光下打盹赚鱼，躲在阴影里则保持清醒作战。5 天星级评价、无尽的 Moonlight 模式、连击、音效、猫咪图鉴、拍照模式、四季天气与撸猫互动，进度保存在本地。',
   macinity: '用通俗语言说明 Mac 状况的免费应用：释放空间、检查健康、找出拖慢原因、排查 Wi-Fi 问题；仅在本机运行，不会擅自删除。',
   ragops: '面向生产环境 RAG 与智能体系统的评估与发布门禁。',
   'maintainer-defense': '为开源维护者提供离线、可撤销的安全审计与防御配置。',
@@ -45,6 +59,10 @@ export const projectTranslations = {
   igo: '用越南语学习围棋：与 Kuro 一起做卡片式课程、210 道练习题，对战直至浏览器内运行的 KataGo AI，并复盘 SGF 棋谱。',
   kowairo: '面向越南语使用者的日语、汉语、英语发音练习：音高重音、声调、重音和逐音评分，均在本机分析。',
   bjt: '备考 BJT：听力、听读、阅读练习，间隔重复的词汇复习、解析和限时 80 题模拟考试。',
-  thrum: '适用于 macOS、Windows 和 Linux 的 Facebook Messenger 桌面应用：没有动态消息，支持多账户、通知专注时间表和应用锁。',
+  'claude-cert': '练习 Claude 认证与 GitHub Copilot（GH-300）知识，提供答案解析、越南语／日语／中文字幕和间隔复习。',
+  'it-cert': '日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。',
+  pmp: '练习 PMP 考试内容，涵盖人员、流程与商业环境，适用于预测型、敏捷和混合项目，提供答案解析与越南语／日语／中文字幕。',
+  'biz-cert': 'FP 3 级与 2 级、日商簿记 1–3 级、统计检定 2 级和 TOEIC 阅读的非官方练习：解析、多语言辅助、10 套 TOEIC 阅读模拟题、要点笔记、陷阱卡、预测分数与间隔复习。',
+  thrum: '适用于 macOS、Windows 和 Linux 的 Facebook Messenger 桌面应用：没有动态消息，支持多账户、通知专注时间表和应用锁。'
  }
 };

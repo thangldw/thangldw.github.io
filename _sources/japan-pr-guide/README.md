@@ -16,6 +16,8 @@ React 19 and Vite source of the HSP (Kodo) visa and permanent-residence planning
 
 ## Commands
 
+Requires Node 22.22.2 or newer (jsdom 31).
+
 ```sh
 npm ci
 npm run dev           # local dev server

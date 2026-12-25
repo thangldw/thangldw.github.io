@@ -21,7 +21,7 @@ export const shellPages = {
   'japan-pr-guide/index.html': 'plain',
   '_sources/japan-pr-guide/index.html': 'plain',
 };
-// Pages whose /css and /js references are version-stamped (shell pages plus the older product pages).
+// Pages whose /css and /js references are version-stamped (every published page).
 const stampedPages = [
   '404.html', 'index.html', 'apps/index.html', 'community/index.html', 'japan-pr-guide/index.html',
 ];

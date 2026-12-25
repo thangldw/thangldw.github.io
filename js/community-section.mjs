@@ -1,8 +1,8 @@
 // Translations for the PR rows on the Community page.
 // Page chrome (document language, title, meta) is owned by homepage.js.
-import vi from './community-locales/vi.mjs?v=79ac40b0';
-import ja from './community-locales/ja.mjs?v=e89adbfd';
-import zh from './community-locales/zh.mjs?v=014dcebc';
+import vi from './community-locales/vi.mjs?v=036ccdcd';
+import ja from './community-locales/ja.mjs?v=d5bf0c07';
+import zh from './community-locales/zh.mjs?v=af9c726b';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 import { readingPane, wide } from './reading-pane.mjs?v=5834de6a';
 

@@ -4,515 +4,153 @@
     {
       "id": "japan-pr-guide",
       "title": "Japan Kodo & PR Guide",
-      "description": "An HSP (Kodo) points calculator for Japan in English, Vietnamese and Chinese: check HSP 1, HSP 2 and permanent residence, look up bonus universities and print a document checklist.",
-      "featuredDescription": "HSP (Kodo) points, visas and permanent residence in Japan, in three languages.",
+      "description": "Count HSP (Kodo) points and prepare for HSP 1, HSP 2 or permanent residence in Japan, in English, Vietnamese or Chinese.",
       "href": "/japan-pr-guide/",
-      "ariaLabel": "Open the Japan Kodo & PR Guide",
-      "icon": "fa-file-lines",
-      "accent": "rust",
-      "status": "Live",
-      "tags": [
-        "Japan immigration",
-        "HSP points",
-        "PR checklist",
-        "English · Vietnamese · Chinese"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "Japan immigration",
-      "cta": "Open guide",
-      "featured": false,
-      "catalogGroup": "utilities",
-      "catalogDescription": "Count HSP (Kodo) points and prepare for HSP 1, HSP 2 or permanent residence in Japan, in English, Vietnamese or Chinese."
+      "catalogGroup": "utilities"
     },
     {
       "id": "jetrise",
       "title": "JetRise",
-      "description": "A browser airline tycoon game: found an airline in your own market, build a fleet of 19 airliner types, open routes on a world map, plan weekly schedules and grow from start-up to global carrier, with optional AI rivals. Play in Vietnamese, English or Japanese, with local saves and backup/restore.",
-      "featuredDescription": "Grow an airline from two aircraft to a global carrier: fleet, routes, schedules and optional AI rivals. Available in Vietnamese, English and Japanese.",
-      "catalogDescription": "Build an airline from two aircraft to a global carrier: manage fleets, routes, weekly schedules and finances, with optional AI rivals. Play in Vietnamese, English or Japanese and save progress on your device.",
-      "localizedDescriptions": {
-        "vi": "Game xây dựng hãng hàng không trên trình duyệt: từ 2 máy bay đến hãng toàn cầu, phát triển đội bay, mở tuyến, xếp lịch và theo dõi tài chính, với đối thủ AI tùy chọn. Hỗ trợ Việt, Anh, Nhật và lưu tiến trình trên thiết bị.",
-        "ja": "ブラウザーで遊べる航空会社経営ゲーム。2機から世界的な航空会社へ。機材・路線・運航スケジュール・財務を管理し、任意でAI他社との競争も楽しめます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。",
-        "zh": "浏览器航空公司经营游戏：从两架飞机发展为全球航空公司，管理机队、航线、航班计划和财务，可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地。"
-      },
+      "description": "Build an airline from two aircraft to a global carrier: manage fleets, routes, weekly schedules and finances, with optional AI rivals. Play in Vietnamese, English or Japanese and save progress on your device.",
       "href": "https://thangldw.github.io/jetrise/",
-      "ariaLabel": "Play JetRise",
-      "icon": "fa-plane",
-      "accent": "blue",
-      "status": "v0.47.0",
-      "tags": [
-        "Airline management",
-        "Fleet & routes",
-        "VI · EN · JA",
-        "Local saves"
-      ],
-      "category": "games",
-      "categoryLabel": "Airline management",
-      "cta": "Play JetRise",
-      "featured": false,
-      "catalogLead": true,
-      "catalogGroup": "experiments"
+      "catalogGroup": "experiments",
+      "catalogLead": true
     },
     {
       "id": "bizroll",
       "title": "BizRoll",
-      "description": "A 2–4 player economic strategy board game with multiplayer rooms, AI opponents, auctions, negotiated purchases and trade offers, rent-shield and rent-surge action cards, quick reactions, rematch votes, market cycles, secret objectives, and Black Swan events.",
-      "featuredDescription": "A multiplayer economic strategy game shaped by auctions, trade offers, action cards, AI opponents, and Black Swan events.",
+      "description": "Play an economic strategy board game with friends or AI opponents: auctions, trade offers, action cards, and shifting markets.",
       "href": "https://thangldw.github.io/bizroll/",
-      "ariaLabel": "Open BizRoll",
-      "icon": "fa-cubes-stacked",
-      "accent": "rose",
-      "status": "Live",
-      "tags": [
-        "Board game",
-        "Multiplayer",
-        "AI opponents",
-        "Market simulation"
-      ],
-      "category": "games",
-      "categoryLabel": "Strategy game",
-      "cta": "Open BizRoll",
-      "featured": false,
-      "catalogGroup": "experiments",
-      "catalogDescription": "Play an economic strategy board game with friends or AI opponents: auctions, trade offers, action cards, and shifting markets."
+      "catalogGroup": "experiments"
     },
     {
       "id": "bluestrait",
       "title": "Blue Strait",
-      "description": "A browser air-combat game built with React and Three.js: ten campaigns from 1940 to 2099, Ace Duels, a Daily Sortie and short story films about the battles behind the historical missions. Plays offline in English, Vietnamese and Japanese.",
-      "featuredDescription": "Ten air-combat campaigns from 1940 to 2099, playable offline in the browser.",
+      "description": "Fly ten campaigns from 1940 to 2099, with Ace Duels, a Daily Sortie and story films. Plays offline in English, Vietnamese or Japanese.",
       "href": "https://thangldw.github.io/bluestrait/",
-      "ariaLabel": "Play Blue Strait",
-      "icon": "fa-paper-plane",
-      "accent": "violet",
-      "status": "Live",
-      "tags": [
-        "Air combat",
-        "Three.js",
-        "WebGL",
-        "Browser game"
-      ],
-      "category": "games",
-      "categoryLabel": "Air combat",
-      "cta": "Play Blue Strait",
-      "featured": false,
-      "catalogGroup": "experiments",
-      "catalogDescription": "Fly ten campaigns from 1940 to 2099, with Ace Duels, a Daily Sortie and story films. Plays offline in English, Vietnamese or Japanese."
+      "catalogGroup": "experiments"
     },
     {
       "id": "stormfinal",
       "title": "Stormfinal",
-      "description": "An airliner takeoff and landing simulation built with React and Three.js: fly by hand at Tokyo Haneda, Hanoi Nội Bài and Đà Nẵng over scenery made from satellite and aerial photos, through crosswind, windshear, low cloud and engine failures. Twenty-one scored missions, a storm ladder, a daily challenge and replays. Plays offline in Vietnamese, English and Japanese. Entertainment only, not for flight training.",
-      "featuredDescription": "Land an airliner by hand at Haneda, Nội Bài and Đà Nẵng, over real scenery and in bad weather.",
+      "description": "Take off and land an airliner by hand at Haneda, Nội Bài and Đà Nẵng, over scenery made from satellite and aerial photos. Twenty-one scored missions, a storm ladder, a daily challenge and replays. Plays offline in Vietnamese, English or Japanese.",
       "href": "https://thangldw.github.io/stormfinal/",
-      "ariaLabel": "Play Stormfinal",
-      "icon": "fa-plane",
-      "accent": "ochre",
-      "status": "v1.11.0",
-      "tags": [
-        "Flight simulation",
-        "Three.js",
-        "VI · EN · JA",
-        "Offline"
-      ],
-      "category": "games",
-      "categoryLabel": "Flight simulation",
-      "cta": "Play Stormfinal",
-      "featured": false,
-      "catalogGroup": "experiments",
-      "catalogDescription": "Take off and land an airliner by hand at Haneda, Nội Bài and Đà Nẵng, over scenery made from satellite and aerial photos. Twenty-one scored missions, a storm ladder, a daily challenge and replays. Plays offline in Vietnamese, English or Japanese."
+      "catalogGroup": "experiments"
     },
     {
       "id": "hinata",
       "title": "Hinata",
-      "description": "A cat lane-defense browser game with a drifting sunbeam: cats nap in the sun and earn fish, cats in the shade stay awake and fight. Five days with star ratings, an endless Moonlight mode, combos, synth sound, a garden album, photo mode, seasonal weather and cats you can pet, with local saves.",
-      "featuredDescription": "A sunbeam-driven cat lane-defense game. Nap for fish, guard from the shade.",
-      "catalogDescription": "Defend the drying fish with cats that earn fish while napping in a moving sunbeam and fight from the shade. Five starred days, then an endless Moonlight night shift and an album of every cat and visitor, saved on your device.",
-      "localizedDescriptions": {
-        "vi": "Game phòng thủ theo làn với mèo trên trình duyệt: mèo ngủ trong vệt nắng di chuyển để kiếm cá, mèo ở trong bóng râm tỉnh táo chiến đấu. 5 ngày có chấm sao, chế độ Moonlight vô tận, combo, âm thanh, album mèo, chụp ảnh, thời tiết theo mùa và vuốt ve mèo, lưu tiến trình trên thiết bị.",
-        "ja": "動く日だまりを使うブラウザー向けの猫ガードゲーム。日なたで昼寝する猫は魚を稼ぎ、日陰の猫は目を覚まして戦います。星評価つきの5日間とエンドレスのMoonlightモード、コンボと効果音、猫のアルバム、写真モード、季節の演出、猫をなでる機能つき。進行状況は端末に保存されます。",
-        "zh": "浏览器猫咪分路防守游戏：猫在移动的阳光下打盹赚鱼，躲在阴影里则保持清醒作战。5 天星级评价、无尽的 Moonlight 模式、连击、音效、猫咪图鉴、拍照模式、四季天气与撸猫互动，进度保存在本地。"
-      },
+      "description": "Defend the drying fish with cats that earn fish while napping in a moving sunbeam and fight from the shade. Five starred days, then an endless Moonlight night shift and an album of every cat and visitor, saved on your device.",
       "href": "https://thangldw.github.io/hinata/",
-      "ariaLabel": "Play Hinata",
-      "icon": "fa-sun",
-      "accent": "ochre",
-      "status": "v0.7.0",
-      "tags": [
-        "Lane defense",
-        "Canvas 2D",
-        "Browser game",
-        "Local saves"
-      ],
-      "category": "games",
-      "categoryLabel": "Lane defense",
-      "cta": "Play Hinata",
-      "featured": false,
       "catalogGroup": "experiments"
     },
     {
       "id": "macinity",
       "title": "Macinity",
-      "description": "A free, open-source native Mac app that says in plain words how your Mac is doing and helps you tidy it up: free up space, check health, find what slows it down, sort photos, fix Wi-Fi problems and use everyday tools. Runs on your Mac only and removes nothing without your review. Available in English, Vietnamese, Japanese and Simplified Chinese.",
-      "featuredDescription": "See how your Mac is doing in plain words, and tidy it up.",
+      "description": "Check your Mac’s health, free up space, find what slows it down and fix Wi-Fi problems. Local-only, with nothing removed until you review it.",
       "href": "https://github.com/thangldw/macinity",
-      "ariaLabel": "View Macinity on GitHub",
-      "icon": "fa-cubes-stacked",
-      "accent": "blue",
-      "status": "v3.6.4",
-      "tags": [
-        "macOS",
-        "Monitoring",
-        "Utilities",
-        "Local-first"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "macOS utility",
-      "cta": "View Macinity on GitHub",
-      "featured": true,
-      "featuredOrder": 4,
-      "catalogGroup": "utilities",
-      "catalogDescription": "Check your Mac’s health, free up space, find what slows it down and fix Wi-Fi problems. Local-only, with nothing removed until you review it."
+      "catalogGroup": "utilities"
     },
     {
       "id": "ragops",
       "title": "RAGOps",
-      "description": "An evaluation and release-gate platform for production RAG and agent systems. Compare a candidate against an accepted baseline, detect quality and safety regressions, and produce auditable reports.",
-      "featuredDescription": "Evaluation and release gates for production RAG and agent systems.",
+      "description": "Compare RAG and agent releases, catch regressions, and inspect the evidence behind a release decision.",
       "href": "https://github.com/thangldw/ragops",
-      "ariaLabel": "View RAGOps on GitHub",
-      "icon": "fa-shield-halved",
-      "accent": "green",
-      "status": "v2.7.1",
-      "tags": [
-        "AI evaluation",
-        "Red team",
-        "FastAPI",
-        "CI/CD"
-      ],
-      "category": "data-ai",
-      "categoryLabel": "AI evaluation",
-      "cta": "View RAGOps on GitHub",
-      "featured": true,
-      "featuredOrder": 0,
-      "catalogLead": true,
       "catalogGroup": "engineering",
-      "evidenceLabel": "Released software · synthetic regression evidence",
-      "catalogDescription": "Compare RAG and agent releases, catch regressions, and inspect the evidence behind a release decision."
+      "catalogLead": true
     },
     {
       "id": "maintainer-defense",
       "title": "Awesome Maintainer Defense",
-      "description": "A read-only, reversible defense system for open-source maintainers. Audit repository governance, GitHub Actions, and moderation risk offline, then review generated patches and deployable defense profiles.",
-      "featuredDescription": "Offline, reversible security audits and defense profiles for open-source maintainers.",
+      "description": "Review repository security, GitHub Actions, and moderation risks with an offline, reversible auditor.",
       "href": "https://github.com/thangldw/awesome-maintainer-defense",
-      "ariaLabel": "View Awesome Maintainer Defense on GitHub",
-      "icon": "fa-shield-halved",
-      "accent": "rust",
-      "status": "v1.2.0",
-      "tags": [
-        "OSS security",
-        "Offline auditor",
-        "Supply chain",
-        "Python"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "OSS security",
-      "cta": "View Awesome Maintainer Defense on GitHub",
-      "featured": true,
-      "featuredOrder": 5,
-      "catalogGroup": "engineering",
-      "catalogDescription": "Review repository security, GitHub Actions, and moderation risks with an offline, reversible auditor."
+      "catalogGroup": "engineering"
     },
     {
       "id": "proofline",
       "title": "Proofline",
-      "description": "Local-first engineering decision memory for recovering why systems were built a certain way. It preserves immutable source versions and keeps every grounded answer traceable to exact source lines.",
-      "featuredDescription": "Traceable decision memory with immutable sources and exact citations.",
+      "description": "Recover why a system was built a certain way, with answers linked to exact source lines.",
       "href": "https://github.com/thangldw/proofline",
-      "ariaLabel": "View Proofline on GitHub",
-      "icon": "fa-link",
-      "accent": "indigo",
-      "status": "v2.11.1",
-      "tags": [
-        "Local-first",
-        "Provenance",
-        "Exact citations",
-        "SQLite FTS5"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "Engineering memory",
-      "cta": "View Proofline on GitHub",
-      "featured": true,
-      "featuredOrder": 1,
-      "catalogGroup": "engineering",
-      "evidenceLabel": "Released software · synthetic regression evidence",
-      "catalogDescription": "Recover why a system was built a certain way, with answers linked to exact source lines."
+      "catalogGroup": "engineering"
     },
     {
       "id": "fumint",
       "title": "Fumint",
-      "description": "An offline grammar and style checker for Vietnamese, Japanese and English, written in Rust. Use it from the command line, as a language server in editors, as a browser extension, in Obsidian or in CI. Text is checked on your device and never sent anywhere.",
-      "featuredDescription": "Offline grammar and style checking for Vietnamese, Japanese and English.",
+      "description": "Check Vietnamese, Japanese and English text offline from the CLI, editors, browser or CI, with nothing leaving your device.",
       "href": "https://github.com/thangldw/fumint",
-      "ariaLabel": "View Fumint on GitHub",
-      "icon": "fa-language",
-      "accent": "blue",
-      "status": "v0.1.1",
-      "tags": [
-        "Grammar checker",
-        "Vietnamese · Japanese · English",
-        "Offline",
-        "Rust"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "Language tools",
-      "cta": "View Fumint on GitHub",
-      "featured": false,
-      "catalogGroup": "engineering",
-      "catalogDescription": "Check Vietnamese, Japanese and English text offline from the CLI, editors, browser or CI, with nothing leaving your device."
+      "catalogGroup": "engineering"
     },
     {
       "id": "kakeflow",
       "title": "KakeFlow",
-      "description": "An open-source, Apache-2.0-licensed local-first household finance app for Japan, on macOS. Review-first imports turn bank, card, wallet, receipt, spreadsheet, PDF and securities data into an encrypted double-entry ledger with source evidence, plus budgets, reports and investments. In Japanese, English and Vietnamese.",
-      "featuredDescription": "Local-first household finance for Japan on macOS: you review every import before it reaches the ledger.",
+      "description": "Keep household finances for Japan in an encrypted ledger on your Mac: review-first imports, on-device receipt reading, budgets, reports and investments.",
       "href": "https://github.com/thangldw/kakeflow",
-      "ariaLabel": "View KakeFlow on GitHub",
-      "icon": "fa-wallet",
-      "accent": "ochre",
-      "status": "v1.3.0",
-      "tags": [
-        "Household finance",
-        "Local-first",
-        "Apache License 2.0",
-        "Tauri · React"
-      ],
-      "category": "personal-finance",
-      "categoryLabel": "Household finance",
-      "cta": "View KakeFlow on GitHub",
-      "featured": true,
-      "featuredOrder": 2,
-      "catalogLead": true,
       "catalogGroup": "utilities",
-      "evidenceLabel": "Released product · synthetic workflow evidence",
-      "catalogDescription": "Keep household finances for Japan in an encrypted ledger on your Mac: review-first imports, on-device receipt reading, budgets, reports and investments."
+      "catalogLead": true
     },
     {
       "id": "igo",
       "title": "Igo",
-      "description": "Learn Go in Vietnamese through card-style lessons with Kuro as your guide, 210 extra training problems with spaced review, games against the computer up to a KataGo neural network that runs in your browser, and SGF review.",
-      "featuredDescription": "Learn Go in Vietnamese with short lesson cards, daily problems and a KataGo AI in your browser.",
-      "catalogDescription": "Learn Go in Vietnamese with 18 lessons and 210 training problems, play bots up to a browser-based KataGo AI, and review games.",
+      "description": "Learn Go in Vietnamese with 18 lessons and 210 training problems, play bots up to a browser-based KataGo AI, and review games.",
       "href": "https://thangldw.github.io/igo/",
-      "ariaLabel": "Open Igo",
-      "icon": "fa-chess-board",
-      "accent": "green",
-      "status": "v1.0.0",
-      "tags": [
-        "Go / Baduk",
-        "Vietnamese",
-        "KataGo AI",
-        "Rank & review"
-      ],
-      "category": "learning",
-      "categoryLabel": "Go learning",
-      "cta": "Open Igo",
-      "featured": true,
-      "featuredOrder": 6,
       "catalogGroup": "learning"
     },
     {
       "id": "kowairo",
       "title": "Kowairo",
-      "description": "A free pronunciation trainer for Vietnamese speakers learning Japanese, Mandarin or English: pitch accent, tones, stress and per-sound scoring, shadowing and dictation. Recordings are analysed on the device and never uploaded. The published pre-release is for macOS; Windows and Linux builds can be made from source.",
-      "featuredDescription": "Pronunciation practice for Japanese, Mandarin and English, scored on your device.",
-      "catalogDescription": "Practise Japanese pitch accent, Mandarin tones and English stress with per-sound scoring, shadowing and dictation, all analysed on your computer.",
+      "description": "Practise Japanese pitch accent, Mandarin tones and English stress with per-sound scoring, shadowing and dictation, all analysed on your computer.",
       "href": "https://github.com/thangldw/kowairo/releases",
-      "ariaLabel": "Download Kowairo from GitHub Releases",
-      "icon": "fa-wave-square",
-      "accent": "indigo",
-      "status": "v1.0.0-rc.1",
-      "tags": [
-        "Pronunciation",
-        "Japanese · Mandarin · English",
-        "On-device",
-        "macOS · Windows · Linux"
-      ],
-      "category": "learning",
-      "categoryLabel": "Language learning",
-      "cta": "Download Kowairo",
-      "featured": false,
       "catalogGroup": "learning"
     },
     {
       "id": "bjt",
       "title": "Kotonari",
-      "description": "Practise BJT business Japanese with listening, listening–reading and reading exercises, vocabulary review with spaced repetition, answer explanations in Vietnamese, English or Chinese, and timed 80-question mock exams.",
-      "featuredDescription": "BJT listening and reading practice, vocabulary review and timed 80-question mock exams.",
-      "catalogDescription": "Prepare for BJT with listening and reading practice, vocabulary review, explanations and timed mock exams.",
+      "description": "Prepare for BJT with listening and reading practice, vocabulary review, explanations and timed mock exams.",
       "href": "https://kotonari.cert-apps.workers.dev/",
-      "ariaLabel": "Open Kotonari",
-      "icon": "fa-language",
-      "accent": "rust",
-      "status": "Live",
-      "tags": [
-        "BJT preparation",
-        "Listening & reading",
-        "80-question mock exam"
-      ],
-      "category": "learning",
-      "categoryLabel": "Business Japanese",
-      "cta": "Open Kotonari",
-      "featured": true,
-      "featuredOrder": 8,
       "catalogGroup": "learning"
     },
     {
       "id": "claude-cert",
       "title": "Claude Cert Prep",
-      "description": "Practise Claude certification topics and GitHub Copilot (GH-300) across six workspaces, with English questions, optional Vietnamese, Japanese or Chinese subtitles, answer explanations and spaced review.",
-      "featuredDescription": "Claude certification and GitHub Copilot practice with answer explanations, multilingual subtitles and spaced review.",
-      "catalogDescription": "Study Claude architecture, API integration and agent workflows with explanations, multilingual subtitles and spaced review.",
-      "localizedDescriptions": {
-        "vi": "Luyện kiến thức chứng chỉ Claude và GitHub Copilot (GH-300) với lời giải, phụ đề Việt/Nhật/Trung và ôn tập ngắt quãng.",
-        "ja": "Claude認定とGitHub Copilot（GH-300）の練習問題。解説、ベトナム語・日本語・中国語の字幕、間隔を空けた復習に対応。",
-        "zh": "练习 Claude 认证与 GitHub Copilot（GH-300）知识，提供答案解析、越南语／日语／中文字幕和间隔复习。"
-      },
+      "description": "Study Claude architecture, API integration and agent workflows with explanations, multilingual subtitles and spaced review.",
       "href": "https://claude.cert-apps.workers.dev/",
-      "ariaLabel": "Open Claude Cert Prep",
-      "icon": "fa-graduation-cap",
-      "accent": "rust",
-      "status": "Live",
-      "tags": [
-        "Claude certification",
-        "Explanations & review",
-        "Multilingual subtitles"
-      ],
-      "category": "learning",
-      "categoryLabel": "Claude certification practice",
-      "cta": "Open Claude Cert Prep",
-      "featured": false,
-      "catalogFamily": "Cert Prep",
+      "catalogGroup": "learning",
       "catalogLead": true,
-      "catalogGroup": "learning"
+      "catalogFamily": "Cert Prep"
     },
     {
       "id": "it-cert",
       "title": "IT Cert Prep",
-      "description": "Unofficial practice for Japanese IT and AI certifications and AWS: G検定, IPA 情報セキュリティマネジメント, 基本情報 and 情報処理安全確保支援士, plus AWS SAA-C03, DEA-C01 and AIP-C01, with explanations and optional translations.",
-      "featuredDescription": "Practice for G検定, IPA exams (SG, FE, SC) and AWS certifications, with explanations and optional translations.",
-      "catalogDescription": "Prepare for G検定, IPA information-technology exams (SG, FE, SC) and AWS certifications with explanations, spaced review and optional translations.",
-      "localizedDescriptions": {
-        "vi": "Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.",
-        "ja": "G検定、IPAの情報処理技術者試験（SG・FE・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。",
-        "zh": "日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。"
-      },
+      "description": "Prepare for G検定, IPA information-technology exams (SG, FE, SC) and AWS certifications with explanations, spaced review and optional translations.",
       "href": "https://it.cert-apps.workers.dev/",
-      "ariaLabel": "Open IT Cert Prep",
-      "icon": "fa-wand-magic-sparkles",
-      "accent": "violet",
-      "status": "Live",
-      "tags": [
-        "G検定",
-        "IPA exams",
-        "AWS",
-        "Multilingual translations"
-      ],
-      "category": "learning",
-      "categoryLabel": "IT & AI certification practice",
-      "cta": "Open IT Cert Prep",
-      "featured": true,
-      "featuredOrder": 9,
-      "catalogFamily": "Cert Prep",
+      "catalogGroup": "learning",
       "catalogLead": true,
-      "catalogGroup": "learning"
+      "catalogFamily": "Cert Prep"
     },
     {
       "id": "pmp",
       "title": "PMP Cert Prep",
-      "description": "Practise PMP exam topics across people, process and business environment for predictive, agile and hybrid projects, with answer explanations and optional Vietnamese, Japanese or Chinese subtitles.",
-      "featuredDescription": "PMP practice across people, process and business environment, with explanations and multilingual subtitles.",
-      "catalogDescription": "Study PMP topics across predictive, agile and hybrid projects with answer explanations and optional Vietnamese, Japanese or Chinese subtitles.",
-      "localizedDescriptions": {
-        "vi": "Luyện thi PMP về con người, quy trình và môi trường kinh doanh cho dự án predictive, agile và hybrid, kèm lời giải và phụ đề Việt/Nhật/Trung.",
-        "ja": "PMP試験の練習問題。人・プロセス・ビジネス環境をカバーし、解説とベトナム語・日本語・中国語の字幕に対応。",
-        "zh": "练习 PMP 考试内容，涵盖人员、流程与商业环境，适用于预测型、敏捷和混合项目，提供答案解析与越南语／日语／中文字幕。"
-      },
+      "description": "Study PMP topics across predictive, agile and hybrid projects with answer explanations and optional Vietnamese, Japanese or Chinese subtitles.",
       "href": "https://pmp.cert-apps.workers.dev/",
-      "ariaLabel": "Open PMP Cert Prep",
-      "icon": "fa-list-ol",
-      "accent": "blue",
-      "status": "Live",
-      "tags": [
-        "PMP",
-        "Project management",
-        "Explanations & review",
-        "Multilingual subtitles"
-      ],
-      "category": "learning",
-      "categoryLabel": "Project management certification",
-      "cta": "Open PMP Cert Prep",
-      "featured": true,
-      "featuredOrder": 10,
-      "catalogFamily": "Cert Prep",
+      "catalogGroup": "learning",
       "catalogLead": true,
-      "catalogGroup": "learning"
+      "catalogFamily": "Cert Prep"
     },
     {
       "id": "biz-cert",
       "title": "Biz Cert Prep",
-      "description": "Unofficial practice for the JAFP Level 3 and Level 2 FP tests, 日商簿記 1–3級, 統計検定2級 and TOEIC Reading: Japanese exam questions with explanations and optional Vietnamese, English or Chinese subtitles, ten TOEIC Reading practice tests, study notes, trap cards, a predicted score and spaced review.",
-      "featuredDescription": "FP, 簿記, 統計 and TOEIC Reading practice with explanations, trap cards and a predicted score.",
-      "catalogDescription": "Prepare for 3級・2級FP, 簿記 1–3級, 統計検定2級 and TOEIC Reading with explanations, study notes, trap cards, review and multilingual support.",
-      "localizedDescriptions": {
-        "vi": "Luyện thi FP 3級・2級, 簿記 1–3級, 統計検定2級 và TOEIC Reading (không chính thức): lời giải, phụ đề đa ngôn ngữ, 10 đề TOEIC Reading, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.",
-        "ja": "FP技能検定3級・2級、日商簿記1〜3級、統計検定2級、TOEIC Readingの学習用練習問題（非公式）。解説、多言語表示、TOEIC Reading模試10回分、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。",
-        "zh": "FP 3 级与 2 级、日商簿记 1–3 级、统计检定 2 级和 TOEIC 阅读的非官方练习：解析、多语言辅助、10 套 TOEIC 阅读模拟题、要点笔记、陷阱卡、预测分数与间隔复习。"
-      },
+      "description": "Prepare for 3級・2級FP, 簿記 1–3級, 統計検定2級 and TOEIC Reading with explanations, study notes, trap cards, review and multilingual support.",
       "href": "https://biz.cert-apps.workers.dev/",
-      "ariaLabel": "Open Biz Cert Prep",
-      "icon": "fa-wallet",
-      "accent": "rose",
-      "status": "Live",
-      "tags": [
-        "FP・簿記・統計",
-        "TOEIC Reading",
-        "JAFP exam",
-        "Multilingual subtitles"
-      ],
-      "category": "learning",
-      "categoryLabel": "Business certification practice",
-      "cta": "Open Biz Cert Prep",
-      "featured": true,
-      "featuredOrder": 11,
-      "catalogFamily": "Cert Prep",
+      "catalogGroup": "learning",
       "catalogLead": true,
-      "catalogGroup": "learning"
+      "catalogFamily": "Cert Prep"
     },
     {
       "id": "thrum",
       "title": "Thrum",
-      "description": "A quiet desktop app for Facebook Messenger on macOS, Windows and Linux. It runs Messenger's own web client in a dedicated window, without the News Feed, with several accounts at once, a weekly focus schedule for notifications and an app lock.",
-      "featuredDescription": "Messenger on your desktop, without the News Feed.",
-      "catalogDescription": "Chat on Facebook Messenger from a dedicated desktop window on macOS, Windows and Linux, without the News Feed, with multiple accounts, a focus schedule and an optional app lock.",
+      "description": "Chat on Facebook Messenger from a dedicated desktop window on macOS, Windows and Linux, without the News Feed, with multiple accounts, a focus schedule and an optional app lock.",
       "href": "https://github.com/thangldw/thrum",
-      "ariaLabel": "View Thrum on GitHub",
-      "icon": "fa-paper-plane",
-      "accent": "indigo",
-      "status": "v0.6.2",
-      "tags": [
-        "Desktop app",
-        "Messenger",
-        "App lock",
-        "macOS · Windows · Linux"
-      ],
-      "category": "developer-tools",
-      "categoryLabel": "Desktop app",
-      "cta": "View Thrum on GitHub",
-      "featured": false,
       "catalogGroup": "utilities"
     }
-  ],
-  "learningCollections": []
+  ]
 }

@@ -56,7 +56,11 @@ Family, size, line height, weight, and tracking are independent shared tokens. U
 
 Portfolio pages (Home, `/apps/`, `/community/`, 404): one centered column (1120px content, 56/32/20px gutters). The `.site-header` and the opening section share one cool paper colour that runs edge to edge; the rest of the page is white. The header is plain text: the name, Apps · Community, a coffee cup for support, one language button with a list, and the theme toggle; it is static at ≤720px. Home puts the headline, biography and contact beside `js/hero-graph.mjs` (an ink-drawn city of five districts, static under `prefers-reduced-motion`), then five district buttons and the panel of the chosen one (`js/home-city.mjs`): the client's problem as the heading, a plain, honest note under it (no achievements), and one line per stage the client may be in (starting, building, stuck, handing over); the Email beside the biography is the only call to action. `/apps/` and `/community/` are an index with a reading pane (`js/reading-pane.mjs`): everything is listed at once, the chosen entry opens beside the list, or under its line below 900px. Section headings are sentence case without eyebrow labels.
 
-The `--space-*` tokens preserve accepted spacing while removing local literals; semantic legacy spacing aliases remain supported. Dimensions that express a layout (column width, breakpoint, or frame maximum) can stay route-specific. Pages with a floating support action must keep the bottom-right safe area clear of essential links. Home (header) places the trigger inline through `#supportSlot` instead, so they have no floating action. There is one trigger: with a `#supportSlot` (Home, product pages, 404 and Japan PR Guide headers) it sits in that slot at full size, and at ≤720px `js/support-dialog.js` turns it into a compact 44px icon button fixed to the bottom-right corner (`.support-compact-trigger`, label kept for assistive tech) with the footer padded clear of it. Pages without a slot keep the legacy floating button. Portfolio subpages, case studies, and product introductions use the opt-in `css/compact-footer.css` layout: a centered signature with the page or app name, the current year, and the English line “thang. crafted with care. stay steadfast, stay free”. Portfolio pages use the same floating support button as Japan PR Guide. Load the shared support stylesheet and script and let the script mount the button directly on the page body.
+The `--space-*` tokens hold the shared spacing. Dimensions that express a layout (column width, breakpoint, frame maximum) can stay route-specific.
+
+Support has one trigger per page. With a `#supportSlot` it sits in the header: a coffee cup on Home, Apps, Community and 404 (`data-support="coffee"`), the labelled button on the Japan guide. At ≤720px the labelled button becomes a compact 44px icon. Sites without a slot get a floating button, so they must keep the bottom-right corner clear of essential links.
+
+The footer is one centered line, in English in every language: “Crafted with care, stay steadfast, stay free © Thang Luu”. The name links home and carries no underline on the portfolio pages.
 
 ## Ink theme
 
@@ -84,7 +88,7 @@ Translucent tiles on the blue banner use white at 12–18% alpha with white text
 
 ## Elevation & Depth
 
-Content is mostly flat. Portfolio cards carry a 1px border and a very light shadow (`--card-shadow`), lifting on hover (`--card-lift`); the floating support dialog uses elevation. Reduced motion removes component transitions. Focus remains visible independently of elevation and color.
+Content is flat; only the support dialog and the language list use elevation. Reduced motion removes component transitions. Focus remains visible independently of elevation and color.
 
 ## Shapes
 
@@ -96,14 +100,13 @@ Controls use `--radius-control`; dialogs use `--radius-dialog`. The logo uses `-
 | --- | --- | --- |
 | Colors, type, spacing, shape, control/focus values | `css/tokens.css` | All public routes through the shared shell |
 | Logo geometry and states | `.site-brand`, `.site-brand-mark` in `css/site-shell.css` | Home, Apps, Community, 404 and Japan PR Guide |
-| Site navigation (Apps · Community) | `.site-nav` in `css/site-shell.css`; labels and `aria-current` from `js/site-shell.js` | Apps, Community, product introductions, 404 |
-| Standard and icon controls | `.ui-button`, `.ui-icon-button`, shared legacy selectors in `css/site-shell.css` | Theme, locale and catalog filter controls; reusable on subsequent screens |
-| Floating support and overlay | `css/support-dialog.css`, `js/support-dialog.js` | Home and existing public route integrations |
+| Site navigation (Apps · Community) | `.site-nav` in `css/site-shell.css`; labels and `aria-current` from `js/site-shell.js` | Home, Apps, Community, 404 and Japan PR Guide |
+| Buttons and header controls | `.ui-button`, `.site-theme-toggle`, `.locale-switch` in `css/site-shell.css` | Catalog retry button, theme toggle, language button |
+| Floating support and overlay | `css/support-dialog.css`, `js/support-dialog.js` | Every page here, plus the apps that load it from this site |
 
 The logo never adopts link underline or changes its geometry on hover. Controls have hover, pressed, focus-visible and disabled recipes; keyboard/ARIA semantics remain the responsibility of runtime behavior. Touch controls are at least 44px high. Navigation links retain link semantics. Every theme toggle is `#themeToggle.site-theme-toggle` with a Font Awesome moon/sun icon that `js/site-shell.js` swaps; routes do not render their own glyph.
 
-Across the shared shell, language selectors, theme toggles and lesson pagination use neutral text on a transparent background in both themes. On portfolio pages the language button shows the current code and the selected language is bold in its list. Hover and press add a neutral fill, and keyboard focus shows an outline.
-
+Across the shared shell, language selectors and theme toggles use neutral text on a transparent background in both themes. On portfolio pages the language button shows the current code and the selected language is bold in its list. Hover and press add a neutral fill, and keyboard focus shows an outline.
 
 Before release, run `npm test` and check rendered Home, Apps, Community and 404 in both themes and at mobile width by hand.
 
@@ -121,4 +124,4 @@ Before release, run `npm test` and check rendered Home, Apps, Community and 404 
 
 Authoring order is shared foundations and components, then route composition. A route may set columns, widths, breakpoints and content placement. It must not redefine core `--color-*`, typography, spacing, logo, radius, control-size or focus tokens. A new reusable visual variant must be added to the shared owner first. Legacy aliases may reference canonical tokens, but cannot become an independent source of core values.
 
-Generated application assets keep their source ownership; migrate them in their source repository. Legacy route styles are compatibility debt, not an alternative standard; new or revised screens must use this contract.
+Generated application assets keep their source ownership; change them in their source.

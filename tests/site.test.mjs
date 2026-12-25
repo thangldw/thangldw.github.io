@@ -69,7 +69,7 @@ test('shell pages carry the same landmarks', () => {
 test('project catalog entries are complete and translated', async () => {
   const { projects } = JSON.parse(read('js/projects-data.json'));
   const { projectTranslations } = await import('../js/project-translations.mjs');
-  const required = ['id', 'title', 'description', 'href', 'ariaLabel', 'icon', 'accent', 'status', 'tags', 'category', 'categoryLabel', 'cta'];
+  const required = ['id', 'title', 'description', 'href', 'catalogGroup'];
   const ids = new Set();
   for (const project of projects) {
     for (const key of required) assert.ok(project[key] !== undefined && project[key] !== '', `${project.id}: missing ${key}`);
@@ -77,7 +77,7 @@ test('project catalog entries are complete and translated', async () => {
     ids.add(project.id);
     assert.match(project.href, /^(https:\/\/|\/)/, `${project.id}: href`);
     for (const lang of ['vi', 'ja', 'zh']) {
-      assert.ok(projectTranslations[lang][project.id] || project.localizedDescriptions?.[lang], `${project.id}: no ${lang} description`);
+      assert.ok(projectTranslations[lang][project.id], `${project.id}: no ${lang} description`);
     }
   }
   for (const lang of Object.keys(projectTranslations)) {

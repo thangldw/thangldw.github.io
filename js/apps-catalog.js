@@ -1,7 +1,7 @@
 // Apps page: all projects listed by group, with a screenshot and description of the chosen one beside them.
 // Page chrome (document language, title, theme label, skip link) is owned by homepage.js.
-import { locales } from './home-locales.mjs?v=8e0ea85b';
-import { projectTranslations } from './project-translations.mjs?v=ace63592';
+import { locales } from './home-locales.mjs?v=2a351d53';
+import { projectTranslations } from './project-translations.mjs?v=ac6dc6a0';
 import { readingPane, wide } from './reading-pane.mjs?v=5834de6a';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
@@ -22,7 +22,7 @@ const requested = new URLSearchParams(location.search).get('group');
 let lang = 'en', state = 'loading', projects = [], chosen = 'ragops', pane = null, resting = 0;
 
 const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
-const description = p => p.localizedDescriptions?.[lang] || projectTranslations[lang]?.[p.id] || p.catalogDescription || p.description;
+const description = p => projectTranslations[lang]?.[p.id] || p.description;
 
 // One line of the index: a project, or a family of projects that share it (`catalogFamily`).
 function entriesOf(group) {
@@ -107,7 +107,7 @@ wide.addEventListener('change', () => { if (!pane) return; if (wide.matches && p
 bindLocaleSwitch(language => { lang = language; render(); });
 try {
  await window.portfolioProjectsReady;
- projects = [...window.portfolioProjects, ...window.portfolioLearningCollections].sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
+ projects = [...window.portfolioProjects].sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
  state = 'ready';
 } catch { state = 'error'; }
 render();
