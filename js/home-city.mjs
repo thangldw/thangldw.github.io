@@ -1,7 +1,7 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=43373099';
+import { locales } from './home-locales.mjs?v=21a95a95';
 
 const GITHUB = 'https://github.com/thangldw/';
 // Where the [bracketed] words of each district's proof lead.
@@ -17,7 +17,7 @@ export function panel(copy, i) {
  let at = 0;
  const evidence = proof.replace(/\[(.+?)\]/g, (_, words) => `<a href="${PROOF[i][at++]}">${words}</a>`);
  return `<div class="district-copy"><h2>${title}</h2><p>${text}</p>${proof && `<p class="district-proof">${evidence}</p>`}</div>`
-  + `<dl class="district-stages">${ways.map((way, q) => `<div><dt>${copy.districtStages[q]}</dt><dd>${way}</dd></div>`).join('')}</dl>`;
+  + `<div class="district-stages"><h3>${copy.districtStages.title}</h3><dl>${ways.map((way, q) => `<div><dt>${copy.districtStages.names[q]}</dt><dd>${way}</dd></div>`).join('')}</dl></div>`;
 }
 
 const figure = globalThis.document?.getElementById('heroArt');

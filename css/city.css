@@ -105,10 +105,11 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 .district-copy .district-proof{color:var(--ink);font-size:16px}
 .district-proof a{text-decoration-color:var(--faint);text-underline-offset:4px}
 .district-proof a:hover{text-decoration-color:currentColor}
-.district-stages{margin:0;border-bottom:1px solid var(--rule)}
-.district-stages div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 16px;padding:7px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
-.district-stages dt{color:var(--soft);font-size:15px}
-.district-stages dd{margin:0;color:var(--ink)}
+.district-stages h3{padding-bottom:8px;color:var(--soft);font-size:15px;font-weight:450}
+.district-stages dl{margin:0;border-bottom:1px solid var(--rule)}
+.district-stages dl div{display:grid;grid-template-columns:142px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);line-height:1.45}
+.district-stages dt{color:var(--ink);font-size:16px;font-weight:550}
+.district-stages dd{margin:0;color:var(--soft);font-size:16px}
 
 /* Apps and Community: an index with a reading pane (js/reading-pane.mjs). */
 .library{margin-top:26px}
@@ -220,7 +221,7 @@ button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font
  .district b{font-size:17px}.district em{font-size:14px}
  #districtPanel{order:0;grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding:4px 0 24px}
  .district-copy h2{font-size:22px}
- .district-stages div{grid-template-columns:minmax(0,1fr);gap:0}
+ .district-stages dl div{grid-template-columns:minmax(0,1fr);gap:0}
  .repo h3{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.ink [data-district] path,.ink .guard,.resume-home .home-foot a{transition:none}}
