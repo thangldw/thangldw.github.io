@@ -1,12 +1,11 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=0e7331b0';
+import { locales } from './home-locales.mjs?v=7bc1d822';
 
 const GITHUB = 'https://github.com/thangldw/';
-const ADVISORIES = '/community/#advisory-docling';
-// Where each link of a district goes; `null` writes an email that starts with the questions worth answering.
-const LINKS = [[null], [null, '/apps/', '/community/'], [null, `${GITHUB}ragops`], [null], [null, ADVISORIES]];
+// Where the [bracketed] words of each district's proof lead.
+const PROOF = [[], ['/apps/', '/community/'], [`${GITHUB}ragops`], [], ['/community/#advisory-docling']];
 export const DEFAULT = 2;
 
 export function buttons(copy, current) {
@@ -19,10 +18,11 @@ function mailto({ mail }, subject) {
 }
 
 export function panel(copy, i) {
- const { title, text, gets, getsTitle, proof, links, subject } = copy.districts[i], labels = copy.districtLabels;
- const actions = links.map((label, q) => `<a href="${LINKS[i][q] ?? mailto(labels, subject)}">${label}</a>`).join('');
- return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><p class="district-links">${actions}</p></div>`
-  + `<div class="district-offer"><h3>${getsTitle || labels.gets}</h3><ul>${gets.map(item => `<li>${item}</li>`).join('')}</ul><p><b>${labels.proof}</b>${proof}</p></div>`;
+ const { title, text, gets, getsTitle, proof, action, subject } = copy.districts[i], labels = copy.districtLabels;
+ let at = 0;
+ const evidence = proof.replace(/\[(.+?)\]/g, (_, words) => `<a href="${PROOF[i][at++]}">${words}</a>`);
+ return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><a class="district-action" href="${mailto(labels, subject)}">${action}</a></div>`
+  + `<div class="district-offer"><h3>${getsTitle || labels.gets}</h3><ul>${gets.map(item => `<li>${item}</li>`).join('')}</ul><p><b>${labels.proof}</b><span>${evidence}</span></p></div>`;
 }
 
 const figure = globalThis.document?.getElementById('heroArt');

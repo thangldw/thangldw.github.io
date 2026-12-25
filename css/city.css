@@ -102,15 +102,14 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 #districtPanel{order:9;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;min-height:190px;padding-top:18px}
 .district-copy h2{font-size:26px;text-wrap:balance;word-break:auto-phrase;font-weight:500;line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
 .district-copy p{max-width:46ch;margin-top:10px;font-size:17px;line-height:1.55;color:var(--soft);text-wrap:pretty}
-.district-copy .district-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
-.district-links a{padding-block:4px;color:var(--ink);font-size:15px;font-weight:500;text-decoration-color:var(--faint);text-underline-offset:5px}
-.district-links a:hover{text-decoration-color:currentColor}
-.district-links a:first-child{padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--page);text-decoration:none}
-.district-links a:first-child:hover{background:var(--on-left)}
+.district-action{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--page);font-size:15px;font-weight:500;text-decoration:none}
+.district-action:hover{background:var(--on-left)}
 .district-offer h3{padding-bottom:8px;color:var(--ink);font-size:16px;font-weight:600}
 .district-offer li{padding:7px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px;line-height:1.45}
 .district-offer p{display:flex;gap:4px 20px;padding-top:9px;border-top:1px solid var(--ink);color:var(--soft);font-size:15px;line-height:1.5}
 .district-offer p b{flex:none;color:var(--ink);font-weight:600}
+.district-offer p a{color:var(--ink);text-decoration-color:var(--faint);text-underline-offset:4px}
+.district-offer p a:hover{text-decoration-color:currentColor}
 
 /* Apps and Community: an index with a reading pane (js/reading-pane.mjs). */
 .library{margin-top:26px}
