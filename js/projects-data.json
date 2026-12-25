@@ -60,10 +60,10 @@
       "catalogLead": true
     },
     {
-      "id": "maintainer-defense",
-      "title": "Awesome Maintainer Defense",
-      "description": "Review repository security, GitHub Actions, and moderation risks with an offline, reversible auditor.",
-      "href": "https://github.com/thangldw/awesome-maintainer-defense",
+      "id": "maintainer-desk",
+      "title": "Maintainer Desk",
+      "description": "Sort open GitHub issues and pull requests into a short queue with evidence and draft replies, and check repository and GitHub Actions risks offline. It never posts or edits; you decide what to send. For ChatGPT, Codex and Claude Code.",
+      "href": "https://github.com/thangldw/maintainer-desk",
       "catalogGroup": "engineering"
     },
     {

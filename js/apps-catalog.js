@@ -1,7 +1,7 @@
 // Apps page: all projects listed by group, with a screenshot and description of the chosen one beside them.
 // Page chrome (document language, title, theme label, skip link) is owned by homepage.js.
 import { locales } from './home-locales.mjs?v=2a351d53';
-import { projectTranslations } from './project-translations.mjs?v=ac6dc6a0';
+import { projectTranslations } from './project-translations.mjs?v=5c25c996';
 import { readingPane, wide } from './reading-pane.mjs?v=5834de6a';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
@@ -13,7 +13,7 @@ const copy = {
 };
 const groups = ['engineering', 'utilities', 'learning', 'experiments'];
 // Projects with a screenshot in assets/shots/; the others show their name.
-const shots = new Set(['ragops', 'fumint', 'kakeflow', 'japan-pr-guide', 'macinity', 'thrum', 'bjt', 'igo', 'claude-cert', 'it-cert', 'pmp', 'biz-cert', 'jetrise', 'bizroll', 'bluestrait', 'stormfinal', 'hinata']);
+const shots = new Set(['ragops', 'maintainer-desk', 'fumint', 'kakeflow', 'japan-pr-guide', 'macinity', 'thrum', 'bjt', 'igo', 'claude-cert', 'it-cert', 'pmp', 'biz-cert', 'jetrise', 'bizroll', 'bluestrait', 'stormfinal', 'hinata']);
 const mouse = matchMedia('(hover: hover)');
 const section = document.getElementById('apps');
 const library = document.getElementById('catalog');
