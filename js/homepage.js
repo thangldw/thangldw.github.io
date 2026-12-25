@@ -1,4 +1,4 @@
-import { locales } from './home-locales.mjs?v=03be54c0';
+import { locales } from './home-locales.mjs?v=c2231c25';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
 const root = document.documentElement;

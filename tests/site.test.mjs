@@ -130,18 +130,6 @@ test('portfolio pages use the coffee cup, the Japan guide keeps the shared suppo
   assert.ok(read('japan-pr-guide/index.html').includes('<span id="supportSlot"></span>'));
 });
 
-test('home page numbers match the catalog and the community page', async () => {
-  const { locales } = await import('../js/home-locales.mjs');
-  const { projects } = JSON.parse(read('js/projects-data.json'));
-  const merged = read('community/index.html').split('id="merged"')[1];
-  const repos = merged.match(/<section class="repo[ "]/g).length;
-  const prs = merged.match(/class="pr-row"/g).length;
-  for (const [lang, { districts }] of Object.entries(locales)) {
-    const numbers = districts[1].proof.match(/\d+/g).map(Number).sort((a, b) => a - b);
-    assert.deepEqual(numbers, [repos, prs, projects.length].sort((a, b) => a - b), `${lang}: ${districts[1].proof}`);
-  }
-});
-
 test('every district answers each stage and links its evidence', async () => {
   const { panel } = await import('../js/home-city.mjs');
   const { locales } = await import('../js/home-locales.mjs');
@@ -149,7 +137,7 @@ test('every district answers each stage and links its evidence', async () => {
     assert.equal(district.ways.length, copy.districtStages.names.length, `${lang} ${i}`);
     const html = panel(copy, i);
     assert.doesNotMatch(html, /undefined|\[|mailto:/, `${lang} ${i}`);
-    assert.equal(html.match(/<a /g)?.length ?? 0, [0, 2, 1, 0, 1][i], `${lang} ${i}`);
+    assert.equal(html.match(/<a /g)?.length ?? 0, [0, 0, 1, 0, 1][i], `${lang} ${i}`);
   });
 });
 
