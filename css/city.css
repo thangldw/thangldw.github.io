@@ -102,9 +102,7 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 #districtPanel{order:9;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;min-height:190px;padding-top:18px}
 .district-copy h2{font-size:26px;text-wrap:balance;word-break:auto-phrase;font-weight:500;line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
 .district-copy p{max-width:46ch;margin-top:10px;font-size:17px;line-height:1.55;color:var(--soft);text-wrap:pretty}
-.district-copy .district-proof{color:var(--ink);font-size:16px}
-.district-proof a{text-decoration-color:var(--faint);text-underline-offset:4px}
-.district-proof a:hover{text-decoration-color:currentColor}
+.district-copy .district-note{color:var(--ink);font-size:16px}
 .district-stages h3{padding-bottom:8px;color:var(--soft);font-size:15px;font-weight:450}
 .district-stages dl{margin:0;border-bottom:1px solid var(--rule)}
 .district-stages dl div{display:grid;grid-template-columns:142px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule);line-height:1.45}

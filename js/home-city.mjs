@@ -1,10 +1,8 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=379a1fbc';
+import { locales } from './home-locales.mjs?v=37a3f1c3';
 
-// Where the [bracketed] words of each district's proof lead.
-const PROOF = [[], [], [], [], ['/community/#advisory-docling']];
 export const DEFAULT = 2;
 
 export function buttons(copy, current) {
@@ -12,10 +10,8 @@ export function buttons(copy, current) {
 }
 
 export function panel(copy, i) {
- const { title, text, ways, proof } = copy.districts[i];
- let at = 0;
- const evidence = proof.replace(/\[(.+?)\]/g, (_, words) => `<a href="${PROOF[i][at++]}">${words}</a>`);
- return `<div class="district-copy"><h2>${title}</h2><p>${text}</p>${proof && `<p class="district-proof">${evidence}</p>`}</div>`
+ const { title, text, ways, note } = copy.districts[i];
+ return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><p class="district-note">${note}</p></div>`
   + `<div class="district-stages"><h3>${copy.districtStages.title}</h3><dl>${ways.map((way, q) => `<div><dt>${copy.districtStages.names[q]}</dt><dd>${way}</dd></div>`).join('')}</dl></div>`;
 }
 

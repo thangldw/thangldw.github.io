@@ -130,14 +130,14 @@ test('portfolio pages use the coffee cup, the Japan guide keeps the shared suppo
   assert.ok(read('japan-pr-guide/index.html').includes('<span id="supportSlot"></span>'));
 });
 
-test('every district answers each stage and links its evidence', async () => {
+test('every district answers each stage and closes with a plain note', async () => {
   const { panel } = await import('../js/home-city.mjs');
   const { locales } = await import('../js/home-locales.mjs');
   for (const [lang, copy] of Object.entries(locales)) copy.districts.forEach((district, i) => {
     assert.equal(district.ways.length, copy.districtStages.names.length, `${lang} ${i}`);
     const html = panel(copy, i);
-    assert.doesNotMatch(html, /undefined|\[|mailto:/, `${lang} ${i}`);
-    assert.equal(html.match(/<a /g)?.length ?? 0, [0, 0, 0, 0, 1][i], `${lang} ${i}`);
+    assert.doesNotMatch(html, /undefined|<a /, `${lang} ${i}`);
+    assert.ok(district.note, `${lang} ${i}`);
   });
 });
 
