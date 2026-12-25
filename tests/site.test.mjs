@@ -137,9 +137,22 @@ test('home page numbers match the catalog and the community page', async () => {
   const repos = merged.match(/<section class="repo[ "]/g).length;
   const prs = merged.match(/class="pr-row"/g).length;
   for (const [lang, { districts }] of Object.entries(locales)) {
-    const numbers = districts[1].text.match(/\d+/g).map(Number).sort((a, b) => a - b);
-    assert.deepEqual(numbers, [repos, prs, projects.length].sort((a, b) => a - b), `${lang}: ${districts[1].text}`);
+    const numbers = districts[1].proof.match(/\d+/g).map(Number).sort((a, b) => a - b);
+    assert.deepEqual(numbers, [repos, prs, projects.length].sort((a, b) => a - b), `${lang}: ${districts[1].proof}`);
   }
+});
+
+test('every district opens with an email that carries the questions to answer', async () => {
+  const { panel } = await import('../js/home-city.mjs');
+  const { locales } = await import('../js/home-locales.mjs');
+  for (const [lang, copy] of Object.entries(locales)) copy.districts.forEach((district, i) => {
+    assert.equal(district.gets.length, 3, `${lang} ${i}`);
+    const html = panel(copy, i), first = html.match(/<a href="([^"]+)"/)[1].replace('&amp;', '&');
+    assert.doesNotMatch(html, /undefined/, `${lang} ${i}`);
+    const params = new URL(first).searchParams;
+    assert.equal(params.get('subject'), district.subject);
+    for (const question of copy.districtLabels.mail.ask) assert.ok(params.get('body').includes(question), `${lang} ${i}`);
+  });
 });
 
 test('home page ships the same English districts the script renders', async () => {

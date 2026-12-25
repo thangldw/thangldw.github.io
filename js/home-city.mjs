@@ -1,21 +1,28 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=bf141189';
+import { locales } from './home-locales.mjs?v=0e7331b0';
 
 const GITHUB = 'https://github.com/thangldw/';
-const MAIL = 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thangldw%40gmail.com';
-const LINKS = [[MAIL], ['/apps/', '/community/'], [`${GITHUB}ragops`], [MAIL], [MAIL]];
+const ADVISORIES = '/community/#advisory-docling';
+// Where each link of a district goes; `null` writes an email that starts with the questions worth answering.
+const LINKS = [[null], [null, '/apps/', '/community/'], [null, `${GITHUB}ragops`], [null], [null, ADVISORIES]];
 export const DEFAULT = 2;
 
 export function buttons(copy, current) {
  return copy.heroCallouts.map(([title, sub], i) => `<button type="button" class="district" data-district="${i}" aria-controls="districtPanel" aria-expanded="${i === current}"><b>${title}</b><em>${sub}</em></button>`).join('');
 }
 
+function mailto({ mail }, subject) {
+ const body = [mail.hello, ...mail.ask.map((question, i) => `${i + 1}. ${question} `), ''].join('\r\n\r\n');
+ return `mailto:thangldw@gmail.com?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+}
+
 export function panel(copy, i) {
- const { text, items, links } = copy.districts[i];
- const list = `<ul class="district-items">${items.map(([name, note]) => `<li><b>${name}</b>${note}</li>`).join('')}</ul>`;
- return `<div class="district-copy"><h2>${copy.heroCallouts[i][0]}</h2><p>${text}</p><p class="district-links">${links.map((label, q) => `<a href="${LINKS[i][q]}">${label}</a>`).join('')}</p></div>${list}`;
+ const { title, text, gets, getsTitle, proof, links, subject } = copy.districts[i], labels = copy.districtLabels;
+ const actions = links.map((label, q) => `<a href="${LINKS[i][q] ?? mailto(labels, subject)}">${label}</a>`).join('');
+ return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><p class="district-links">${actions}</p></div>`
+  + `<div class="district-offer"><h3>${getsTitle || labels.gets}</h3><ul>${gets.map(item => `<li>${item}</li>`).join('')}</ul><p><b>${labels.proof}</b>${proof}</p></div>`;
 }
 
 const figure = globalThis.document?.getElementById('heroArt');
