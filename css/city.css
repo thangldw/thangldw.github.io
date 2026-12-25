@@ -115,7 +115,7 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 .library{margin-top:26px}
 .split{display:grid;gap:0 64px;align-items:start}
 .index{display:grid;gap:28px}
-.index h2{margin-bottom:8px;color:var(--soft);font-size:15px;font-weight:450;letter-spacing:0;line-height:1.4}
+.index h2{margin-bottom:8px;color:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.01em;line-height:1.4}
 .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule);color:var(--soft);font-size:17px;font-weight:500;line-height:1.4;text-decoration:none}
 .line:hover{color:var(--ink)}
 button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
