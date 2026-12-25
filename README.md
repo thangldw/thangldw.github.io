@@ -84,7 +84,9 @@ access and is not part of `npm test`.
 2. Fill every required field and use an `https://` or root-relative destination.
 3. Add translations for the card in `js/project-translations.mjs` (vi, ja, zh).
 4. Optional: add a 1200×750 screenshot as `assets/shots/<id>.webp` and list the id in `shots` in `js/apps-catalog.js`.
-5. Run `npm test` and check `/apps/` locally.
+5. Optional: `catalogLead` puts the line first in its group (one per group; the rest is alphabetical). Projects with the same
+   `catalogFamily` share one line and are picked in the pane; their titles end with the family name.
+6. Run `npm test` and check `/apps/` locally.
 
 ## Localization
 

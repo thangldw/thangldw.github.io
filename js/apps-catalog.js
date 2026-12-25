@@ -19,12 +19,26 @@ const section = document.getElementById('apps');
 const library = document.getElementById('catalog');
 const status = document.getElementById('projectCount');
 const requested = new URLSearchParams(location.search).get('group');
-let lang = 'en', state = 'loading', projects = [], chosen = 'ragops', pane = null;
+let lang = 'en', state = 'loading', projects = [], chosen = 'ragops', pane = null, resting = 0;
 
 const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const description = p => p.localizedDescriptions?.[lang] || projectTranslations[lang]?.[p.id] || p.catalogDescription || p.description;
 
-function preview(view, project) {
+// One line of the index: a project, or a family of projects that share it (`catalogFamily`).
+function entriesOf(group) {
+ const entries = new Map();
+ for (const project of projects.filter(p => p.catalogGroup === group)) {
+  const title = project.catalogFamily || project.title;
+  if (!entries.has(title)) entries.set(title, { title, members: [] });
+  entries.get(title).members.push(project);
+ }
+ const lead = entry => entry.members.some(p => p.catalogLead) ? 0 : 1;
+ return [...entries.values()].sort((a, b) => lead(a) - lead(b) || a.title.localeCompare(b.title, 'en', { numeric: true, sensitivity: 'base' }));
+}
+
+function preview(view, entry) {
+ const project = entry.members.find(p => p.id === chosen) || entry.members[0];
+ chosen = project.id;
  const c = copy[lang], source = /^https:\/\/github\.com\//.test(project.href);
  const action = make('a', { className: 'pane-link', href: project.href, textContent: source ? c.source : c.open });
  action.setAttribute('aria-label', `${action.textContent}: ${project.title}`);
@@ -32,6 +46,16 @@ function preview(view, project) {
   shots.has(project.id) ? make('img', { src: `/assets/shots/${project.id}.webp`, width: 1200, height: 750, alt: '' }) : make('div', { className: 'no-shot', textContent: project.title }),
   make('h3', { textContent: project.title }), make('p', { textContent: description(project) }), action);
  view.firstChild.setAttribute('aria-hidden', 'true');
+ if (entry.members.length < 2) return;
+ const picker = make('div', { className: 'family' }, ...entry.members.map(member => {
+  const button = make('button', { type: 'button', textContent: member.title.replace(entry.title, '').trim() });
+  button.setAttribute('aria-pressed', member === project);
+  button.addEventListener('click', () => { chosen = member.id; preview(view, entry); view.querySelector('.family [aria-pressed=true]').focus(); });
+  return button;
+ }));
+ picker.setAttribute('role', 'group');
+ picker.setAttribute('aria-label', entry.title);
+ view.firstChild.after(picker);
 }
 
 function render() {
@@ -49,27 +73,34 @@ function render() {
  const index = make('div', { className: 'index' }), view = make('div', { className: 'pane', hidden: true }), split = make('div', { className: 'split' }, index, view), lines = [], order = [];
  groups.forEach((id, i) => {
   const list = make('ul');
-  for (const project of projects.filter(p => p.catalogGroup === id)) {
-   const link = make('a', { className: 'line', href: project.href, textContent: project.title });
-   const at = order.push(project) - 1;
+  for (const entry of entriesOf(id)) {
+   const family = entry.members.length > 1;
+   const link = family ? make('button', { type: 'button', className: 'line' }, entry.title, make('span', { textContent: entry.members.length }))
+    : make('a', { className: 'line', href: entry.members[0].href, textContent: entry.title });
+   const at = order.push(entry) - 1;
    lines.push(link);
    list.append(make('li', {}, link));
-   link.addEventListener('mouseenter', () => { if (wide.matches && mouse.matches) pane.open(at); });
+   // Open once the pointer rests on a line, so crossing other lines on the way to the pane keeps it.
+   link.addEventListener('mousemove', () => { clearTimeout(resting); if (wide.matches && mouse.matches) resting = setTimeout(() => pane.open(at), 70); });
+   link.addEventListener('mouseleave', () => clearTimeout(resting));
    link.addEventListener('focus', () => { if (wide.matches) pane.open(at); });
    // Without a mouse the first tap shows the description; the link inside it opens the app.
    link.addEventListener('click', event => {
-    if (wide.matches && mouse.matches) return;
+    if (wide.matches && mouse.matches && !family) return;
     event.preventDefault();
-    wide.matches ? pane.open(at) : pane.toggle(at);
+    clearTimeout(resting);
+    if (!wide.matches) return pane.toggle(at);
+    pane.open(at);
+    if (family) view.querySelector('.family [aria-pressed=true]').focus();
    });
   }
   index.append(make('section', {}, make('h2', { textContent: c.names[i] }), list));
  });
  library.replaceChildren(split);
  const first = !pane;
- pane = readingPane(split, lines, view, i => { chosen = order[i].id; preview(view, order[i]); });
- if (first && groups.includes(requested)) chosen = order.find(p => p.catalogGroup === requested).id;
- if (wide.matches || (!first && reopen)) pane.open(order.findIndex(p => p.id === chosen));
+ pane = readingPane(split, lines, view, i => preview(view, order[i]));
+ if (first && groups.includes(requested)) chosen = entriesOf(requested)[0].members[0].id;
+ if (wide.matches || (!first && reopen)) pane.open(order.findIndex(entry => entry.members.some(p => p.id === chosen)));
 }
 
 wide.addEventListener('change', () => { if (!pane) return; if (wide.matches && pane.current < 0) pane.open(0); pane.place(); });

@@ -50,6 +50,7 @@
       "categoryLabel": "Airline management",
       "cta": "Play JetRise",
       "featured": false,
+      "catalogLead": true,
       "catalogGroup": "experiments"
     },
     {
@@ -194,6 +195,7 @@
       "cta": "View RAGOps on GitHub",
       "featured": true,
       "featuredOrder": 0,
+      "catalogLead": true,
       "catalogGroup": "engineering",
       "evidenceLabel": "Released software · synthetic regression evidence",
       "catalogDescription": "Compare RAG and agent releases, catch regressions, and inspect the evidence behind a release decision."
@@ -291,6 +293,7 @@
       "cta": "View KakeFlow on GitHub",
       "featured": true,
       "featuredOrder": 2,
+      "catalogLead": true,
       "catalogGroup": "utilities",
       "evidenceLabel": "Released product · synthetic workflow evidence",
       "catalogDescription": "Keep household finances for Japan in an encrypted ledger on your Mac: review-first imports, on-device receipt reading, budgets, reports and investments."
@@ -390,6 +393,8 @@
       "categoryLabel": "Claude certification practice",
       "cta": "Open Claude Cert Prep",
       "featured": false,
+      "catalogFamily": "Cert Prep",
+      "catalogLead": true,
       "catalogGroup": "learning"
     },
     {
@@ -419,6 +424,8 @@
       "cta": "Open IT Cert Prep",
       "featured": true,
       "featuredOrder": 9,
+      "catalogFamily": "Cert Prep",
+      "catalogLead": true,
       "catalogGroup": "learning"
     },
     {
@@ -448,6 +455,8 @@
       "cta": "Open PMP Cert Prep",
       "featured": true,
       "featuredOrder": 10,
+      "catalogFamily": "Cert Prep",
+      "catalogLead": true,
       "catalogGroup": "learning"
     },
     {
@@ -477,6 +486,8 @@
       "cta": "Open Biz Cert Prep",
       "featured": true,
       "featuredOrder": 11,
+      "catalogFamily": "Cert Prep",
+      "catalogLead": true,
       "catalogGroup": "learning"
     },
     {

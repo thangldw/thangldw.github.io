@@ -161,6 +161,19 @@ test('catalog screenshots exist and belong to a project', () => {
   for (const id of listed) assert.ok(projects.some(p => p.id === id), id);
 });
 
+test('each catalog group has one lead line, and a family stays in one group', () => {
+  const { projects } = JSON.parse(read('js/projects-data.json'));
+  const groups = Map.groupBy(projects, p => p.catalogGroup);
+  for (const [group, list] of groups) {
+    const leads = new Set(list.filter(p => p.catalogLead).map(p => p.catalogFamily || p.title));
+    assert.equal(leads.size, 1, `${group}: ${[...leads]}`);
+  }
+  for (const [family, members] of Map.groupBy(projects.filter(p => p.catalogFamily), p => p.catalogFamily)) {
+    assert.equal(new Set(members.map(p => p.catalogGroup)).size, 1, family);
+    for (const { title } of members) assert.ok(title.endsWith(` ${family}`), `${title}: the picker shows the title without "${family}"`);
+  }
+});
+
 test('community index counts match the entries it opens', () => {
   const html = read('community/index.html');
   const lines = [...html.matchAll(/class="line" href="#([^"]+)"[^>]*>[^<]*<span>(\d+)</g)];

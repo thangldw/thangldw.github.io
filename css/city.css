@@ -118,12 +118,18 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 .index h2{margin-bottom:8px;color:var(--soft);font-size:15px;font-weight:450;letter-spacing:0;line-height:1.4}
 .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule);color:var(--soft);font-size:17px;font-weight:500;line-height:1.4;text-decoration:none}
 .line:hover{color:var(--ink)}
+button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
+#apps .line span{margin-left:auto}
 .line[aria-current]{color:var(--ink);font-weight:650}
 .line span{font-weight:400;font-variant-numeric:tabular-nums}
 .pane{min-width:0;padding:4px 0 24px}
 .pane[hidden]{display:none}
 .pane>img,.no-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:4px}
 .no-shot{display:grid;place-items:center;padding:24px;background:var(--paper);color:var(--ink);font-size:30px;font-weight:500;letter-spacing:-.02em;text-align:center}
+.family{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;border-bottom:1px solid var(--rule)}
+.family button{min-height:40px;margin-bottom:-1px;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--soft);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.family button:hover{color:var(--ink)}
+.family button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 .pane>h3{margin-top:16px;color:var(--ink);font-size:20px;font-weight:550}
 .pane p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.6}
 .pane-link{display:inline-block;margin-top:12px;border-bottom:1px solid var(--faint);color:var(--ink);font-size:15px;font-weight:550;text-decoration:none}
