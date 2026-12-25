@@ -83,7 +83,7 @@
     {
       "id": "kakeflow",
       "title": "KakeFlow",
-      "description": "Keep household finances for Japan in an encrypted ledger on your Mac: review-first imports, on-device receipt reading, budgets, reports and investments.",
+      "description": "Drop in bank, card, wallet and broker files or a receipt photo, and get one encrypted household ledger for Japan on your Mac, with budgets, savings goals, loans, investments and reports. Undo any file with one click.",
       "href": "https://github.com/thangldw/kakeflow",
       "catalogGroup": "utilities",
       "catalogLead": true
