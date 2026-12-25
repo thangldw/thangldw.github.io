@@ -19,7 +19,7 @@ export const projectTranslations = {
   'it-cert': 'Luyện thi chứng chỉ CNTT, AI của Nhật và AWS (không chính thức): G検定, IPA SG/FE/SC, AWS SAA-C03, DEA-C01, AIP-C01 — kèm lời giải và bản dịch tùy chọn.',
   pmp: 'Luyện thi PMP về con người, quy trình và môi trường kinh doanh cho dự án predictive, agile và hybrid, kèm lời giải và phụ đề Việt/Nhật/Trung.',
   'biz-cert': 'Luyện thi FP 3級・2級, 簿記 1–3級, 統計検定2級 và TOEIC Reading (không chính thức): lời giải, phụ đề đa ngôn ngữ, 10 đề TOEIC Reading, ghi chú học, thẻ bẫy, điểm dự đoán và ôn tập ngắt quãng.',
-  thrum: 'Ứng dụng desktop cho Facebook Messenger trên macOS, Windows và Linux: không News Feed, nhiều tài khoản, lịch tập trung tắt thông báo và khóa ứng dụng.'
+  thrum: 'Facebook Messenger trong cửa sổ riêng trên máy tính, không có bảng tin. Dùng nhiều tài khoản cùng lúc, đặt giờ tắt thông báo, khóa ứng dụng và chuyển cài đặt sang máy khác. Có cho macOS, Windows và Linux.'
  },
  ja: {
   'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請準備と書類チェックリストの印刷ができるガイド。英語・ベトナム語・中国語対応。',
@@ -41,7 +41,7 @@ export const projectTranslations = {
   'it-cert': 'G検定、IPAの情報処理技術者試験（SG・FE・SC）、AWS認定（SAA・DEA・AIP）の学習用練習問題（非公式）。解説と翻訳表示に対応。',
   pmp: 'PMP試験の練習問題。人・プロセス・ビジネス環境をカバーし、解説とベトナム語・日本語・中国語の字幕に対応。',
   'biz-cert': 'FP技能検定3級・2級、日商簿記1〜3級、統計検定2級、TOEIC Readingの学習用練習問題（非公式）。解説、多言語表示、TOEIC Reading模試10回分、要点ノート、ひっかけカード、予想スコア、間隔反復に対応。',
-  thrum: 'macOS・Windows・Linux対応のFacebook Messengerデスクトップアプリ。ニュースフィードなし、複数アカウント、通知の集中スケジュール、アプリロックに対応。'
+  thrum: 'Facebook Messengerを専用ウィンドウで使えるデスクトップアプリ。ニュースフィードは表示しません。複数アカウントの同時利用、通知を止める時間帯の設定、アプリロック、別のパソコンへの設定の移行に対応。macOS・Windows・Linux対応。'
  },
  zh: {
   'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请，并可打印材料清单。支持中文、英文和越南文。',
@@ -63,6 +63,6 @@ export const projectTranslations = {
   'it-cert': '日本 IT、AI 认证与 AWS 认证的非官方练习：G检定、IPA SG/FE/SC、AWS SAA-C03、DEA-C01、AIP-C01，提供解析和可选翻译。',
   pmp: '练习 PMP 考试内容，涵盖人员、流程与商业环境，适用于预测型、敏捷和混合项目，提供答案解析与越南语／日语／中文字幕。',
   'biz-cert': 'FP 3 级与 2 级、日商簿记 1–3 级、统计检定 2 级和 TOEIC 阅读的非官方练习：解析、多语言辅助、10 套 TOEIC 阅读模拟题、要点笔记、陷阱卡、预测分数与间隔复习。',
-  thrum: '适用于 macOS、Windows 和 Linux 的 Facebook Messenger 桌面应用：没有动态消息，支持多账户、通知专注时间表和应用锁。'
+  thrum: '在独立的桌面窗口中使用 Facebook Messenger，没有动态消息。支持同时登录多个账户、设定通知静音时段、应用锁，以及将设置迁移到其他电脑。适用于 macOS、Windows 和 Linux。'
  }
 };

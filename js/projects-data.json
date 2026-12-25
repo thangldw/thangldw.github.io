@@ -148,7 +148,7 @@
     {
       "id": "thrum",
       "title": "Thrum",
-      "description": "Chat on Facebook Messenger from a dedicated desktop window on macOS, Windows and Linux, without the News Feed, with multiple accounts, a focus schedule and an optional app lock.",
+      "description": "Facebook Messenger in its own desktop window, without the feed. Several accounts at once, quiet hours for notifications, an app lock and settings you can move between computers. For macOS, Windows and Linux.",
       "href": "https://github.com/thangldw/thrum",
       "catalogGroup": "utilities"
     }
