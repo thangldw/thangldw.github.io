@@ -1,4 +1,9 @@
 /* Not-found page: the message beside the building lot drawn by js/not-found.mjs. Ink and lines come from city.css. */
+/* One short screen: the paper runs to the bottom and the lot sits in the middle of the free height. */
+html:root:root .resume-home.not-found-page{background:var(--paper)}
+html:root:has(.not-found-page){background:#eceff2}
+html:root[data-theme=dark]:has(.not-found-page){background:#18212d}
+.not-found-page>main{display:grid;flex:1;align-content:center}
 .not-found{display:grid;gap:12px 40px;align-items:center;padding-block:36px 24px}
 .not-found .page-title{line-height:1.15}
 .not-found .page-lead{max-width:42ch;margin-top:18px;color:var(--soft);font-size:17px;line-height:1.6}
