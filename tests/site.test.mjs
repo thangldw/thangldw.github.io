@@ -137,7 +137,7 @@ test('every district answers each stage and links its evidence', async () => {
     assert.equal(district.ways.length, copy.districtStages.names.length, `${lang} ${i}`);
     const html = panel(copy, i);
     assert.doesNotMatch(html, /undefined|\[|mailto:/, `${lang} ${i}`);
-    assert.equal(html.match(/<a /g)?.length ?? 0, [0, 0, 1, 0, 1][i], `${lang} ${i}`);
+    assert.equal(html.match(/<a /g)?.length ?? 0, [0, 0, 0, 0, 1][i], `${lang} ${i}`);
   });
 });
 
