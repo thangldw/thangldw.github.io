@@ -102,8 +102,9 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 #districtPanel{order:9;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;min-height:190px;padding-top:18px}
 .district-copy h2{font-size:26px;text-wrap:balance;word-break:auto-phrase;font-weight:500;line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
 .district-copy p{max-width:46ch;margin-top:10px;font-size:17px;line-height:1.55;color:var(--soft);text-wrap:pretty}
-.district-action{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:4px;background:var(--ink);color:var(--page);font-size:15px;font-weight:500;text-decoration:none}
-.district-action:hover{background:var(--on-left)}
+.district-action{display:inline-block;margin-top:14px;padding-block:6px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+.district-action::after{content:"→";display:inline-block;margin-left:8px;transition:transform .15s}
+.district-action:hover::after{transform:translateX(4px)}
 .district-offer h3{padding-bottom:8px;color:var(--ink);font-size:16px;font-weight:600}
 .district-offer li{padding:7px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px;line-height:1.45}
 .district-offer p{display:flex;gap:4px 20px;padding-top:9px;border-top:1px solid var(--ink);color:var(--soft);font-size:15px;line-height:1.5}
@@ -224,4 +225,4 @@ button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font
  .district-offer p{flex-direction:column}
  .repo h3{font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){.ink [data-district] path,.ink .guard,.resume-home .home-foot a{transition:none}}
+@media(prefers-reduced-motion:reduce){.ink [data-district] path,.ink .guard,.resume-home .home-foot a,.district-action::after{transition:none}}
