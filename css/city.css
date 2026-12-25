@@ -105,9 +105,12 @@ html:root[data-theme] #siteHeader .lang-list button[aria-pressed=true]{backgroun
 .district-action{display:inline-block;margin-top:14px;padding-block:6px;color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
 .district-action::after{content:"→";display:inline-block;margin-left:8px;transition:transform .15s}
 .district-action:hover::after{transform:translateX(4px)}
-.district-offer h3{padding-bottom:8px;color:var(--ink);font-size:16px;font-weight:600}
-.district-offer li{padding:7px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px;line-height:1.45}
-.district-offer p{display:flex;gap:4px 20px;padding-top:9px;border-top:1px solid var(--ink);color:var(--soft);font-size:15px;line-height:1.5}
+.district-offer dl{margin:0}
+.district-offer dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 16px;padding:7px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
+.district-offer dt{color:var(--soft);font-size:15px}
+.district-offer dd{margin:0;color:var(--ink)}
+.district-copy .district-sectors{max-width:none;margin-top:6px;font-size:14px}
+.district-offer p{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 16px;padding-top:9px;border-top:1px solid var(--ink);color:var(--soft);font-size:15px;line-height:1.5}
 .district-offer p b{flex:none;color:var(--ink);font-weight:600}
 .district-offer p a{color:var(--ink);text-decoration-color:var(--faint);text-underline-offset:4px}
 .district-offer p a:hover{text-decoration-color:currentColor}
@@ -222,7 +225,7 @@ button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font
  .district b{font-size:17px}.district em{font-size:14px}
  #districtPanel{order:0;grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding:4px 0 24px}
  .district-copy h2{font-size:22px}
- .district-offer p{flex-direction:column}
+ .district-offer dl div,.district-offer p{grid-template-columns:minmax(0,1fr);gap:0}
  .repo h3{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.ink [data-district] path,.ink .guard,.resume-home .home-foot a,.district-action::after{transition:none}}

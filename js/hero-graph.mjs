@@ -3,7 +3,7 @@
 // route move, and the Physical AI & Security district has a scanning perimeter. Nothing moves under
 // prefers-reduced-motion. Buttons and the detail panel live in js/home-city.mjs.
 import { el, pen, stillMotion } from './ink-draw.mjs?v=28fc52d9';
-import { locales } from './home-locales.mjs?v=7bc1d822';
+import { locales } from './home-locales.mjs?v=734c93a9';
 
 const S = 28;
 const { P, at } = pen(S, 616, 250);

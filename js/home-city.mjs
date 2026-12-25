@@ -1,7 +1,7 @@
 // The five districts of the hero city: a button per district and one panel that shows what sits
 // behind the selected one. Clicking a building in the picture selects its district too; the
 // buttons are the keyboard and screen-reader path. `index.html` ships the English default.
-import { locales } from './home-locales.mjs?v=7bc1d822';
+import { locales } from './home-locales.mjs?v=734c93a9';
 
 const GITHUB = 'https://github.com/thangldw/';
 // Where the [bracketed] words of each district's proof lead.
@@ -18,11 +18,11 @@ function mailto({ mail }, subject) {
 }
 
 export function panel(copy, i) {
- const { title, text, gets, getsTitle, proof, action, subject } = copy.districts[i], labels = copy.districtLabels;
+ const { title, text, ways, proof, action, subject } = copy.districts[i], labels = copy.districtLabels;
  let at = 0;
  const evidence = proof.replace(/\[(.+?)\]/g, (_, words) => `<a href="${PROOF[i][at++]}">${words}</a>`);
- return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><a class="district-action" href="${mailto(labels, subject)}">${action}</a></div>`
-  + `<div class="district-offer"><h3>${getsTitle || labels.gets}</h3><ul>${gets.map(item => `<li>${item}</li>`).join('')}</ul><p><b>${labels.proof}</b><span>${evidence}</span></p></div>`;
+ return `<div class="district-copy"><h2>${title}</h2><p>${text}</p><a class="district-action" href="${mailto(labels, subject)}">${action}</a><p class="district-sectors">${labels.sectors}</p></div>`
+  + `<div class="district-offer"><dl>${ways.map((way, q) => `<div><dt>${labels.ways[q]}</dt><dd>${way}</dd></div>`).join('')}</dl><p><b>${labels.proof}</b><span>${evidence}</span></p></div>`;
 }
 
 const figure = globalThis.document?.getElementById('heroArt');

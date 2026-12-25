@@ -146,7 +146,7 @@ test('every district opens with an email that carries the questions to answer', 
   const { panel } = await import('../js/home-city.mjs');
   const { locales } = await import('../js/home-locales.mjs');
   for (const [lang, copy] of Object.entries(locales)) copy.districts.forEach((district, i) => {
-    assert.equal(district.gets.length, 3, `${lang} ${i}`);
+    assert.equal(district.ways.length, copy.districtLabels.ways.length, `${lang} ${i}`);
     const html = panel(copy, i), first = html.match(/district-action" href="([^"]+)"/)[1].replace('&amp;', '&');
     assert.doesNotMatch(html, /undefined/, `${lang} ${i}`);
     assert.equal(html.match(/<a class="district-action"/g).length, 1, `${lang} ${i}`);
