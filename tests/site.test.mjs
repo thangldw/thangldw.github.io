@@ -125,6 +125,11 @@ test('support dialog says the Vietnam QR works in any banking app, in every lang
   assert.match(js, /class="support-link support-kofi-link" href="' \+ KOFI_URL \+ '"/);
 });
 
+test('portfolio pages use the coffee cup, the Japan guide keeps the shared support button', () => {
+  for (const page of ['index.html', 'apps/index.html', 'community/index.html', '404.html']) assert.ok(read(page).includes('id="supportSlot" data-support="coffee"'), page);
+  assert.ok(read('japan-pr-guide/index.html').includes('<span id="supportSlot"></span>'));
+});
+
 test('home page numbers match the catalog and the community page', async () => {
   const { locales } = await import('../js/home-locales.mjs');
   const { projects } = JSON.parse(read('js/projects-data.json'));

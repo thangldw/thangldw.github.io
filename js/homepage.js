@@ -1,4 +1,4 @@
-import { locales } from './home-locales.mjs?v=65296713';
+import { locales } from './home-locales.mjs?v=bf141189';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
 const root = document.documentElement;
@@ -42,8 +42,6 @@ function renderLocale() {
  });
  document.querySelectorAll('[data-area]').forEach(el => { el.textContent = t.areas[el.dataset.area][0]; });
  document.querySelectorAll('[data-area-text]').forEach(el => { el.textContent = t.areas[el.dataset.areaText][1]; });
- const supportLabel = document.querySelector('.support-floating-trigger span');
- if (supportLabel) supportLabel.textContent = t.support;
  syncTheme();
  document.dispatchEvent(new CustomEvent('homelocale', { detail: { locale, copy: t } }));
 }

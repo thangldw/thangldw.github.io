@@ -74,16 +74,67 @@
       '</div></dialog>';
   }
 
+  // Portfolio pages (data-support="coffee" on the slot, styles in css/city.css): a cup without a label,
+  // and one way to pay at a time, starting with the one that fits the page language.
+  var CUP = '<svg class="support-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11.5h1.5a2.7 2.7 0 0 1 0 5.5H17"/><path class="steam" d="M8.5 7c-1.2-1.4 1.2-2.4 0-4M12.5 7c-1.2-1.4 1.2-2.4 0-4"/></svg>';
+  var coffeeCopy = {
+    en: { title: 'Treat me to a coffee', intro: 'Every app here is free. A coffee helps pay for AI and servers.', vietnam: 'Vietnam', global: 'Ko-fi', note: 'Support from anywhere through Ko-fi.', go: 'Open Ko-fi', thanks: 'Any amount helps. Thank you!' },
+    vi: { title: 'Mời tôi ly cà phê', intro: 'Các ứng dụng ở đây đều miễn phí. Ly cà phê của bạn giúp tôi trả chi phí AI và máy chủ.', vietnam: 'Việt Nam', global: 'Quốc tế', note: 'Ủng hộ từ nước ngoài qua Ko-fi.', go: 'Mở Ko-fi', thanks: 'Bao nhiêu cũng quý. Cảm ơn bạn!' },
+    ja: { title: 'コーヒーで応援する', intro: 'アプリはすべて無料です。コーヒー1杯分のご支援を、AIとサーバーの費用にあてます。', vietnam: 'ベトナム国内', global: 'Ko-fi', note: '海外からはKo-fiでご支援いただけます。', go: 'Ko-fiを開く', thanks: '金額はご自由にどうぞ。' },
+    zh: { title: '请我喝杯咖啡', intro: '这里的应用全部免费。一杯咖啡能帮我分担 AI 和服务器费用。', vietnam: '越南', global: 'Ko-fi', note: '海外支持请使用 Ko-fi。', go: '打开 Ko-fi', thanks: '金额随意，谢谢你！' }
+  };
+  function coffeeMarkup() {
+    return '<dialog class="support-dialog coffee" id="supportDialog" aria-labelledby="supportDialogTitle" aria-describedby="supportDialogIntro">' +
+      '<button class="support-dialog-close" id="supportClose" type="button">&times;</button>' +
+      '<p class="support-dialog-kicker" id="supportKicker" hidden></p><h2 id="supportDialogTitle"></h2><p id="supportDialogIntro"></p>' +
+      '<div class="coffee-ways" role="group"><button type="button" data-way="vietnam"></button><button type="button" data-way="global"></button></div>' +
+      '<section class="coffee-way" data-way="vietnam"><img src="/assets/support-shopeepay.jpg" width="1096" height="1096" alt=""><p></p>' +
+        '<a class="coffee-go" href="/assets/support-shopeepay.jpg" download="thangldw-support-vietqr.jpg" data-support-channel="vn_qr_save"></a></section>' +
+      '<section class="coffee-way" data-way="global"><span class="support-qr-crop"><img src="/assets/support-kofi.png" width="820" height="820" alt=""></span><p></p>' +
+        '<a class="coffee-go" href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" data-support-channel="kofi"></a></section>' +
+      '<p class="coffee-thanks"></p><button class="support-mute" id="supportMute" type="button" hidden></button></dialog>';
+  }
+  function showWay(dialog, way) {
+    dialog.querySelectorAll('.coffee-ways button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.way === way)); });
+    dialog.querySelectorAll('.coffee-way').forEach(function (section) { section.hidden = section.dataset.way !== way; });
+  }
+  function syncCoffee(dialog, trigger, language, shared) {
+    var copy = coffeeCopy[language] || coffeeCopy.en;
+    trigger.setAttribute('aria-label', copy.title);
+    trigger.title = copy.title;
+    if (!dialog) return;
+    var set = function (selector, text) { dialog.querySelector(selector).textContent = text; };
+    dialog.lang = coffeeCopy[language] ? document.documentElement.lang : 'en';
+    set('#supportDialogTitle', copy.title);
+    set('#supportDialogIntro', copy.intro);
+    set('#supportKicker', shared.kicker);
+    set('#supportMute', shared.mute);
+    set('.coffee-thanks', copy.thanks);
+    dialog.querySelector('#supportClose').setAttribute('aria-label', shared.close);
+    dialog.querySelector('.coffee-ways').setAttribute('aria-label', copy.title);
+    [['vietnam', shared.shopee, shared.bankNote, shared.saveQr], ['global', shared.kofi, copy.note, copy.go]].forEach(function (row) {
+      var section = 'section[data-way=' + row[0] + '] ';
+      set('.coffee-ways [data-way=' + row[0] + ']', copy[row[0]]);
+      dialog.querySelector(section + 'img').alt = row[1];
+      set(section + 'p', row[2]);
+      set(section + '.coffee-go', row[3]);
+    });
+    showWay(dialog, language === 'vi' ? 'vietnam' : 'global');
+  }
+
   function initializeSupport() {
     var customTriggers = document.body.hasAttribute("data-support-shared") ? Array.from(document.querySelectorAll("[data-support-open]")) : [];
     if (document.getElementById("supportDialog") || document.querySelector(".support-work") || (document.querySelector("[data-support-open]") && !customTriggers.length)) return;
 
+    var slot = document.getElementById('supportSlot');
+    var coffee = Boolean(slot && !customTriggers.length && slot.getAttribute('data-support') === 'coffee');
     var trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "support-floating-trigger";
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-controls", "supportDialog");
-    trigger.innerHTML = '<span>Fuel my next build</span>';
+    trigger.innerHTML = coffee ? CUP : '<span>Fuel my next build</span>';
+    if (coffee) trigger.classList.add('support-coffee');
 
     var supportCopy = {
       en: {
@@ -126,6 +177,7 @@
     function syncSupportLanguage() {
       var language = document.documentElement.lang.toLowerCase().split('-')[0];
       var copy = supportCopy[language] || supportCopy.en;
+      if (coffee) { syncCoffee(dialog, trigger, language, copy); return; }
       var buttons = customTriggers.length ? customTriggers : [trigger];
       buttons.forEach(function (button) {
         var text = button.querySelector('span');
@@ -151,8 +203,7 @@
     }
     new MutationObserver(syncSupportLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-    var slot = document.getElementById('supportSlot');
-    document.body.insertAdjacentHTML("beforeend", dialogMarkup());
+    document.body.insertAdjacentHTML("beforeend", coffee ? coffeeMarkup() : dialogMarkup());
     if (customTriggers.length) {
       customTriggers.forEach(function (button) { button.setAttribute("aria-haspopup", "dialog"); button.setAttribute("aria-controls", "supportDialog"); });
     } else if (slot) {
@@ -187,7 +238,8 @@
         trigger.classList.toggle("support-inline-trigger", !compact);
         trigger.classList.toggle("support-compact-trigger", compact);
         var icon = trigger.querySelector(".support-icon");
-        if (compact && !icon) trigger.insertAdjacentHTML("afterbegin", heart);
+        if (coffee) { /* the cup is always there */ }
+        else if (compact && !icon) trigger.insertAdjacentHTML("afterbegin", heart);
         else if (!compact && icon) icon.remove();
         var home = compact ? document.body : slot;
         if (trigger.parentElement !== home) home.appendChild(trigger);
@@ -249,6 +301,9 @@
     if (window.location.hash === "#support") {
       openSupport("link");
     }
+    dialog.querySelectorAll('.coffee-ways button').forEach(function (button) {
+      button.addEventListener('click', function () { showWay(dialog, button.dataset.way); });
+    });
     closeButton.addEventListener("click", function () {
       dialog.close();
     });

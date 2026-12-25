@@ -32,8 +32,6 @@ html:root[data-theme=dark]:has(.resume-home){background:#111821}
 .resume-home .home-header .site-nav a:any-link{color:var(--soft);font-weight:450}
 .resume-home .home-header .site-nav a:any-link:hover{background:none;color:var(--ink)}
 .resume-home .home-header .site-nav a[aria-current=page]{border-radius:0;background:none;color:var(--ink);font-weight:500;box-shadow:inset 0 -1px var(--ink)}
-.resume-home .home-header .support-inline-trigger{border:0;background:none;color:var(--soft);font-weight:450}
-.resume-home .home-header .support-inline-trigger:hover{background:none;color:var(--ink)}
 html:root[data-theme] #siteHeader .site-theme-toggle{border-color:transparent;background:none}
 
 /* One language button with a list. */
@@ -151,6 +149,32 @@ button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font
 .pr-row[open] summary::after{content:"–"}
 .pr-row p{max-width:68ch}
 .pr-row p b{margin-right:8px;color:var(--ink);font-weight:550}
+
+/* Support: a coffee cup in the header, after the footer on phones (js/support-dialog.js). */
+.resume-home button.support-floating-trigger.support-coffee[aria-controls="supportDialog"]{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--soft)}
+.resume-home button.support-floating-trigger.support-coffee[aria-controls="supportDialog"]:hover{background:none;color:var(--ink)}
+.resume-home>button.support-floating-trigger.support-coffee.support-compact-trigger[aria-controls="supportDialog"]{display:flex!important;width:48px;height:48px;color:var(--ink)}
+.support-coffee.support-compact-trigger svg{width:26px;height:26px}
+@media(prefers-reduced-motion:no-preference){.support-coffee:hover .steam{animation:steam 1.1s ease-in-out infinite alternate}}
+@keyframes steam{to{transform:translateY(-1.5px);opacity:.45}}
+.support-dialog.coffee{width:min(380px,calc(100% - 32px));padding:28px;border:0;border-radius:4px;background:var(--page);color:var(--ink);box-shadow:none;font-size:15px}
+.coffee::backdrop{background:rgb(20 36 61 / .45)}
+.coffee h2{padding-right:32px;color:var(--ink);font-size:26px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.coffee #supportDialogIntro{margin-top:8px;color:var(--soft);line-height:1.6}
+.support-dialog.coffee .support-dialog-close{top:16px;right:14px;color:var(--ink)}
+.coffee-ways{display:flex;gap:24px;margin:18px 0 20px;border-bottom:1px solid var(--rule)}
+.coffee-ways button{min-height:44px;margin-bottom:-1px;padding:0 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--soft);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.coffee-ways button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.coffee-way{display:grid;justify-items:center}.coffee-way[hidden]{display:none}
+.coffee-way>img,.coffee-way .support-qr-crop{width:204px;height:204px;padding:12px;border-radius:4px;background:#fff}
+.coffee-way .support-qr-crop{padding:0;display:grid;place-items:center}
+.coffee-way .support-qr-crop img{width:220px;max-width:none;height:220px;clip-path:inset(20px)}
+.coffee-way p{margin-top:8px;color:var(--soft);font-size:14px;text-align:center}
+.coffee-go{display:grid;place-items:center;width:100%;min-height:46px;margin-top:16px;border-radius:4px;background:var(--ink);color:var(--page);font-weight:550;text-decoration:none}
+.coffee-go:hover{background:var(--on-left)}
+.coffee-thanks{margin-top:14px;color:var(--soft);font-size:14px;text-align:center}
+/* A phone cannot scan its own screen: Ko-fi keeps only the button there. */
+@media(max-width:680px),(hover:none) and (pointer:coarse){.coffee-way .support-qr-crop{display:none}}
 
 /* Footer. */
 .resume-home .home-foot{padding-block:20px 16px}

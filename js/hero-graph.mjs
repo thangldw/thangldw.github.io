@@ -3,7 +3,7 @@
 // route move, and the Physical AI & Security district has a scanning perimeter. Nothing moves under
 // prefers-reduced-motion. Buttons and the detail panel live in js/home-city.mjs.
 import { el, pen, stillMotion } from './ink-draw.mjs?v=28fc52d9';
-import { locales } from './home-locales.mjs?v=65296713';
+import { locales } from './home-locales.mjs?v=bf141189';
 
 const S = 28;
 const { P, at } = pen(S, 616, 250);
@@ -43,7 +43,7 @@ const DRAW = [
   }
   [.45, .95, 1.45].forEach((y, i) => box(g, -1.55, y, .2, .32, .32, .35 + i * .12));
  },
- // Generative AI and RAG: the core tower with document stacks and a vector store.
+ // Enterprise AI: the core tower with document stacks and a vector store.
  ({ L, box, cylinder, shadow }, g) => {
   cylinder(g, 0, 0, .2, 1.55, .12); shadow(g, -.7, -.7, 1.4, 1.4, 2.2, .32);
   for (let i = 0; i < 4; i++) box(g, -.7 + i * .04, -.7 + i * .04, .32 + i * .52, 1.4 - i * .08, 1.4 - i * .08, .44);

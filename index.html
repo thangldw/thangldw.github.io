@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="/css/support-dialog.css?v=731d8815">
   <link rel="stylesheet" href="/css/homepage.css?v=6b939d83">
   <link rel="stylesheet" href="/css/site-shell.css?v=1beef933">
-  <link rel="stylesheet" href="/css/city.css?v=5b5045f2">
+  <link rel="stylesheet" href="/css/city.css?v=29e29f28">
   <script src="/js/site-shell.js?v=7d8f8a76"></script>
-  <script defer src="/js/support-dialog.js?v=ff035f1a"></script>
+  <script defer src="/js/support-dialog.js?v=4049b803"></script>
   <script defer src="/js/analytics.js?v=de8ae68e"></script>
 </head>
 <body class="site-page resume-home" data-page-kind="product" data-page="home">
@@ -34,7 +34,7 @@
 <header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">
   <a class="site-brand" href="/" aria-label="Thang Luu home"><span class="site-brand-mark" aria-hidden="true">t&gt;</span><span>Thang Luu</span></a><nav class="site-nav" aria-label="Site"><a href="/apps/" data-site-nav="apps">Apps</a><a href="/community/" data-site-nav="community">Community</a></nav>
   <div class="header-actions">
-    <span id="supportSlot"></span>
+    <span id="supportSlot" data-support="coffee"></span>
     <div class="locale-switch" role="group" aria-label="Display language"><button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langList" aria-label="EN, English">EN</button><div class="lang-list" id="langList" hidden><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button></div></div>
     <button type="button" class="site-theme-toggle" id="themeToggle" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
   </div>
@@ -55,15 +55,15 @@
   </div>
   </div>
   <figure class="hero-art" id="heroArt">
-    <div class="hero-picture"><noscript><img src="/assets/city.svg" width="580" height="430" alt="An ink drawing of a small city that gives the whole picture of my work: data platforms feed software engineering, generative AI and RAG, and the customer site where I work as a forward deployed engineer, all leading on to physical AI and security"></noscript></div>
-    <div id="districts"><button type="button" class="district" data-district="0" aria-controls="districtPanel" aria-expanded="false"><b>Data platforms</b><em>Pipelines, lakes, warehouses</em></button><button type="button" class="district" data-district="1" aria-controls="districtPanel" aria-expanded="false"><b>Software engineering</b><em>Apps, tools, open-source fixes</em></button><button type="button" class="district" data-district="2" aria-controls="districtPanel" aria-expanded="true"><b>Generative AI &amp; RAG</b><em>Retrieval, agents, evaluation</em></button><button type="button" class="district" data-district="3" aria-controls="districtPanel" aria-expanded="false"><b>Forward deployed</b><em>On site with the customer</em></button><button type="button" class="district" data-district="4" aria-controls="districtPanel" aria-expanded="false"><b>Physical AI &amp; Security</b><em>Machines that see, act and hold up</em></button><div id="districtPanel" role="region" aria-label="Generative AI &amp; RAG" data-district="2"><div class="district-copy"><h2>Generative AI &amp; RAG</h2><p>I build AI that knows the business: it answers from the company’s own documents, shows its sources, and has to prove itself before every release.</p><p class="district-links"><a href="https://github.com/thangldw/ragops">View RAGOps on GitHub</a></p></div><ul class="district-items"><li><b>Enterprise search</b>Answers that point to their source</li><li><b>AI agents</b>Multi-step work, within set limits</li><li><b>Evaluation</b>Every new version against the live one</li><li><b>Release gate</b>Quality drops, the release stops</li></ul></div></div>
+    <div class="hero-picture"><noscript><img src="/assets/city.svg" width="580" height="430" alt="An ink drawing of a small city that gives the whole picture of my work: data platforms feed software engineering, enterprise AI, and the customer site where I work as a forward deployed engineer, all leading on to physical AI and security"></noscript></div>
+    <div id="districts"><button type="button" class="district" data-district="0" aria-controls="districtPanel" aria-expanded="false"><b>Data platforms</b><em>Pipelines, lakes, warehouses</em></button><button type="button" class="district" data-district="1" aria-controls="districtPanel" aria-expanded="false"><b>Software engineering</b><em>Apps, tools, open-source fixes</em></button><button type="button" class="district" data-district="2" aria-controls="districtPanel" aria-expanded="true"><b>Enterprise AI</b><em>Search, evaluation, operations</em></button><button type="button" class="district" data-district="3" aria-controls="districtPanel" aria-expanded="false"><b>Forward deployed</b><em>On site with the customer</em></button><button type="button" class="district" data-district="4" aria-controls="districtPanel" aria-expanded="false"><b>Physical AI &amp; Security</b><em>Machines that see, act and hold up</em></button><div id="districtPanel" role="region" aria-label="Enterprise AI" data-district="2"><div class="district-copy"><h2>Enterprise AI</h2><p>I take enterprise AI from demo to daily work, where a wrong answer has a real cost.</p><p class="district-links"><a href="https://github.com/thangldw/ragops">View RAGOps on GitHub</a></p></div><ul class="district-items"><li><b>Enterprise search</b>Answers that point to their source</li><li><b>Evaluation</b>Every new version against the live one</li><li><b>Release gate</b>Quality drops, the release stops</li><li><b>Operations</b>Keep measuring after launch</li></ul></div></div>
   </figure>
 </section>
 
 </main>
 <footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>
-<script type="module" src="/js/home-city.mjs?v=9e4b15fd"></script>
-<script type="module" src="/js/hero-graph.mjs?v=7814b57a"></script>
-<script type="module" src="/js/homepage.js?v=97c1be8e"></script>
+<script type="module" src="/js/home-city.mjs?v=8ed726ee"></script>
+<script type="module" src="/js/hero-graph.mjs?v=cdf0637c"></script>
+<script type="module" src="/js/homepage.js?v=dad736bb"></script>
 </body>
 </html>

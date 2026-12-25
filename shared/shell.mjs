@@ -9,7 +9,7 @@ const themeToggle = '<button type="button" class="site-theme-toggle" id="themeTo
 
 // `localized` pages carry the language button (js/site-locale.mjs); the Japan guide has its own, so it uses `plain`.
 export function header(variant) {
-  const lines = ['<header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">', `  ${brand}${nav}`, '  <div class="header-actions">', '    <span id="supportSlot"></span>'];
+  const lines = ['<header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">', `  ${brand}${nav}`, '  <div class="header-actions">', `    <span id="supportSlot"${variant === 'localized' ? ' data-support="coffee"' : ''}></span>`];
   if (variant === 'localized') lines.push(`    ${localeSwitch}`);
   lines.push(`    ${themeToggle}`, '  </div>', '</div></header>');
   return lines.join('\n');
