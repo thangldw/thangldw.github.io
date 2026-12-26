@@ -69,7 +69,7 @@
     {
       "id": "proofline",
       "title": "Proofline",
-      "description": "Recover why a system was built a certain way, with answers linked to exact source lines.",
+      "description": "Stop coding agents from breaking what your team already decided. Proofline reads your ADRs, adds the rules you agree to, refuses an edit that breaks one, and flags decisions whose source has changed. Runs on your computer, with Claude Code, Codex and the command line.",
       "href": "https://github.com/thangldw/proofline",
       "catalogGroup": "engineering"
     },
