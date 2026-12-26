@@ -1,7 +1,7 @@
 // Apps page: all projects listed by group, with a screenshot and description of the chosen one beside them.
 // Page chrome (document language, title, theme label, skip link) is owned by homepage.js.
 import { locales } from './home-locales.mjs?v=2a351d53';
-import { projectTranslations } from './project-translations.mjs?v=ee7b5989';
+import { projectTranslations } from './project-translations.mjs?v=8a9b2567';
 import { readingPane, wide } from './reading-pane.mjs?v=5834de6a';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 

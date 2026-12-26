@@ -69,7 +69,7 @@
     {
       "id": "proofline",
       "title": "Proofline",
-      "description": "Stop coding agents from breaking what your team already decided. Proofline reads your ADRs, adds the rules you agree to, refuses an edit that breaks one, and flags decisions whose source has changed. Runs on your computer, with Claude Code, Codex and the command line.",
+      "description": "Stop coding agents from breaking what your team already decided. Proofline turns your ADRs into rules you agree to, such as a package or import nobody may add, and refuses an edit that breaks one before it is written. It also flags decisions whose source has changed. Runs on your computer, with Claude Code, Codex and the command line.",
       "href": "https://github.com/thangldw/proofline",
       "catalogGroup": "engineering"
     },
