@@ -54,7 +54,7 @@
     {
       "id": "ragops",
       "title": "RAGOps",
-      "description": "Compare RAG and agent releases, catch regressions, and inspect the evidence behind a release decision.",
+      "description": "Check an AI answer sentence by sentence against its source documents, and block releases that make a RAG system or agent worse. Runs on your computer with no AI provider. For Claude, ChatGPT, Codex and the command line.",
       "href": "https://github.com/thangldw/ragops",
       "catalogGroup": "engineering",
       "catalogLead": true
