@@ -62,14 +62,14 @@
     {
       "id": "maintainer-desk",
       "title": "Maintainer Desk",
-      "description": "Sort open GitHub issues and pull requests into a short queue with evidence and draft replies, and check repository and GitHub Actions risks offline. It never posts or edits; you decide what to send. For ChatGPT, Codex and Claude Code.",
+      "description": "Sort open GitHub issues and pull requests into a short queue with evidence and draft replies, and check repository and GitHub Actions risks offline. It never posts or edits; you decide what to send. In the ChatGPT, Codex and Claude plugin directories.",
       "href": "https://github.com/thangldw/maintainer-desk",
       "catalogGroup": "engineering"
     },
     {
       "id": "proofline",
       "title": "Proofline",
-      "description": "Stop coding agents from breaking what your team already decided. Proofline turns your ADRs into rules you agree to, such as a package or import nobody may add, and refuses an edit that breaks one before it is written. It also flags decisions whose source has changed. Runs on your computer, with Claude Code, Codex and the command line. ADRLock, a lighter plugin in Claude’s directory, checks changes against the same rules but does not block them.",
+      "description": "Stop coding agents from breaking what your team already decided. Proofline turns your ADRs into rules you agree to, such as a package or import nobody may add, and refuses an edit that breaks one before it is written. It also flags decisions whose source has changed. Runs on your computer, with Claude Code, Codex and the command line. In ChatGPT, paste a change and a decision to see if they conflict. ADRLock, a lighter plugin in Claude’s directory, checks changes against the same rules but does not block them.",
       "href": "https://github.com/thangldw/proofline",
       "catalogGroup": "engineering"
     },
