@@ -1,245 +1,206 @@
-/* Japan Kodo & PR Guide: washi pink, a stamp-red action colour and Moku's mountain. Tokens are scoped to .moku-app. */
-html:root:has(.moku-app), html:root .resume-home:has(.moku-app) { --color-canvas: #fef4f4; background: #fef4f4; }
-html:root[data-theme="dark"]:has(.moku-app), html:root[data-theme="dark"] .resume-home:has(.moku-app) { --color-canvas: #1a1629; background: #1a1629; }
+/* Japan Kodo & PR Guide: layout for the site's ink theme. Colours come from /css/city.css, controls and type from the
+   shared sheets; nothing here declares a palette. */
 html:has(.moku-app) { scroll-padding-bottom: 120px; }
-
-.moku-app {
-  --paper: #fff; --page: #fef4f4; --ink: #33284a; --soft: #655a78; --line: #f5d3d6; --hover: #e8a9b0; --rosy: #fdeaec;
-  --red: #d02c46; --red-deep: #96182d; --pick: #ffe07a; --pick-line: #dca50f; --pick-ink: #33284a; --pick-soft: #4d3f12;
-  --box: #a48fa0; --hint: #fff3c4; --cool: #e8f1ff; --good: #dff3e2; --when: #1f6b4b; --undecided: #96182d; --focus: #3b57c4;
-  position: relative; isolation: isolate; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 20px 48px;
-  color: var(--ink); font: 400 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-}
-html[data-theme="dark"] .moku-app {
-  --paper: #282140; --page: #1a1629; --ink: #f4eef8; --soft: #c2b7d3; --line: #43385e; --hover: #8c6b8e; --rosy: #3a2a48;
-  --red-deep: #7c1426; --box: #a295b8; --hint: #453a1c; --cool: #26345a; --good: #234434; --when: #8fdcb4; --undecided: #ffb3bd; --focus: #a9b9ff;
-}
-.moku-app::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: url("./petals.svg") center top / 900px; }
-html[data-theme="dark"] .moku-app::before { opacity: .09; }
-.moku-app :lang(ja) { font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif; }
-.moku-app :is(h1, h2, h3) { line-height: 1.22; letter-spacing: -.01em; text-wrap: balance; }
+.moku-app { padding-bottom: 48px; color: var(--ink); font-size: 16px; line-height: 1.55; }
+.moku-app :is(h2, h3) { color: var(--ink); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
 .moku-app button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; text-align: left; }
-.moku-app small { display: block; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--soft); }
-.moku-app :is(a, button, input, summary, h1):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.moku-app small { display: block; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--soft); }
 .moku-app h1:focus { outline: none; }
-.moku-app a { text-underline-offset: 4px; }
+.moku-app a { text-decoration-color: var(--faint); text-underline-offset: 5px; }
+.moku-app a:hover { text-decoration-color: currentColor; }
 
-.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.languages { display: flex; flex: none; padding: 3px; border-radius: 24px; background: var(--paper); box-shadow: 0 3px 0 var(--line); }
-.languages button { min-height: 44px; padding: 0 15px; border-radius: 21px; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.languages button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* Opening section on paper, as on Apps and Community. */
+.moku-app .page-top { padding-bottom: 0; }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.hero > div { min-width: 0; }
+.hero > .moku { flex: none; width: 128px; }
+.hero .page-lead { min-height: 1.65em; }
+.goals { display: grid; margin-top: 26px; }
+.goals > b { font-size: 15px; font-weight: 450; color: var(--soft); }
+.goals > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 8px; }
+.moku-app .goals button { display: flex; align-items: flex-start; min-height: 60px; padding: 12px 8px 14px 0; border-top: 1px solid var(--faint); font-weight: 550; line-height: 1.35; }
+.moku-app .goals button:hover { border-color: var(--ink); }
+.moku-app .goals button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 2px var(--ink); }
+.goals button[aria-pressed="false"] { color: var(--soft); }
+.stages { border-bottom: 1px solid var(--rule); }
+.stages ol { display: flex; flex-wrap: wrap; gap: 0 28px; counter-reset: stage; }
+.stages li { counter-increment: stage; }
+.moku-app .stages a { display: flex; align-items: center; min-height: 48px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--soft); font-size: 15px; font-weight: 500; text-decoration: none; }
+.stages a::before { content: counter(stage) "."; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.moku-app .stages a:hover { color: var(--ink); }
+.moku-app .stages a[aria-current] { border-color: var(--ink); color: var(--ink); }
 
-.hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
-.hero > .moku { flex: none; width: 122px; position: relative; z-index: 1; margin-bottom: -26px; }
-.hero h1 { font-size: clamp(26px, 3.3vw, 38px); }
-.bubble { position: relative; width: fit-content; max-width: 38em; margin-top: 10px; padding: 12px 18px; border-radius: 20px; background: var(--paper); font-weight: 600; line-height: 1.45; }
-.bubble::before { content: ""; position: absolute; left: -11px; bottom: 16px; border: 9px solid transparent; border-right-color: var(--paper); border-left: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; margin-top: 28px; }
+.column { display: grid; gap: 36px; min-width: 0; }
+.column.side { position: sticky; top: 92px; }
+.card { min-width: 0; }
+.card h2 { margin-bottom: 6px; font-size: 20px; font-weight: 650; }
+.card h2.big { font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; letter-spacing: -.02em; }
+.card h3 { margin: 24px 0 4px; font-size: 16px; font-weight: 650; }
+.soft { margin-top: 6px; color: var(--soft); }
+.soft.small { font-size: 14px; }
+.kept { margin: 0 0 8px; }
+.note { margin-top: 14px; padding: 12px 16px; border-radius: 4px; background: var(--paper); line-height: 1.5; }
+.questions > .note { margin: 0 0 14px; }
+.near { font-weight: 550; }
 
-.card { background: var(--paper); border-radius: 26px; padding: 20px 22px; box-shadow: 0 6px 0 var(--line); }
-.layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-.column { display: grid; gap: 18px; min-width: 0; }
-.column.side { position: sticky; top: 90px; }
-
-.goals { margin-bottom: 18px; }
-.goals > b { font-size: 18px; }
-.goals > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-.goals button { min-height: 60px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 18px; font-weight: 700; line-height: 1.25; }
-.goals button:hover { border-color: var(--hover); }
-.goals ol { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; counter-reset: stage; }
-.goals li { counter-increment: stage; }
-.goals li a { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 600; color: var(--soft); text-decoration: none; }
-.goals li a::before { content: counter(stage); display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--rosy); font-size: 14px; font-weight: 700; }
-.goals li a:hover { text-decoration: underline; }
-.goals li a[aria-current] { color: var(--ink); }
-.goals li a[aria-current]::before { background: var(--red); color: #fff; }
-
-.moku-app :is(.goals, .options, .choice) button[aria-pressed="true"] { background: var(--pick); border-color: var(--pick-line); color: var(--pick-ink); }
-.moku-app :is(.goals, .options) button[aria-pressed="true"] small { color: var(--pick-soft); }
-
-.question { border-radius: 18px; }
-.question + .question { margin-top: 4px; }
-.question-head { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 7px 10px; border-radius: 18px; }
-.question-head:hover { background: var(--rosy); }
-.q-icon { flex: none; width: 44px; height: 44px; }
+/* Questions: one open at a time. */
+.question { border-top: 1px solid var(--rule); }
+.question:last-child { border-bottom: 1px solid var(--rule); }
+.question-head { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 0; }
+.q-icon { flex: none; width: 34px; height: 34px; }
+.q-icon [fill]:not([fill="none"], [stroke]) { stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
 .question-text { flex: 1; min-width: 0; }
-.question-text b { display: block; font-size: 18px; line-height: 1.3; }
-.question-text small { font-size: 15px; }
-.question.open { margin-block: 8px; padding-bottom: 16px; background: var(--rosy); }
-.question.open .question-text b { font-size: 21px; }
-.question.open .q-icon { width: 54px; height: 54px; }
-.options { display: flex; flex-wrap: wrap; gap: 9px; padding: 4px 14px 0; }
+.question-text b { display: block; font-size: 17px; font-weight: 550; line-height: 1.35; }
+.question-head:hover b { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 5px; }
+.question.open { padding-bottom: 20px; border-top-color: var(--ink); box-shadow: inset 0 1px var(--ink); }
+.question.open .question-text b { font-size: 20px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 48px; }
 .options.many { display: grid; }
-.option { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 7px 18px; border-radius: 25px; font-weight: 600; line-height: 1.3; }
-.moku-app .option { background: var(--paper); border: 2px solid var(--line); }
-.moku-app .option:hover { border-color: var(--hover); }
-.option:active { transform: scale(.97); }
-.many .option { border-radius: 18px; }
-.many .option::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--box); background: var(--paper); }
-.many .option[aria-pressed="true"]::before { background: var(--red); border-color: var(--red); box-shadow: inset 0 0 0 4px #fff; }
-.moku-app .done { min-height: 50px; margin: 12px 14px 0; padding: 0 28px; border-radius: 25px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.moku-app .option { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 16px; border: 1px solid var(--faint); border-radius: 4px; font-weight: 500; line-height: 1.35; }
+.moku-app .option:hover { border-color: var(--ink); }
+.many .option::before { content: ""; flex: none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 3px; background: var(--page); }
+.many .option[aria-pressed="true"]::before { border-color: var(--paper); background: var(--paper); box-shadow: inset 0 0 0 4px var(--ink); }
+.moku-app :is(.option, .choice button)[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.moku-app .option[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.moku-app .done { min-height: 46px; margin: 12px 0 0 48px; padding: 0 24px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 550; }
+.moku-app .done:hover { background: var(--on-left); }
 
-.seal { display: block; flex: none; width: 66px; height: 66px; --tilt: -9deg; color: var(--red); transform: rotate(var(--tilt)); }
-.seal.tone-1 { --tilt: 8deg; color: #2c62c9; }
-.seal.tone-2 { --tilt: -4deg; color: #1f8159; }
-.seal.tone-3 { --tilt: 11deg; color: #8447b5; }
-.mark { position: relative; flex: none; width: 66px; margin-block: -4px; }
-.mark.none { text-align: center; color: var(--soft); font-weight: 600; }
-.mark .moku { position: absolute; z-index: 3; left: -9px; bottom: 14px; width: 84px; opacity: 0; pointer-events: none; }
-.mark i { position: absolute; z-index: 4; right: 64px; top: -14px; opacity: 0; color: var(--red); font: 800 20px/1.4 inherit; font-style: normal; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.seal { display: grid; flex: none; place-items: center; width: 44px; height: 30px; border-radius: 4px; background: var(--on-left); color: var(--on-line); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.mark { position: relative; flex: none; width: 44px; }
+.mark.none { text-align: center; color: var(--soft); }
+.mark .moku { position: absolute; z-index: 3; left: -12px; bottom: 12px; width: 68px; opacity: 0; pointer-events: none; }
+.mark i { position: absolute; z-index: 4; right: 54px; top: -6px; opacity: 0; font-size: 16px; font-style: normal; font-weight: 650; white-space: nowrap; pointer-events: none; }
 
-.school { position: relative; padding: 12px 16px 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--paper); }
-.school label { display: block; font-weight: 600; }
+.school { position: relative; padding: 12px 16px 14px; border: 1px solid var(--faint); border-radius: 4px; }
+.school label { display: block; font-weight: 550; }
 .school .hint { font-size: 14px; color: var(--soft); }
-.school input { width: 100%; min-height: 50px; margin-top: 9px; padding: 0 16px; border: 2px solid var(--box); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; }
+.moku-app :is(.school, .field) input { min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--page); color: var(--ink); font: 400 16px/1.2 var(--font-ui); }
+.school input { width: 100%; margin-top: 8px; }
 .school input::placeholder { color: var(--soft); opacity: 1; }
-.school ul { display: grid; gap: 2px; max-height: 276px; margin-top: 8px; overflow: auto; }
-.school li { padding: 9px 14px; border-radius: 12px; font-weight: 600; line-height: 1.3; cursor: pointer; }
-.school li:is(:hover, [aria-selected="true"]) { background: var(--rosy); }
-.school-none { margin-top: 10px; font-size: 15px; line-height: 1.45; }
-.school.chosen { display: flex; align-items: center; gap: 12px; background: var(--pick); border-color: var(--pick-line); color: var(--pick-ink); }
-.school.chosen > span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; }
-.school.chosen small { color: var(--pick-soft); }
-.school.chosen .school-note { margin-top: 6px; }
-.moku-app .school.chosen button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #fff; font-weight: 600; }
+.school ul { max-height: 276px; margin-top: 8px; overflow: auto; }
+.school li { padding: 9px 12px; border-radius: 4px; font-weight: 500; line-height: 1.35; cursor: pointer; }
+.school li:is(:hover, [aria-selected="true"]) { background: var(--paper); }
+.school-none { margin-top: 10px; font-size: 15px; }
+.school.chosen { display: flex; align-items: center; gap: 12px; border-color: var(--ink); }
+.school.chosen > span { flex: 1; min-width: 0; font-weight: 550; line-height: 1.35; }
+.school-note { margin-top: 6px; }
+.moku-app .school.chosen button { flex: none; min-height: 44px; font-weight: 550; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 5px; }
 
+/* The mountain: the climbed path is the inked-in part. */
 .scene { position: relative; }
 .mountain { display: block; width: 100%; }
-.sky { fill: #cfeaff; transition: fill .8s; }
-.stage-1 .sky { fill: #ffe0c9; }
-.stage-2 .sky { fill: #ffd1b3; }
-.sun { fill: #ff7461; transition: cy .8s; }
-.clouds { fill: #fff; }
-.slope { fill: #7f9fe3; }
-.snow { fill: #fff; }
-.grass { fill: #a5d98f; }
-.climbed { stroke: #d8344c; }
-.flag-cloth { fill: #c4b9d6; }
-.reached .flag-cloth { fill: #d02c46; }
-html[data-theme="dark"] .sky { fill: #232a5c; }
-html[data-theme="dark"] .stage-1 .sky { fill: #3b2f6b; }
-html[data-theme="dark"] .stage-2 .sky { fill: #51336f; }
-html[data-theme="dark"] .sun { fill: #ffe9ae; }
-html[data-theme="dark"] .clouds { fill: #6b72ad; }
-html[data-theme="dark"] .slope { fill: #5468ad; }
-html[data-theme="dark"] .snow { fill: #d9e0fa; }
-html[data-theme="dark"] .grass { fill: #3f7459; }
-html[data-theme="dark"] .climbed { stroke: #ff6d82; }
+.mountain :is(.sun, .clouds, .slope, .snow, .grass) { stroke: var(--line); stroke-width: .75px; stroke-linejoin: round; }
+.sky { fill: var(--paper); }
+.sun { fill: var(--face-top); transition: cy .8s; }
+.clouds, .snow { fill: var(--face-top); }
+.slope { fill: var(--face-left); }
+.grass { fill: var(--face-right); }
+.climbed { stroke: var(--on-left); }
+.flag-cloth { fill: var(--face-top); stroke: var(--line); }
+.reached .flag-cloth { fill: var(--on-left); }
+.moku [fill]:not([fill="none"], [stroke]) { stroke: var(--line); stroke-width: 1.2; }
 .climber { position: absolute; width: 14.5%; transform: translate(-50%, -94%); transition: left .7s ease-in-out, top .7s ease-in-out; }
 .climber .moku { display: block; width: 100%; }
-.total { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 2px; font-weight: 700; }
-.total b { font-size: 58px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.total { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 2px; }
+.total b { font-size: 52px; font-weight: 500; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .total span { color: var(--soft); }
-.near { font-weight: 600; }
-.moku-app .primary { width: 100%; min-height: 58px; margin-top: 16px; border-radius: 29px; background: var(--red); color: #fff; font-size: 18px; font-weight: 700; text-align: center; box-shadow: 0 5px 0 var(--red-deep); }
-.moku-app .primary:hover { background: #bb243c; }
-.primary:active { transform: translateY(5px); box-shadow: none; }
-.moku-app .plain { min-height: 44px; margin-top: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.top-row .plain { flex: 0 1 auto; min-width: 0; margin: 0; }
+.moku-app .primary { width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 550; text-align: center; }
+.moku-app .primary:hover { background: var(--on-left); }
+html[data-theme="dark"] .moku-app :is(.primary, .done):hover { color: var(--on-line); }
+.moku-app .plain { padding: 0; min-height: 44px; margin-top: 4px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 5px; }
+.moku-app .plain:hover { text-decoration-color: currentColor; }
+.hero .plain { margin: 0; }
 
-.card > :is(h2, h3):first-child { margin-top: 0; }
-.card h2 { margin-bottom: 6px; font-size: 21px; }
-.card h2.big { font-size: clamp(26px, 3vw, 34px); }
-.card h3 { margin: 22px 0 4px; font-size: 18px; }
-.soft { margin-top: 8px; color: var(--soft); }
-.soft.small { font-size: 14px; }
-.kept { margin: 0 10px 8px; }
-.note { margin-top: 14px; padding: 13px 16px; border-radius: 18px; background: var(--hint); font-weight: 600; line-height: 1.45; }
-.questions > .note { margin: 0 0 10px; }
-.note.cool { background: var(--cool); }
-.note.good { background: var(--good); }
-.list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 2px dotted var(--line); }
+.list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .list li:first-child { border-top: 0; }
-.list li > span { flex: 1; min-width: 0; }
-.list .seal { width: 54px; height: 54px; }
-.list label { display: flex; flex: 1; align-items: flex-start; gap: 12px; min-height: 32px; cursor: pointer; }
-.list b { font-weight: 600; }
-.list input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--box); border-radius: 9px; background: var(--paper); cursor: pointer; }
-.list input:checked { background: var(--red); border-color: var(--red); box-shadow: inset 0 0 0 4px #fff; }
+.list li > span:not(.seal) { flex: 1; min-width: 0; }
+.list label { display: flex; flex: 1; align-items: flex-start; gap: 12px; min-height: 26px; cursor: pointer; }
+.list label > span { flex: 1; min-width: 0; }
+.list b { font-weight: 550; }
+.list input { appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--page); cursor: pointer; }
+.list input:checked { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 4px var(--page); }
 .papers :checked + span b { color: var(--soft); text-decoration: line-through; }
-.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 14px; }
-.field { font-size: 15px; font-weight: 600; }
-.field input { display: block; min-height: 48px; margin-top: 4px; padding: 0 12px; border: 2px solid var(--box); border-radius: 14px; background: var(--paper); color: var(--ink); font: 400 17px/1 system-ui, sans-serif; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin-top: 14px; }
+.field { font-size: 15px; font-weight: 550; }
+.field > :is(input, .choice) { display: flex; margin-top: 4px; }
 .choice { display: flex; }
-.moku-app .choice button { min-height: 48px; padding: 0 14px; border: 2px solid var(--line); font-weight: 600; }
-.choice button:first-child { border-radius: 14px 0 0 14px; }
-.choice button:last-child { margin-left: -2px; border-radius: 0 14px 14px 0; }
-.reminders li { position: relative; padding: 5px 0 5px 20px; }
-.reminders li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-.source { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.moku-app .choice button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--faint); font-size: 15px; font-weight: 500; text-align: center; }
+.choice button + button { margin-left: -1px; }
+.moku-app .choice button:hover { border-color: var(--ink); }
+.moku-app .choice button:first-child { border-radius: 4px 0 0 4px; }
+.moku-app .choice button:last-child { border-radius: 0 4px 4px 0; }
+.reminders li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.reminders li:first-child { border-top: 0; }
+.source, .sourced a, .news a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 550; }
 
-.requirements ul { margin-top: 12px; }
-.requirements li { padding: 12px 0; border-top: 2px dotted var(--line); }
-.requirement-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.status { padding: 2px 10px; border-radius: 12px; background: var(--rosy); font-size: 14px; font-weight: 700; }
-.status.ok { background: var(--good); }
-.status.missing { background: var(--red); color: #fff; }
-.status.self { background: var(--hint); }
-.status.exempt { background: var(--cool); }
-.moku-app .requirements small { margin-top: 4px; }
-.requirements .from { font-weight: 600; color: var(--undecided); }
-.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 15px; font-weight: 600; }
-.ask .choice { flex-wrap: wrap; }
-.moku-app .ask .choice button { min-width: 44px; text-align: center; }
-.sourced { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 2px; }
-.sourced a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
+.requirements > ul { margin-top: 16px; border-bottom: 1px solid var(--rule); }
+.requirements li { padding: 14px 0; border-top: 1px solid var(--rule); }
+.requirement-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.requirement-head b { font-size: 17px; font-weight: 550; line-height: 1.35; }
+.requirements small { margin-top: 4px; }
+.requirements .from { color: var(--ink); }
+/* Statuses differ by mark and weight, not by hue: only "met" is inked in. */
+.status { flex: none; color: var(--soft); font-size: 14px; }
+.status.ok { padding: 2px 8px; border-radius: 4px; background: var(--on-left); color: var(--on-line); font-weight: 550; }
+.status.ok::before { content: "\2713\00a0"; }
+.status.missing { padding: 1px 7px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); font-weight: 650; }
+.status.missing::before { content: "!\00a0"; }
+.status.self { color: var(--ink); }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; font-size: 15px; }
+.ask > span { flex: 1 1 200px; }
+.sourced { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.compare { margin-top: 16px; }
+.compare summary, .news summary { padding: 11px 0; cursor: pointer; }
+.compare summary { font-weight: 550; }
+.compare table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 15px; }
+.compare :is(th, td) { padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); font-weight: 400; text-align: left; vertical-align: baseline; }
+.compare thead th { color: var(--soft); font-size: 14px; }
 
-.news { padding: 4px 0; border-top: 2px dotted var(--line); }
-.news summary { margin-left: 20px; padding: 9px 0; list-style-position: outside; cursor: pointer; }
-.news summary b { display: block; line-height: 1.35; }
-.news i { font-size: 14px; font-style: normal; font-weight: 600; color: var(--when); }
-.news i.undecided { color: var(--undecided); }
-.news p { margin-left: 20px; }
-.news p.soft { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 4px 0 6px 20px; }
-.news a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
-.legal { margin-top: 20px; font-size: 14px; color: var(--soft); }
+.news { border-top: 1px solid var(--rule); }
+.news summary { display: flex; justify-content: space-between; gap: 16px; list-style: none; }
+.news summary::-webkit-details-marker { display: none; }
+.news summary::after { content: "+"; color: var(--soft); }
+.news[open] summary::after { content: "\2013"; }
+.news summary > span { flex: 1; min-width: 0; }
+.news summary b { display: block; font-weight: 550; line-height: 1.4; }
+.news i { font-size: 14px; font-style: normal; color: var(--soft); }
+.news i.undecided { color: var(--ink); font-weight: 650; }
+.news p { color: var(--soft); font-size: 15px; }
+.news p.soft { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 2px 0 6px; font-size: 14px; }
+.news a { color: var(--ink); }
+.legal { margin-top: 36px; font-size: 14px; color: var(--soft); }
 .phone-bar, .print-sheet { display: none; }
 
 @media (max-width: 860px) {
-  .moku-app { padding: 8px 10px 28px; }
-  .resume-home:has(.phone-bar) { padding-bottom: 96px; }
-  .top-row { margin-bottom: 8px; }
-  .languages button { padding: 0 12px; font-size: 14px; }
-  .hero { gap: 10px; margin-bottom: 14px; }
-  .hero > .moku { width: 86px; margin-bottom: -18px; }
-  .hero h1 { font-size: 23px; }
-  .bubble { margin-top: 6px; padding: 9px 14px; font-size: 16px; }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .column { gap: 14px; }
-  .column.side { position: static; }
-  .card { padding: 18px 16px; border-radius: 22px; }
-  .questions { padding: 12px 10px; }
-  .goals { margin-bottom: 14px; padding: 12px 10px 6px; }
-  .goals > div { gap: 6px; }
-  .goals button { padding: 8px 10px; font-size: 15px; }
+  .resume-home:has(.phone-bar) { padding-bottom: 84px; }
+  .moku-app { padding-bottom: 28px; }
+  .moku-app .page-top { padding-top: 20px; }
+  .hero { gap: 12px; }
+  .hero > .moku { width: 76px; }
+  .hero .page-title { font-size: 28px; }
+  .hero .page-lead { margin-top: 8px; font-size: 16px; }
+  .goals { margin-top: 16px; }
+  .goals > div { gap: 0 14px; }
+  .goals button { font-size: 15px; }
   .goals small { font-size: 13px; }
-  .goals ol { justify-content: space-between; gap: 0 10px; margin-top: 6px; }
-  .goals li a { gap: 6px; font-size: 14px; }
-  .goals li a::before { width: 23px; height: 23px; font-size: 13px; }
+  .stages ol { gap: 0 20px; }
+  .layout { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+  .column.side { position: static; }
   .question { scroll-margin-top: 14px; }
-  .question-head { gap: 10px; padding-inline: 6px; }
-  .question.open .question-text b { font-size: 19px; }
-  .options { padding-inline: 8px; }
-  .option { padding-inline: 15px; }
-  .moku-app .done { margin-inline: 8px; }
+  .options { padding-left: 0; }
+  .moku-app .done { margin-left: 0; }
   /* Scoring on a phone: questions come first, the bar keeps the total in view, and the mountain sums up at the end. */
-  .phone-bar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: 12px; padding: 10px 14px max(14px, env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--paper); box-shadow: 0 -4px 0 var(--line); }
-  .phone-bar b { font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
-  .phone-bar span { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
-  .moku-app .phone-bar button { flex: none; min-height: 50px; margin-bottom: 4px; padding: 0 20px; border-radius: 25px; background: var(--red); color: #fff; font-weight: 700; box-shadow: 0 5px 0 var(--red-deep); }
-}
-@media (max-width: 380px) {
-  .languages button { padding: 0 9px; }
-  .goals button { padding-inline: 8px; font-size: 14px; }
-  .goals ol { flex-wrap: wrap; justify-content: flex-start; }
+  .phone-bar { position: fixed; z-index: 5; inset: auto 0 0; display: flex; align-items: center; gap: 14px; padding: 10px 20px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--page); }
+  .phone-bar b { font-size: 30px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+  .phone-bar span { flex: 1; font-size: 14px; line-height: 1.35; }
+  .moku-app .phone-bar button { flex: none; min-height: 46px; padding: 0 20px; border-radius: 4px; background: var(--ink); color: var(--paper); font-weight: 550; }
 }
 
 .moku-eye { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .moku-eye { animation: blink 4.5s infinite; }
   .hero > .moku { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
-  .petal { animation: petal-fall 7s linear infinite; }
-  .petal-1 { animation-delay: -2.4s; }
-  .petal-2 { animation-delay: -4.6s; }
   .question.open .q-icon { animation: hop .5s ease-out; }
   .mark.fresh .seal { animation: ink .75s; }
   .mark.fresh .moku { animation: press .75s; }
@@ -248,9 +209,8 @@ html[data-theme="dark"] .climbed { stroke: #ff6d82; }
 @media (prefers-reduced-motion: reduce) { .moku-app *, .moku-app *::before { transition: none !important; } }
 @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
 @keyframes breathe { 50% { transform: scale(1.03, .97); } }
-@keyframes petal-fall { from { transform: translate(0, -60px); } to { transform: translate(-46px, 240px); } }
 @keyframes hop { 40% { transform: translateY(-9px) rotate(-6deg); } 70% { transform: translateY(2px); } }
-@keyframes ink { 0%, 44% { opacity: 0; } 45% { opacity: 1; transform: rotate(var(--tilt)) scale(1.18); } 65% { transform: rotate(var(--tilt)) scale(1); } }
+@keyframes ink { 0%, 44% { opacity: 0; } 45% { opacity: 1; transform: rotate(-3deg) scale(1.18); } 65% { transform: rotate(-3deg) scale(1); } }
 @keyframes press { 0% { opacity: 0; transform: translateY(-74px) rotate(14deg); } 25% { opacity: 1; transform: translateY(-60px) rotate(8deg); } 45% { opacity: 1; transform: translateY(6px) scaleY(.88); } 58% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-66px) rotate(-8deg); } }
 @keyframes thunk { 0%, 42% { opacity: 0; transform: scale(.4); } 52% { opacity: 1; transform: scale(1.15) rotate(-8deg); } 80% { opacity: 1; } 100% { opacity: 0; } }
 
@@ -260,22 +220,24 @@ html[data-theme="dark"] .climbed { stroke: #ff6d82; }
   html:root:root:has(.print-sheet), html:root:root .resume-home:has(.print-sheet), body:has(.print-sheet) .moku-app { background: #fff; color: #222; }
   body:has(.print-sheet) { display: block; min-height: 0; padding: 0; }
   body:has(.print-sheet) > :not(#root), .moku-app:has(.print-sheet) > :not(.print-sheet), .moku-app:has(.print-sheet)::before { display: none !important; }
-  body:has(.print-sheet) .moku-app { max-width: none; margin: 0; padding: 0; font-size: 10pt; line-height: 1.35; }
+  body:has(.print-sheet) .moku-app { max-width: none; margin: 0; padding: 0; font-size: 8.5pt; line-height: 1.3; }
+  /* Paper is always light: the same inks as the light theme, whichever theme is on. */
+  html:root:root .print-sheet { --ink: #14243d; --soft: #4d5a6d; --face-top: #fff; --face-left: #dfe5eb; --face-right: #c5ced8; --line: #3c4d66; --faint: #aeb9c5; --shade: rgb(20 36 61 / .09); --on-top: #5c7dae; --on-left: #28477a; --on-right: #162f58; --on-line: #e6edf6; }
   .print-sheet { display: block; }
-  .print-sheet header { display: flex; align-items: center; gap: 5mm; padding-bottom: 2.5mm; border-bottom: .6mm solid #d02c46; }
-  .print-sheet .moku { flex: none; width: 18mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-sheet header { display: flex; align-items: center; gap: 5mm; padding-bottom: 2.5mm; border-bottom: .6mm solid #14243d; }
+  .print-sheet .moku { flex: none; width: 13mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .print-sheet h1 { font-size: 17pt; }
-  .print-sheet h2 { margin: 4mm 0 1mm; font-size: 11.5pt; break-after: avoid; }
-  .print-groups { columns: 2; column-gap: 8mm; margin-top: 3mm; }
-  .print-groups section { padding-bottom: 3mm; break-inside: avoid; }
+  .print-sheet h2 { margin: 4mm 0 1mm; font-size: 10.5pt; break-after: avoid; }
+  .print-groups { columns: 3; column-gap: 6mm; margin-top: 2mm; }
+  .print-groups section { padding-bottom: 2mm; break-inside: avoid; }
   .print-groups h2 { margin-top: 0; }
-  .print-sheet li { display: flex; gap: 2.5mm; padding: 1mm 0; break-inside: avoid; }
-  .print-sheet li > i { position: relative; flex: none; width: 4mm; height: 4mm; margin-top: .3mm; border: .35mm solid #222; border-radius: .7mm; }
-  .print-sheet li > i.ticked::after { content: ""; position: absolute; left: 1.1mm; top: .1mm; width: 1mm; height: 2.1mm; border: solid #222; border-width: 0 .5mm .5mm 0; transform: rotate(45deg); }
+  .print-sheet li { display: flex; gap: 2mm; padding: .5mm 0; break-inside: avoid; }
+  .print-sheet li > i { position: relative; flex: none; width: 3.4mm; height: 3.4mm; margin-top: .2mm; border: .35mm solid #222; border-radius: .7mm; }
+  .print-sheet li > i.ticked::after { content: ""; position: absolute; left: .9mm; top: 0; width: 1mm; height: 2.1mm; border: solid #222; border-width: 0 .5mm .5mm 0; transform: rotate(45deg); }
   .print-sheet b { font-weight: 600; }
-  .moku-app .print-sheet small { font-size: 8.5pt; color: #444; }
-  .print-sheet li [lang="ja"] { display: inline-block; font-size: 9pt; color: #333; }
-  .print-requirements ul { columns: 3; column-gap: 6mm; font-size: 9pt; }
+  .moku-app .print-sheet small { font-size: 7.5pt; line-height: 1.3; color: #444; }
+  .print-sheet li [lang="ja"] { display: inline-block; font-size: 7.5pt; color: #333; }
+  .print-requirements ul { columns: 3; column-gap: 6mm; font-size: 8.5pt; }
   .print-requirements li { padding: .2mm 0; }
   .moku-app .print-requirements small { display: inline; margin-left: 1mm; }
   .print-requirements ~ .print-notes p + p { display: none; }

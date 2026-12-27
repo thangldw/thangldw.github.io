@@ -1,5 +1,5 @@
-/* Ink theme for Home, Apps, Community and 404: an architect's drawing on cool paper, one deep blue ink
-   and white pages. Loaded after homepage.css and site-shell.css; the Japan guide does not load it. */
+/* Ink theme for Home, Apps, Community, 404 and the Japan guide: an architect's drawing on cool paper, one deep blue ink
+   and white pages. Loaded after homepage.css and site-shell.css. */
 html:root .resume-home{
  --page:#fff;--paper:#eceff2;--ink:#14243d;--soft:#4d5a6d;--rule:#cfd6dd;--faint:#aeb9c5;
  /* Drawing: faces and lines, then the same for the inked-in (selected) part. */

@@ -14,7 +14,7 @@ function answerText(copy, lang, answers, question) {
 
 /** One question open at a time; every row shows its answer and the points it earns. */
 export function QuestionList({ copy, lang, answers, result, questions, asks = {}, open, onOpen, onPick, onUniversity, onDone, stamped }) {
-  return questions.map((question, index) => {
+  return questions.map((question) => {
     const { id, many, options } = question;
     const words = copy.q[id];
     const isOpen = open === id;
@@ -30,7 +30,7 @@ export function QuestionList({ copy, lang, answers, result, questions, asks = {}
           </span>
           {points ? (
             <span className={stamped === id ? "mark fresh" : "mark"}>
-              <Seal label={copy.ui.plus(points)} points={points} tone={index} />
+              <Seal label={copy.ui.plus(points)} points={points} />
               {stamped === id ? <><Moku /><i aria-hidden="true">{copy.ui.stamp}</i></> : null}
             </span>
           ) : id !== "activity" && answers.seen.includes(id) ? <span className="mark none">0</span> : null}

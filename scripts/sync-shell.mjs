@@ -18,8 +18,8 @@ export const shellPages = {
   'apps/index.html': 'localized',
   'community/index.html': 'localized',
   '404.html': 'localized',
-  'japan-pr-guide/index.html': 'plain',
-  '_sources/japan-pr-guide/index.html': 'plain',
+  'japan-pr-guide/index.html': 'guide',
+  '_sources/japan-pr-guide/index.html': 'guide',
 };
 // Pages whose /css and /js references are version-stamped (every published page).
 const stampedPages = [

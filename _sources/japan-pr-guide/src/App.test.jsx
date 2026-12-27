@@ -14,6 +14,7 @@ const start = (address = "/?lang=en") => {
   return user;
 };
 const button = (name) => screen.getByRole("button", { name });
+const language = async (user, name) => { await user.click(document.querySelector(".lang-toggle")); await user.click(button(name)); };
 const openRow = (user, id) => user.click(row(id).querySelector(".question-head"));
 const pick = async (user, id, name) => {
   if (!row(id).classList.contains("open")) await openRow(user, id);
@@ -39,7 +40,7 @@ describe("languages", () => {
     const user = start();
     await user.click(button("Try a sample profile"));
     await goTo(user, "Prepare");
-    await user.click(button("中文"));
+    await language(user, "中文");
     expect(screen.getByRole("heading", { level: 1, name: "准备材料" })).toBeInTheDocument();
     expect(score()).toBe("75");
     expect(window.location.search).toBe("?lang=zh");
@@ -176,15 +177,24 @@ describe("permanent residence conditions", () => {
     return user;
   };
 
-  it("starts unanswered, not missing, and marks the new rules on every filing date", async () => {
-    await open();
+  it("starts unanswered, not missing, and applies the new rules by filing date", async () => {
+    const user = await open();
     expect(item("points")).toHaveTextContent("Not answered");
     expect(item("duties")).toHaveTextContent("Not answered");
-    expect(item("pension")).toHaveTextContent("From 1 Apr 2027");
-    expect(screen.getByText(/do not rush to file/)).toBeVisible();
+    expect(item("pension")).toHaveTextContent("Not yet in force");
+    expect(item("household")).toHaveTextContent("does not say whether");
     setDate("2027-04-01");
-    expect(screen.queryByText(/do not rush to file/)).not.toBeInTheDocument();
-    expect(item("pension")).toHaveTextContent("From 1 Apr 2027");
+    expect(item("pension")).toHaveTextContent("Judge yourself");
+    expect(item("japanese")).toHaveTextContent("Exempt");
+    await user.click(screen.getByText("Before and after 1 Apr 2027: 5 items differ"));
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(6);
+  });
+
+  it("asks HSP holders for no past points table", async () => {
+    const user = await open();
+    expect(screen.getByRole("checkbox", { name: /years before filing/ })).toBeInTheDocument();
+    await user.click(button("HSP (Kodo)"));
+    expect(screen.queryByRole("checkbox", { name: /years before filing/ })).not.toBeInTheDocument();
   });
 
   it("keeps the answers across languages, prints them and clears them", async () => {
@@ -192,9 +202,9 @@ describe("permanent residence conditions", () => {
     await answer(user, "duties", "Yes");
     expect(item("duties")).toHaveTextContent("Met");
     expect(document.querySelector(".print-requirements")).toHaveTextContent("Met Tax, pension, insurance");
-    await user.click(button("中文"));
+    await language(user, "中文");
     expect(item("duties")).toHaveTextContent("已满足");
-    await user.click(button("English"));
+    await language(user, "English");
     await user.click(button("‹ Edit my answers"));
     await user.click(button("Try a sample profile"));
     await user.click(button("Clear and start over"));
@@ -213,7 +223,7 @@ describe("permanent residence conditions", () => {
     await user.click(button("‹ Edit my answers"));
     await pick(user, "income", "¥3 million");
     await goTo(user, "Prepare");
-    expect(item("points")).toHaveTextContent("Missing");
+    expect(item("points")).toHaveTextContent("Not met");
   });
 
   it("asks the transition questions only for a 3-year card from April 2027", async () => {

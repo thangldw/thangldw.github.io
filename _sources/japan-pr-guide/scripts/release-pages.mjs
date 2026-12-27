@@ -35,8 +35,7 @@ for (const name of readdirSync(path.join(target, "assets"))) {
   writeFileSync(css, readFileSync(css, "utf8").replaceAll("font-display:optional", "font-display:swap"));
 }
 const index = path.join(target, "index.html");
-const shell = `    <link rel="stylesheet" href="/css/icons.css?v=20260714" />\n    <link rel="stylesheet" href="/css/support-dialog.css?v=20261105-qr" />\n    <script defer src="/js/support-dialog.js?v=20261106-i18n"></script>\n`;
-let html = readFileSync(index, "utf8").replace("  </head>", `${shell}  </head>`);
+let html = readFileSync(index, "utf8");
 if (!html.includes("Content-Security-Policy")) html = html.replace(/(<meta charset="UTF-8" \/>\n)/, `$1    ${csp}\n`);
 if (!html.includes("Content-Security-Policy")) throw new Error("Could not insert the Content-Security-Policy meta");
 writeFileSync(index, html);

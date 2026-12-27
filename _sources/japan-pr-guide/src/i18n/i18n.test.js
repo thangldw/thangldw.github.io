@@ -32,10 +32,10 @@ describe("interface languages", () => {
       for (const option of options) expect(labels[option]?.[0], `${id} ${option}`).toBeTruthy();
     }
     const claims = Object.keys(copy.proofs);
-    for (const goal of ["k1", "k2", "pr"]) for (const way of [1, 3]) for (const abroad of [true, false]) {
-      for (const { place, items } of papersFor({ goal, way, abroad, claims })) {
+    for (const goal of ["k1", "k2", "pr"]) for (const way of [1, 3]) for (const abroad of [true, false]) for (const holder of [true, false]) {
+      for (const { place, items } of papersFor({ goal, way, abroad, claims, holder })) {
         expect(copy.places[place]).toBeTruthy();
-        for (const { id } of items) if (!id.startsWith("proof:") && !id.startsWith("points")) expect(copy.papers[id]?.[0], id).toBeTruthy();
+        for (const { id } of items) if (!id.startsWith("proof:") && !["pointsNow", "pointsPast"].includes(id)) expect(copy.papers[id]?.[0], id).toBeTruthy();
       }
       for (const filing of ["2027-03-31", "2027-04-01"]) for (const id of remindersFor({ goal, abroad, filing })) expect(copy.reminders[id], id).toBeTruthy();
       for (const id of NEEDS[goal]) expect(copy.needs[id], id).toBeTruthy();

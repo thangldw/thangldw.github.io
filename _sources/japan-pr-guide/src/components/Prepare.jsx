@@ -29,17 +29,17 @@ function paperText(copy, id, { way, filing, reference }) {
   return copy.papers[id];
 }
 
-export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWay, onWay, filing, onFiling, reference, abroad, onAbroad, ready, onReady, met, onMet, requirements, facts, onFact, mood }) {
+export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWay, onWay, filing, onFiling, reference, abroad, onAbroad, ready, onReady, met, onMet, requirements, changes, facts, onFact, mood }) {
   const [cannotPrint, setCannotPrint] = useState(false);
   const pr = goal === "pr";
-  const groups = papersFor({ goal, way, abroad, claims: claimedFactors(answers, result) });
+  const groups = papersFor({ goal, way, abroad, claims: claimedFactors(answers, result), holder: facts.holder === "yes" });
   const papers = groups.map(({ place, items }) => ({ place, items: items.map(({ id, ja }) => { const [name, note] = paperText(copy, id, { way, filing, reference }); return { id, ja, name, note }; }) }));
   const ids = groups.flatMap(({ items }) => items.map(({ id }) => id));
   const { suggestions } = suggestClaims(answers.activity, answers.factors, result);
   const words = verdict.kind === "short" ? copy.verdict.short(verdict.need) : copy.verdict[verdict.kind === "ok" ? goal : verdict.kind];
   const reminders = remindersFor({ goal, abroad, filing });
   const earned = questionsFor(answers.activity).filter((question) => pointsOf(question, result));
-  const seal = (points, index) => <Seal label={copy.ui.plus(points)} points={points} tone={index} />;
+  const seal = (points) => <Seal label={copy.ui.plus(points)} points={points} />;
 
   // The document title becomes the suggested PDF file name.
   useEffect(() => {
@@ -65,20 +65,21 @@ export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWa
             <p className="soft">{words[1]}</p>
             {verdict.need && suggestions.length ? (
               <><h3>{copy.verdict.more(verdict.need, verdict.target / 10)}</h3>
-                <ul className="list">{suggestions.map(({ id, points }, index) => <li key={id}>{seal(points, index)}<span>{tipText(copy, id, answers.activity)}</span></li>)}</ul></>
+                <ul className="list">{suggestions.map(({ id, points }) => <li key={id}>{seal(points)}<span>{tipText(copy, id, answers.activity)}</span></li>)}</ul></>
             ) : null}
             {pr ? null : (
               <><h3>{copy.needsTitle}</h3>
                 <ul className="list checks">{NEEDS[goal].map((id) => <CheckItem checked={met.has(id)} key={id} onChange={() => onMet(id)}>{copy.needs[id]}</CheckItem>)}</ul></>
             )}
           </div>
-          {pr ? <Requirements copy={copy} facts={facts} filing={filing} items={requirements} onFact={onFact} onFiling={onFiling} /> : null}
+          {pr ? <Requirements changes={changes} copy={copy} facts={facts} filing={filing} items={requirements} onFact={onFact} onFiling={onFiling} /> : null}
           <div className="card papers">
             <h2>{copy.papersTitle}</h2>
             <p className="soft" role="status">{copy.ready(ids.filter((id) => ready.has(id)).length, ids.length)}</p>
             <div className="controls">
               {pr ? null : <DateField label={copy.past.filing} onChange={onFiling} value={filing} />}
               {pr && canChooseWay ? <Choice label={copy.past.way} onChange={onWay} options={[[1, copy.past.ways[1]], [3, copy.past.ways[3]]]} value={way} /> : null}
+              {pr ? <div className="field">{copy.holder.label}<Choice label={copy.holder.label} onChange={(value) => onFact("holder", value)} options={[["yes", copy.holder.yes], ["no", copy.holder.no]]} value={facts.holder} /></div> : null}
               {goal === "k1" ? <Choice label={copy.where} onChange={onAbroad} options={[[false, copy.wheres.japan], [true, copy.wheres.abroad]]} value={abroad} /> : null}
             </div>
             {verdict.kind === "stop" || verdict.kind === "short" ? <p className="note">{copy.preview}</p> : null}
@@ -98,7 +99,7 @@ export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWa
         </div>
         <div className="column">
           <ScorePanel copy={copy} mood={mood} pr={pr} score={result.score}>
-            <ul className="list">{earned.map((question, index) => <li key={question.id}><Icon id={question.id} /><span>{copy.q[question.id].name}</span>{seal(pointsOf(question, result), index)}</li>)}</ul>
+            <ul className="list">{earned.map((question) => <li key={question.id}><Icon id={question.id} /><span>{copy.q[question.id].name}</span>{seal(pointsOf(question, result))}</li>)}</ul>
             <Warnings copy={copy} result={result} />
             <a className="source" href={SOURCES.hsp} rel="noreferrer" target="_blank">{copy.ui.pointsTable}</a>
           </ScorePanel>
@@ -108,7 +109,7 @@ export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWa
               const [when, title, text] = copy.news[id];
               return (
                 <details className="news" key={id} open={!decided}>
-                  <summary><i className={decided ? undefined : "undecided"}>{when}</i><b>{title}</b></summary>
+                  <summary><span><i className={decided ? undefined : "undecided"}>{when}</i><b>{title}</b></span></summary>
                   <p>{text}</p>
                   <p className="soft small"><a href={SOURCES[source]} rel="noreferrer" target="_blank">{copy.ui.source}</a><span>{copy.ui.checked(copy.date(checked))}</span></p>
                 </details>

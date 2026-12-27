@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Moku } from "./art";
+import { LanguageMenu } from "./components/LanguageMenu";
 import { Past } from "./components/Past";
 import { Prepare } from "./components/Prepare";
 import { QuestionList } from "./components/QuestionList";
@@ -8,8 +9,8 @@ import { choose, chooseUniversity, emptyAnswers, markSeen, pastAnswers, pastMiss
 import { GOALS, pastCheck, referenceFor, resolveWay, verdictFor } from "./domain/goals";
 import { ASSESSMENT_DATE } from "./domain/historical";
 import { SOURCES } from "./domain/policy";
-import { EMPTY_FACTS, requirementsFor } from "./domain/requirements";
-import { detectLanguage, LANGUAGES, languageOf } from "./i18n";
+import { compareFiling, EMPTY_FACTS, requirementsFor } from "./domain/requirements";
+import { detectLanguage, languageOf } from "./i18n";
 
 const STEPS = ["score", "past", "prepare"];
 const isForeignHash = () => window.location.hash.length > 1 && !STEPS.includes(window.location.hash.slice(1));
@@ -72,7 +73,8 @@ export function App() {
   const points = !answers.seen.length ? "unanswered"
     : verdict.kind === "stop" || verdict.kind === "short" ? "missing"
     : { met: "ok", incomplete: "unanswered" }[pastState] ?? "missing";
-  const requirements = requirementsFor({ filing, points, japanese: answers.factors.japanese, facts });
+  const requirements = requirementsFor({ filing, points, way, facts });
+  const changes = compareFiling({ points, way, facts });
 
   useEffect(() => {
     document.documentElement.lang = htmlLang;
@@ -176,25 +178,22 @@ export function App() {
 
   return (
     <div className="moku-app" ref={root}>
-      <div className="top-row">
-        {step === "score" ? <span /> : <button className="plain" onClick={() => go("score")} type="button">{copy.ui.backToScore}</button>}
-        <div aria-label={copy.ui.language} className="languages" role="group">
-          {LANGUAGES.map(({ code, label, htmlLang: tag }) => <button aria-pressed={code === lang} key={code} lang={tag} onClick={() => changeLanguage(code)} type="button">{label}</button>)}
+      <LanguageMenu label={copy.ui.language} lang={lang} onChange={changeLanguage} />
+      <div className="page-top">
+        <header className="hero">
+          <div>
+            {step === "score" ? null : <button className="plain" onClick={() => go("score")} type="button">{copy.ui.backToScore}</button>}
+            <h1 className="page-title" ref={heading} tabIndex={-1}>{step === "score" ? copy.ui.heading : copy.steps[step]}</h1>
+            <p className="page-lead" role="status">{typeof said === "function" ? said(speech[1] === "reach70" ? copy.goals[goal].short : speech[2]) : said}</p>
+          </div>
+          <Moku mood={speech[0]} />
+        </header>
+        <div aria-label={copy.ui.goalAsk} className="goals" role="group">
+          <b>{copy.ui.goalAsk}</b>
+          <div>{GOALS.map((id) => <button aria-pressed={id === goal} key={id} onClick={() => setGoal(id)} type="button"><span>{copy.goals[id].name}<small>{copy.goals[id].sub}</small></span></button>)}</div>
         </div>
       </div>
-      <header className="hero">
-        <Moku mood={speech[0]} />
-        <div>
-          <h1 ref={heading} tabIndex={-1}>{step === "score" ? copy.ui.heading : copy.steps[step]}</h1>
-          <p className="bubble" role="status">{typeof said === "function" ? said(speech[1] === "reach70" ? copy.goals[goal].short : speech[2]) : said}</p>
-        </div>
-      </header>
-
-      <div aria-label={copy.ui.goalAsk} className="card goals" role="group">
-        <b>{copy.ui.goalAsk}</b>
-        <div>{GOALS.map((id) => <button aria-pressed={id === goal} key={id} onClick={() => setGoal(id)} type="button"><span>{copy.goals[id].name}<small>{copy.goals[id].sub}</small></span></button>)}</div>
-        <nav aria-label={copy.ui.steps}><ol>{steps.map((id) => <li key={id}><a aria-current={id === step ? "step" : undefined} href={`#${id}`}>{copy.steps[id]}</a></li>)}</ol></nav>
-      </div>
+      <nav aria-label={copy.ui.steps} className="stages"><ol>{steps.map((id) => <li key={id}><a aria-current={id === step ? "step" : undefined} href={`#${id}`}>{copy.steps[id]}</a></li>)}</ol></nav>
 
       {step === "score" ? (
         <section className="layout">
@@ -217,7 +216,7 @@ export function App() {
       ) : null}
 
       {step === "prepare" ? (
-        <Prepare {...shared} abroad={abroad} goal={goal} met={met} onAbroad={setAbroad} onMet={(id) => setMet((set) => toggled(set, id))} onReady={(id) => setReady((set) => toggled(set, id))} ready={ready} result={result} verdict={verdict} requirements={requirements} facts={facts} onFact={(key, value) => setFacts((all) => ({ ...all, [key]: value }))} />
+        <Prepare {...shared} abroad={abroad} goal={goal} met={met} onAbroad={setAbroad} onMet={(id) => setMet((set) => toggled(set, id))} onReady={(id) => setReady((set) => toggled(set, id))} ready={ready} result={result} verdict={verdict} requirements={requirements} changes={changes} facts={facts} onFact={(key, value) => setFacts((all) => ({ ...all, [key]: value }))} />
       ) : null}
 
       <p className="legal">{copy.ui.legal} <a href={SOURCES.hsp} rel="noreferrer" target="_blank">{copy.ui.pointsTable}</a></p>

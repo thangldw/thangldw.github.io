@@ -34,7 +34,7 @@ components:
 
 ## Overview
 
-Thang Luu's homepage is the visual reference for a multilingual Data/AI/FDE portfolio and its application catalog. The interface should feel restrained, readable, and deliberate. The signature is the `t>` mark (favicon and Japan guide header); the content carries the identity. Avoid ornamental gradients, decorative panels, and a competing visual system per route.
+Thang Luu's homepage is the visual reference for a multilingual Data/AI/FDE portfolio and its application catalog. The interface should feel restrained, readable, and deliberate. The signature is the `t>` mark (favicon); the content carries the identity. Avoid ornamental gradients, decorative panels, and a competing visual system per route.
 
 Official site design system (ownership model B): **`css/tokens.css` is the canonical runtime source**. This document mirrors accepted values and explains their purpose. `css/site-shell.css` owns reusable logo and control recipes. `css/support-dialog.css` owns the shared support overlay. Route CSS owns composition and responsive placement, and consumes tokens rather than another palette or type scale.
 
@@ -58,19 +58,19 @@ Portfolio pages (Home, `/apps/`, `/community/`, 404): one centered column (1120p
 
 The `--space-*` tokens hold the shared spacing. Dimensions that express a layout (column width, breakpoint, frame maximum) can stay route-specific.
 
-Support has one trigger per page. With a `#supportSlot` it sits in the header: a coffee cup on Home, Apps, Community and 404 (`data-support="coffee"`), the labelled button on the Japan guide. At ≤720px the labelled button becomes a compact 44px icon. Sites without a slot get a floating button, so they must keep the bottom-right corner clear of essential links.
+Support has one trigger per page. With a `#supportSlot` it sits in the header: a coffee cup on every page (`data-support="coffee"`). Without that attribute the slot shows a labelled button, which becomes a compact 44px icon at ≤720px. Sites without a slot get a floating button, so they must keep the bottom-right corner clear of essential links.
 
 The footer is one centered line, in English in every language: “Crafted with care, stay steadfast, stay free © Thang Luu”. The name links home and carries no underline on the portfolio pages.
 
 ## Ink theme
 
-Home, `/apps/`, `/community/` and 404 load `css/city.css` after the shared sheets. The look is an architect's drawing: one deep blue ink (`#14243d`) on cool paper (`#eceff2`) and white, hairline rules, 4px corners, medium-weight headings, no gradients, glows or shadows. Dark reverses it: `#eaf0f6` ink on `#18212d` paper over `#111821`. The only strong colour is the inked-in part of a drawing (`--on-top`, `--on-left`, `--on-right`), which marks the selected district or the floors that have been built.
+Home, `/apps/`, `/community/`, 404 and the Japan guide load `css/city.css` after the shared sheets. The look is an architect's drawing: one deep blue ink (`#14243d`) on cool paper (`#eceff2`) and white, hairline rules, 4px corners, medium-weight headings, no gradients, glows or shadows. Dark reverses it: `#eaf0f6` ink on `#18212d` paper over `#111821`. The only strong colour is the inked-in part of a drawing (`--on-top`, `--on-left`, `--on-right`), which marks the selected district or the floors that have been built.
 
-Drawings come from `js/ink-draw.mjs`: isometric boxes and cylinders whose faces carry the classes `top`, `left`, `right`, `pane`, `shade` and `wire`; the stylesheet colours them, so both themes use the same drawing. `assets/city.svg` is a still of the city for visitors without JavaScript. The favicon is `t>` in white and light blue on ink. The Japan guide does not load this theme and keeps the base palette below.
+Drawings come from `js/ink-draw.mjs`: isometric boxes and cylinders whose faces carry the classes `top`, `left`, `right`, `pane`, `shade` and `wire`; the stylesheet colours them, so both themes use the same drawing. `assets/city.svg` is a still of the city for visitors without JavaScript. The favicon is `t>` in white and light blue on ink. The Japan guide draws its mountain and mascot in the same inks from its own `styles.css`.
 
 ## Base palette (blue)
 
-The Japan PR Guide header uses the `.resume-home` palette in `css/homepage.css`, which the ink theme repaints for the other pages. It overrides the core roles. The look is a blue `#3f57d1` brand on a warm cream canvas, white cards and tabs with large radii, thin warm borders and very light shadows. Pastel green, amber and red stay reserved as signal colors (ready, caution, risk), so the brand blue never reads as a status. Sister apps that adopt this look should copy these values.
+The `.resume-home` palette in `css/homepage.css` overrides the core roles. The ink theme repaints it on every page of this site. The look is a blue `#3f57d1` brand on a warm cream canvas, white cards and tabs with large radii, thin warm borders and very light shadows. Pastel green, amber and red stay reserved as signal colors (ready, caution, risk), so the brand blue never reads as a status. Sister apps that adopt this look should copy these values.
 
 | Role | Light | Dark |
 | --- | --- | --- |

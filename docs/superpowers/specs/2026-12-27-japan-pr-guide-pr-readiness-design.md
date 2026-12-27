@@ -1,5 +1,7 @@
 # Japan PR Guide: "Tôi nộp được chưa, khi nào?"
 
+> Cập nhật 27/12/2026, theo hướng dẫn bản sửa 01/10/2026. Phần này thay cho các chỗ ghi khác bên dưới: quy định mới tính theo ngày nộp (từ 01/04/2027); B1 không xét với đường điểm Kodo và gia đình; giao diện theo ink theme của trang chính.
+
 Ngày 2026-12-27. Trạng thái: chờ duyệt.
 
 ## Mục đích

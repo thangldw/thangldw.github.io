@@ -15,7 +15,8 @@ The tool serves three purposes, and the first question asks which: Kodo 1 (é«˜åº
 - 80+ points today but fewer than 80 a year ago leads to the three-year route, never to a dead end.
 - An unanswered salary is not reported as a salary below the minimum.
 - Permanent residence shows "Your conditions" (`src/domain/requirements.js`) instead of a tick list. Unanswered is never shown as missing, and household income and expected pension are always "judge yourself" because their levels are not published.
-- Do not suggest filing early to avoid the April 2027 rules: whether they follow the filing date or the decision date is unconfirmed.
+- The April 2027 rules go by filing date (part 6 of the guideline revised 1 October 2026): applications filed from 1 April 2027. Income and public burden also apply to applications filed in the six months before and still pending. Japanese ability is not considered on the HSP route. Show both sides of the date and let the reader decide; do not advise when to file.
+- Documents follow the official tables: people who hold HSP status do not submit the past points table.
 - All stages are always reachable. The stage lives in the URL hash, so the browser's Back button works.
 - State is session-only React state: no `localStorage`, upload or remote persistence. Only the language is written to the URL (`?lang=`).
 
@@ -34,14 +35,15 @@ Each notice in `NOTICES` has a source and the date it was checked. Reports that 
 
 ## Languages
 
-Vietnamese, English and Simplified Chinese, one at a time. The first visit follows the device language; the switch sits at the top of the app. Japanese document names appear in every language because offices use them. Adding text means adding it to all three files.
+Vietnamese, English and Simplified Chinese, one at a time. The first visit follows the device language; the switch is the language button in the site header, with this tool's three languages. Japanese document names appear in every language because offices use them. Adding text means adding it to all three files.
 
 ## Look
 
-- Moku is a low, wide wooden stamp block with a sprout, a cherry blossom and a red ink base. Do not make it tall or round-headed. Do not rename it "Pon".
-- Cherry-blossom pink (`#fef4f4`) page, white cards, stamp red (`#d02c46`) for the main action, yellow for chosen answers. Dark theme shows the mountain at night.
+- Moku is a low, wide wooden stamp block with a sprout, a cherry blossom and an ink base. Do not make it tall or round-headed. Do not rename it "Pon".
+- The page follows the portfolio's ink theme (`/css/city.css`), loaded in the same order as on Apps. Never declare a palette here: use its variables. Hairlines, 4px corners, no cards, gradients or shadows. The only strong colour is the inked-in part: the climbed path, points stamps, chosen answers and "met".
+- Statuses differ by mark and weight, not by hue.
 - The mountain's height is the score: station 7 is 70 points, station 8 is 80. Station 8 shows only for permanent residence.
-- Device fonts only. Controls are at least 44px high. No horizontal scrolling from 320px up.
+- Type comes from the site (Inter). Controls are at least 44px high. No horizontal scrolling from 320px up.
 - On phones the questions come first so the first one is on the opening screen, a bottom bar keeps the total and next step, and the mountain sums up below the list.
 - Reduced motion removes all animation.
 - Keep the shared Support dialog.

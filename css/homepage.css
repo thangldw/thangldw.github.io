@@ -1,5 +1,5 @@
 /* Portfolio pages: Home, Apps, Community, 404 and the Japan guide header share this file and the
-   .resume-home body class. css/city.css repaints the first four; the guide keeps this base palette.
+   .resume-home body class. css/city.css repaints all of them.
    Colors, type scale and controls come from tokens.css and site-shell.css; this file places
    content and sets the blue palette for these pages only (white header, blue #3f57d1 brand, warm
    off-white canvas, white cards and soft pastel tones). Product pages keep tokens.css. */

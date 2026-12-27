@@ -7,10 +7,12 @@ const languages = [['en', 'English'], ['vi', 'Tiếng Việt'], ['ja', '日本�
 const localeSwitch = `<div class="locale-switch" role="group" aria-label="Display language"><button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langList" aria-label="EN, English">EN</button><div class="lang-list" id="langList" hidden>${languages.map(([tag, name]) => `<button type="button" data-lang="${tag.slice(0, 2)}" lang="${tag}" aria-pressed="${tag === 'en'}">${name}</button>`).join('')}</div></div>`;
 const themeToggle = '<button type="button" class="site-theme-toggle" id="themeToggle" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>';
 
-// `localized` pages carry the language button (js/site-locale.mjs); the Japan guide has its own, so it uses `plain`.
+// `localized` pages carry the language button (js/site-locale.mjs); `guide` leaves a slot that the Japan guide fills with
+// the same button for its own three languages.
 export function header(variant) {
-  const lines = ['<header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">', `  ${brand}${nav}`, '  <div class="header-actions">', `    <span id="supportSlot"${variant === 'localized' ? ' data-support="coffee"' : ''}></span>`];
+  const lines = ['<header class="site-header home-header" id="siteHeader"><div class="site-shell-inner">', `  ${brand}${nav}`, '  <div class="header-actions">', `    <span id="supportSlot" data-support="coffee"></span>`];
   if (variant === 'localized') lines.push(`    ${localeSwitch}`);
+  else lines.push('    <span id="langSlot"></span>');
   lines.push(`    ${themeToggle}`, '  </div>', '</div></header>');
   return lines.join('\n');
 }
