@@ -30,7 +30,7 @@ export function papersFor({ goal, way, abroad, claims }) {
   return lists[goal].map(([place, ids]) => ({ place, items: ids.map((id) => ({ id, ja: PAPERS[id] || "" })) }));
 }
 
-export const NEEDS = { k1: ["job", "salary", "contract"], k2: ["threeYears", "stillPoints", "conduct", "sameWork"], pr: ["keepPoints", "duties", "notices", "longestStay"] };
+export const NEEDS = { k1: ["job", "salary", "contract"], k2: ["threeYears", "stillPoints", "conduct", "sameWork"], pr: [] };
 
 export function remindersFor({ goal, abroad, filing }) {
   if (goal === "k1") return abroad ? ["fresh", "visaAfterCoe", "changeJob1"] : ["fresh", "fee1", "changeJob1"];

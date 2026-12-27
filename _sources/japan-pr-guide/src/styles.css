@@ -167,6 +167,22 @@ html[data-theme="dark"] .climbed { stroke: #ff6d82; }
 .reminders li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
 .source { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
+.requirements ul { margin-top: 12px; }
+.requirements li { padding: 12px 0; border-top: 2px dotted var(--line); }
+.requirement-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.status { padding: 2px 10px; border-radius: 12px; background: var(--rosy); font-size: 14px; font-weight: 700; }
+.status.ok { background: var(--good); }
+.status.missing { background: var(--red); color: #fff; }
+.status.self { background: var(--hint); }
+.status.exempt { background: var(--cool); }
+.moku-app .requirements small { margin-top: 4px; }
+.requirements .from { font-weight: 600; color: var(--undecided); }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 15px; font-weight: 600; }
+.ask .choice { flex-wrap: wrap; }
+.moku-app .ask .choice button { min-width: 44px; text-align: center; }
+.sourced { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 2px; }
+.sourced a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
+
 .news { padding: 4px 0; border-top: 2px dotted var(--line); }
 .news summary { margin-left: 20px; padding: 9px 0; list-style-position: outside; cursor: pointer; }
 .news summary b { display: block; line-height: 1.35; }
@@ -259,6 +275,11 @@ html[data-theme="dark"] .climbed { stroke: #ff6d82; }
   .print-sheet b { font-weight: 600; }
   .moku-app .print-sheet small { font-size: 8.5pt; color: #444; }
   .print-sheet li [lang="ja"] { display: inline-block; font-size: 9pt; color: #333; }
+  .print-requirements ul { columns: 3; column-gap: 6mm; font-size: 9pt; }
+  .print-requirements li { padding: .2mm 0; }
+  .moku-app .print-requirements small { display: inline; margin-left: 1mm; }
+  .print-requirements ~ .print-notes p + p { display: none; }
+  .print-sheet :is(.print-requirements, .print-last, .print-notes) h2 { margin-top: 2mm; }
   .print-last, .print-notes { break-inside: avoid; }
   .print-notes p { height: 7mm; border-bottom: .2mm solid #999; }
   .print-sheet footer { margin-top: 3mm; font-size: 8pt; color: #444; overflow-wrap: anywhere; }

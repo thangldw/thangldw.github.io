@@ -8,6 +8,7 @@ import { choose, chooseUniversity, emptyAnswers, markSeen, pastAnswers, pastMiss
 import { GOALS, pastCheck, referenceFor, resolveWay, verdictFor } from "./domain/goals";
 import { ASSESSMENT_DATE } from "./domain/historical";
 import { SOURCES } from "./domain/policy";
+import { EMPTY_FACTS, requirementsFor } from "./domain/requirements";
 import { detectLanguage, LANGUAGES, languageOf } from "./i18n";
 
 const STEPS = ["score", "past", "prepare"];
@@ -49,6 +50,7 @@ export function App() {
   const [abroad, setAbroad] = useState(false);
   const [ready, setReady] = useState(() => new Set());
   const [met, setMet] = useState(() => new Set());
+  const [facts, setFacts] = useState(EMPTY_FACTS);
   const timer = useRef(0);
   const root = useRef(null);
   const heading = useRef(null);
@@ -66,6 +68,11 @@ export function App() {
   const past = useMemo(() => pastAnswers(answers, overrides[way]), [answers, overrides, way]);
   const pastResult = useMemo(() => scoreOf(past), [past]);
   const pastState = pastCheck(way, pastResult, pastMissing(past));
+
+  const points = !answers.seen.length ? "unanswered"
+    : verdict.kind === "stop" || verdict.kind === "short" ? "missing"
+    : { met: "ok", incomplete: "unanswered" }[pastState] ?? "missing";
+  const requirements = requirementsFor({ filing, points, japanese: answers.factors.japanese, facts });
 
   useEffect(() => {
     document.documentElement.lang = htmlLang;
@@ -144,7 +151,7 @@ export function App() {
   function loadSample() { setAnswers(sampleAnswers()); setOverrides({}); setIsSample(true); setOpen(null); setSay(["cheer", goal === "pr" ? "reach70pr" : "reach70"]); }
   function clearAll() {
     window.clearTimeout(timer.current);
-    setAnswers(emptyAnswers()); setOverrides({}); setChosenWay(null); setBetween(new Set()); setReady(new Set()); setMet(new Set());
+    setAnswers(emptyAnswers()); setOverrides({}); setChosenWay(null); setBetween(new Set()); setReady(new Set()); setMet(new Set()); setFacts(EMPTY_FACTS);
     setIsSample(false); setStamped(null); setOpen("activity"); setPastOpen(null); setSay(["happy", "hello"]);
     focusQuestion("activity");
   }
@@ -210,7 +217,7 @@ export function App() {
       ) : null}
 
       {step === "prepare" ? (
-        <Prepare {...shared} abroad={abroad} goal={goal} met={met} onAbroad={setAbroad} onMet={(id) => setMet((set) => toggled(set, id))} onReady={(id) => setReady((set) => toggled(set, id))} ready={ready} result={result} verdict={verdict} />
+        <Prepare {...shared} abroad={abroad} goal={goal} met={met} onAbroad={setAbroad} onMet={(id) => setMet((set) => toggled(set, id))} onReady={(id) => setReady((set) => toggled(set, id))} ready={ready} result={result} verdict={verdict} requirements={requirements} facts={facts} onFact={(key, value) => setFacts((all) => ({ ...all, [key]: value }))} />
       ) : null}
 
       <p className="legal">{copy.ui.legal} <a href={SOURCES.hsp} rel="noreferrer" target="_blank">{copy.ui.pointsTable}</a></p>

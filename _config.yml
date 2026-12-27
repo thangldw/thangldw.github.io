@@ -9,3 +9,4 @@ exclude:
   - package.json
   - README.md
   - DESIGN.md
+  - docs

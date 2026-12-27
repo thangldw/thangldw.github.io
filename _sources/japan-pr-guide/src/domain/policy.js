@@ -39,7 +39,7 @@ export const NOTICES = [
   { id: "changeFee", goals: ["k1", "k2"], source: "reducedFee", checked: "2026-12-24", decided: true },
   { id: "visaFee", goals: ["k1"], source: "visa", checked: "2026-10-05", decided: true },
   { id: "keepPoints", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },
-  { id: "income", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
+  { id: "income", goals: ["pr"], source: "comments", checked: "2026-12-27", decided: true },
   { id: "pension", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
   { id: "japanese", goals: ["pr"], source: "comments", checked: "2026-12-24", decided: true },
   { id: "threeYear", goals: ["pr"], source: "guideline", checked: "2026-11-12", decided: true },

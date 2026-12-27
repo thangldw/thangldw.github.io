@@ -166,6 +166,66 @@ describe("purposes", () => {
   });
 });
 
+describe("permanent residence conditions", () => {
+  const item = (id) => document.querySelector(`[data-requirement="${id}"]`);
+  const answer = (user, id, name) => user.click(within(item(id)).getByRole("button", { name }));
+  const open = async (address) => {
+    const user = start(address);
+    await user.click(button(/^Permanent residence/));
+    await goTo(user, "Prepare");
+    return user;
+  };
+
+  it("starts unanswered, not missing, and marks the new rules on every filing date", async () => {
+    await open();
+    expect(item("points")).toHaveTextContent("Not answered");
+    expect(item("duties")).toHaveTextContent("Not answered");
+    expect(item("pension")).toHaveTextContent("From 1 Apr 2027");
+    expect(screen.getByText(/do not rush to file/)).toBeVisible();
+    setDate("2027-04-01");
+    expect(screen.queryByText(/do not rush to file/)).not.toBeInTheDocument();
+    expect(item("pension")).toHaveTextContent("From 1 Apr 2027");
+  });
+
+  it("keeps the answers across languages, prints them and clears them", async () => {
+    const user = await open();
+    await answer(user, "duties", "Yes");
+    expect(item("duties")).toHaveTextContent("Met");
+    expect(document.querySelector(".print-requirements")).toHaveTextContent("Met Tax, pension, insurance");
+    await user.click(button("中文"));
+    expect(item("duties")).toHaveTextContent("已满足");
+    await user.click(button("English"));
+    await user.click(button("‹ Edit my answers"));
+    await user.click(button("Try a sample profile"));
+    await user.click(button("Clear and start over"));
+    await goTo(user, "Prepare");
+    expect(item("duties")).toHaveTextContent("Not answered");
+  });
+
+  it("reports short points as missing even when the past check is complete", async () => {
+    const user = start();
+    await user.click(button(/^Permanent residence/));
+    await user.click(button("Try a sample profile"));
+    await goTo(user, "Look back");
+    await pick(user, "age", "30 to 34");
+    await pick(user, "experience", "5 to 6 years");
+    await pick(user, "income", "¥5 million");
+    await user.click(button("‹ Edit my answers"));
+    await pick(user, "income", "¥3 million");
+    await goTo(user, "Prepare");
+    expect(item("points")).toHaveTextContent("Missing");
+  });
+
+  it("asks the transition questions only for a 3-year card from April 2027", async () => {
+    const user = await open();
+    await answer(user, "card", "3 years");
+    expect(item("card")).toHaveTextContent("Met");
+    setDate("2027-04-01");
+    for (const name of [/31 Mar 2027/, /first filing/]) await user.click(within(screen.getByRole("group", { name })).getByRole("button", { name: "Yes" }));
+    expect(item("card")).toHaveTextContent("Judge yourself");
+  });
+});
+
 describe("printing and navigation", () => {
   it("names the PDF after the purpose and date, then restores the title", async () => {
     const user = start();

@@ -6,6 +6,7 @@ import { NEEDS, papersFor, remindersFor } from "../domain/papers";
 import { NOTICES, POLICY_REVIEWED, SOURCES } from "../domain/policy";
 import { suggestClaims } from "../domain/suggestions";
 import { labelsFor } from "./QuestionList";
+import { Requirements } from "./Requirements";
 import { CheckItem, Choice, DateField, ScorePanel, Warnings } from "./parts";
 
 const OFFICIAL = { k1: SOURCES.hspStatus, k2: SOURCES.hspStatus, pr: SOURCES.application };
@@ -28,7 +29,7 @@ function paperText(copy, id, { way, filing, reference }) {
   return copy.papers[id];
 }
 
-export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWay, onWay, filing, onFiling, reference, abroad, onAbroad, ready, onReady, met, onMet, mood }) {
+export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWay, onWay, filing, onFiling, reference, abroad, onAbroad, ready, onReady, met, onMet, requirements, facts, onFact, mood }) {
   const [cannotPrint, setCannotPrint] = useState(false);
   const pr = goal === "pr";
   const groups = papersFor({ goal, way, abroad, claims: claimedFactors(answers, result) });
@@ -66,14 +67,17 @@ export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWa
               <><h3>{copy.verdict.more(verdict.need, verdict.target / 10)}</h3>
                 <ul className="list">{suggestions.map(({ id, points }, index) => <li key={id}>{seal(points, index)}<span>{tipText(copy, id, answers.activity)}</span></li>)}</ul></>
             ) : null}
-            <h3>{copy.needsTitle}</h3>
-            <ul className="list checks">{NEEDS[goal].map((id) => <CheckItem checked={met.has(id)} key={id} onChange={() => onMet(id)}>{copy.needs[id]}</CheckItem>)}</ul>
+            {pr ? null : (
+              <><h3>{copy.needsTitle}</h3>
+                <ul className="list checks">{NEEDS[goal].map((id) => <CheckItem checked={met.has(id)} key={id} onChange={() => onMet(id)}>{copy.needs[id]}</CheckItem>)}</ul></>
+            )}
           </div>
+          {pr ? <Requirements copy={copy} facts={facts} filing={filing} items={requirements} onFact={onFact} onFiling={onFiling} /> : null}
           <div className="card papers">
             <h2>{copy.papersTitle}</h2>
             <p className="soft" role="status">{copy.ready(ids.filter((id) => ready.has(id)).length, ids.length)}</p>
             <div className="controls">
-              <DateField label={copy.past.filing} onChange={onFiling} value={filing} />
+              {pr ? null : <DateField label={copy.past.filing} onChange={onFiling} value={filing} />}
               {pr && canChooseWay ? <Choice label={copy.past.way} onChange={onWay} options={[[1, copy.past.ways[1]], [3, copy.past.ways[3]]]} value={way} /> : null}
               {goal === "k1" ? <Choice label={copy.where} onChange={onAbroad} options={[[false, copy.wheres.japan], [true, copy.wheres.abroad]]} value={abroad} /> : null}
             </div>
@@ -119,6 +123,9 @@ export function Prepare({ copy, answers, result, verdict, goal, way, canChooseWa
         <div className="print-groups">{papers.map(({ place, items }) => (
           <section key={place}><h2>{copy.places[place]}</h2><ul>{items.map(({ id, ja, name, note }) => <li key={id}><i className={ready.has(id) ? "ticked" : undefined} /><span><b>{name}</b>{ja ? <> <span lang="ja">{ja}</span></> : null}{note ? <small>{note}</small> : null}</span></li>)}</ul></section>
         ))}</div>
+        {pr ? (
+          <section className="print-requirements"><h2>{copy.check.title}</h2><ul>{requirements.map(({ id, status, from }) => <li key={id}><span><b>{copy.check.status[status]}</b> {copy.check.items[id][0]}{from ? <small>{copy.check.from(copy.date(from))}</small> : null}</span></li>)}</ul></section>
+        ) : null}
         <section className="print-last"><h2>{copy.remindersTitle}</h2><ul>{reminders.map((id) => <li key={id}><i /><span>{copy.reminders[id]}</span></li>)}</ul></section>
         <section className="print-notes"><h2>{copy.print.notes}</h2><p /><p /></section>
         <footer>{copy.ui.checked(copy.date(POLICY_REVIEWED))}. {copy.print.official} {OFFICIAL[goal]}<br />{copy.ui.legal}</footer>

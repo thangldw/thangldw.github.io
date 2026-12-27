@@ -14,6 +14,8 @@ The tool serves three purposes, and the first question asks which: Kodo 1 (é«˜åº
 
 - 80+ points today but fewer than 80 a year ago leads to the three-year route, never to a dead end.
 - An unanswered salary is not reported as a salary below the minimum.
+- Permanent residence shows "Your conditions" (`src/domain/requirements.js`) instead of a tick list. Unanswered is never shown as missing, and household income and expected pension are always "judge yourself" because their levels are not published.
+- Do not suggest filing early to avoid the April 2027 rules: whether they follow the filing date or the decision date is unconfirmed.
 - All stages are always reachable. The stage lives in the URL hash, so the browser's Back button works.
 - State is session-only React state: no `localStorage`, upload or remote persistence. Only the language is written to the URL (`?lang=`).
 
