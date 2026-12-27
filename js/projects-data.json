@@ -11,7 +11,7 @@
     {
       "id": "jetrise",
       "title": "JetRise",
-      "description": "Build an airline from two aircraft to a global carrier: manage fleets, routes, weekly schedules and finances, with optional AI rivals. Play in Vietnamese, English or Japanese and save progress on your device.",
+      "description": "Build an airline from two aircraft to a global carrier, live on a 3D globe. Buy and lease aircraft, open routes between about 4,000 real airports, plan the whole fleet’s week on one timeline and run up to seven days at a time, with optional AI rivals. In Vietnamese, English and Japanese, saved on your device.",
       "href": "https://thangldw.github.io/jetrise/",
       "catalogGroup": "experiments",
       "catalogLead": true
