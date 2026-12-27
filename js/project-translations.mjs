@@ -2,7 +2,7 @@ export const projectTranslations = {
  vi: {
   'japan-pr-guide': 'Tính điểm Kodo, chuẩn bị xin Kodo 1, Kodo 2 hoặc vĩnh trú Nhật, in checklist giấy tờ. Có tiếng Việt, Anh, Trung.',
   jetrise: 'Game xây dựng hãng hàng không trên trình duyệt: từ 2 máy bay đến hãng toàn cầu, phát triển đội bay, mở tuyến, xếp lịch và theo dõi tài chính, với đối thủ AI tùy chọn. Hỗ trợ Việt, Anh, Nhật và lưu tiến trình trên thiết bị.',
-  bizroll: 'Trò chơi chiến thuật kinh tế với phòng chơi nhiều người, đối thủ AI, thương lượng mua bán, thẻ hành động, reaction nhanh, rematch và chu kỳ thị trường.',
+  bizroll: 'Trò chơi bàn cờ xây đế chế thành phố, mỗi ván một bàn cờ mới. Mua, đấu giá và nâng cấp tài sản, xây kỳ quan cho từng khu, góp cổ phần vào đối thủ và vượt qua khủng hoảng; chơi với bot hoặc online 2–4 người. Có thử thách chung mỗi tuần kèm bảng xếp hạng. Hỗ trợ tiếng Việt, Anh, Nhật.',
   bluestrait: 'Trò chơi không chiến 3D trên trình duyệt: 10 chiến dịch từ 1940 đến 2099, đấu át chủ bài, sinh tồn và phi vụ hằng ngày. Chơi bằng bàn phím, cảm ứng hoặc tay cầm, cả khi ngoại tuyến; có tiếng Việt, Anh, Nhật.',
   stormfinal: 'Mô phỏng cất hạ cánh máy bay chở khách: tự tay lái ở Haneda, Nội Bài và Đà Nẵng trên cảnh dựng từ ảnh vệ tinh và ảnh hàng không, với 21 nhiệm vụ chấm điểm, leo bão, thử thách mỗi ngày và xem lại chuyến bay; chơi ngoại tuyến bằng tiếng Việt, Anh, Nhật.',
   hinata: 'Bảo vệ năm con cá phơi bằng đàn mèo: mèo ngủ trong vệt nắng di chuyển để kiếm cá, vào bóng râm thì thức dậy chiến đấu. 15 ngày ở ba khu vườn, bảy chú mèo để rèn luyện, khu vườn mới mỗi ngày và chế độ Moonlight vô tận. Chơi ngoại tuyến trên điện thoại hoặc máy tính, bằng tiếng Việt hoặc tiếng Anh.',
@@ -24,7 +24,7 @@ export const projectTranslations = {
  ja: {
   'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請準備と書類チェックリストの印刷ができるガイド。英語・ベトナム語・中国語対応。',
   jetrise: 'ブラウザーで遊べる航空会社経営ゲーム。2機から世界的な航空会社へ。機材・路線・運航スケジュール・財務を管理し、任意でAI他社との競争も楽しめます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。',
-  bizroll: 'マルチプレイ、AI対戦、交渉購入と取引オファー、アクションカード、リアクション、再戦、市場サイクルを備えた経済戦略ボードゲーム。',
+  bizroll: '毎回変わる盤面で都市の帝国を築くボードゲーム。物件の購入・競売・強化、地区ごとの名所の建設、ライバルへの出資で資産を増やし、危機を乗り越えます。ボット対戦と2〜4人のオンライン対戦に対応。全員が同じ盤面で競う週替わりチャレンジにはランキングも。ベトナム語・英語・日本語。',
   bluestrait: 'ブラウザーで遊ぶ3D空戦ゲーム。1940年から2099年まで10のキャンペーン、エース対決、サバイバル、デイリー出撃を収録。キーボード、タッチ、ゲームパッドに対応し、オフラインでも遊べます。英語・ベトナム語・日本語対応。',
   stormfinal: '旅客機の離着陸シミュレーション。衛星写真と空中写真から作った羽田・ノイバイ・ダナンの風景の中を手動で操縦。採点付き21ミッション、嵐のはしご、デイリーチャレンジ、リプレイ。オフライン対応、ベトナム語・英語・日本語。',
   hinata: '5匹の干し魚を猫たちと守るゲーム。猫は動く日だまりで昼寝して魚を稼ぎ、日陰では目を覚まして戦います。3つの庭で15日間、育てられる7匹の猫、毎日変わる庭、終わりのないMoonlightモード。スマホでもパソコンでもオフラインで遊べ、英語とベトナム語に対応。',
@@ -46,7 +46,7 @@ export const projectTranslations = {
  zh: {
   'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请，并可打印材料清单。支持中文、英文和越南文。',
   jetrise: '浏览器航空公司经营游戏：从两架飞机发展为全球航空公司，管理机队、航线、航班计划和财务，可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地。',
-  bizroll: '支持多人房间、AI 对手、协商购买与交易提议、行动卡、快速表情、再来一局及市场周期的经济策略桌游。',
+  bizroll: '在每局都不同的棋盘上打造城市帝国：购买、拍卖和升级地产，为各街区建造奇观，入股对手，并挺过危机。可与机器人对战，或 2–4 人联机。每周挑战让所有人使用同一棋盘，并设有排行榜。支持越南语、英语和日语。',
   bluestrait: '浏览器 3D 空战游戏：从 1940 年到 2099 年的 10 场战役、王牌对决、生存模式与每日出击。支持键盘、触屏和手柄，可离线游玩，提供英语、越南语和日语。',
   stormfinal: '客机起降模拟游戏：在由卫星与航拍照片制作的羽田、内排和岘港机场场景中手动驾驶，包含 21 个计分任务、风暴阶梯、每日挑战与飞行回放，可离线游玩，支持越南语、英语和日语。',
   hinata: '和猫咪一起守护五条鱼干：猫在移动的阳光里打盹赚鱼，到了阴影里就醒来战斗。三座庭院共 15 天、七只可训练的猫、每日更新的庭院，以及无尽的 Moonlight 模式。手机和电脑均可离线游玩，支持英语和越南语。',

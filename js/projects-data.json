@@ -19,7 +19,7 @@
     {
       "id": "bizroll",
       "title": "BizRoll",
-      "description": "Play an economic strategy board game with friends or AI opponents: auctions, trade offers, action cards, and shifting markets.",
+      "description": "Build a city empire on a board that changes every match. Buy, auction and upgrade property, raise district wonders, buy into rivals and ride out crises, against bots or online with 2–4 players. A shared weekly challenge has its own leaderboard. In Vietnamese, English and Japanese.",
       "href": "https://thangldw.github.io/bizroll/",
       "catalogGroup": "experiments"
     },
