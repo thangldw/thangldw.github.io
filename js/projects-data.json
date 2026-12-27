@@ -76,7 +76,7 @@
     {
       "id": "fumint",
       "title": "Fumint",
-      "description": "Check Vietnamese, Japanese and English text offline from the CLI, editors, browser or CI, with nothing leaving your device.",
+      "description": "Check spelling, grammar and style in Vietnamese, Japanese and English, even mixed in one text, and fix mistakes with a click. Write in its web app, or use it in your browser, VS Code, Obsidian and the command line. Your text never leaves your device.",
       "href": "https://github.com/thangldw/fumint",
       "catalogGroup": "engineering"
     },
