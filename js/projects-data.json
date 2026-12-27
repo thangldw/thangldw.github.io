@@ -91,7 +91,7 @@
     {
       "id": "igo",
       "title": "Igo",
-      "description": "Learn Go in Vietnamese with 18 lessons and 210 training problems, play bots up to a browser-based KataGo AI, and review games.",
+      "description": "Learn Go from scratch in Vietnamese, about 30 minutes a day over a six-month plan: 18 lessons, 1,356 training problems, and games against bots up to a KataGo AI running in the browser. Your worst moves come back as practice cards. Plays offline, with no account.",
       "href": "https://thangldw.github.io/igo/",
       "catalogGroup": "learning"
     },
