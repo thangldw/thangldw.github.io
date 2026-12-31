@@ -16,7 +16,7 @@ export function Moku({ mood = "happy" }) {
   const arms = { cheer: "M14 74L4 56M118 74l10-18", think: "M14 80L4 90M118 82q8 0-14-6" }[mood] || "M14 80L4 90M118 80l10 10";
   return (
     <svg className="moku" viewBox="-2 -5 136 129" aria-hidden="true">
-      <ellipse cx="66" cy="118" rx="50" ry="5" fill="var(--shade)" />
+      <ellipse cx="66" cy="118" rx="50" ry="5" fill="var(--shade)" stroke="none" />
       <Line d={arms} width={9} color={WOOD} />
       <Line d="M66 36q-1-10 2-18" color="var(--line)" />
       <path d="M67 25q-20 3-23-13 19-3 23 13z" fill="var(--face-left)" />

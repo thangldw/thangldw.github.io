@@ -11,10 +11,12 @@ html:has(.moku-app) { scroll-padding-bottom: 120px; }
 
 /* Opening section on paper, as on Apps and Community. */
 .moku-app .page-top { padding-bottom: 0; }
-.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.hero > div { min-width: 0; }
-.hero > .moku { flex: none; width: 128px; }
-.hero .page-lead { min-height: 1.65em; }
+.moku-app .page-title { font-size: clamp(28px, 3.6vw, 46px); }
+/* The mascot says the lead line, so the title keeps the full width. */
+.speech { display: flex; align-items: center; gap: 22px; margin-top: 20px; }
+.speech .moku { flex: none; width: 88px; }
+.speech .page-lead { position: relative; min-width: 0; margin: 0; padding: 12px 18px; border: 1px solid var(--faint); border-radius: 4px; background: var(--page); color: var(--ink); text-wrap: pretty; }
+.speech .page-lead::before { content: ""; position: absolute; top: calc(50% - 6px); left: -7px; width: 12px; height: 12px; border: solid var(--faint); border-width: 0 0 1px 1px; background: var(--page); transform: rotate(45deg); }
 .goals { display: grid; margin-top: 26px; }
 .goals > b { font-size: 15px; font-weight: 450; color: var(--soft); }
 .goals > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 8px; }
@@ -99,6 +101,10 @@ html:has(.moku-app) { scroll-padding-bottom: 120px; }
 .climbed { stroke: var(--on-left); }
 .flag-cloth { fill: var(--face-top); stroke: var(--line); }
 .reached .flag-cloth { fill: var(--on-left); }
+/* On dark paper Moku stays a pale block with a dark face, like the inked-in parts of the site's drawings. */
+@media screen {
+  html[data-theme="dark"] .moku-app .moku { --ink: #14243d; --face-top: #eaf0f6; --face-left: #c3d2e6; --face-right: #a9bdd6; --line: #8ea6c4; --faint: #8ea6c4; --on-top: #5c7dae; --on-left: #5c7dae; --on-line: #c3d2e6; }
+}
 .moku [fill]:not([fill="none"], [stroke]) { stroke: var(--line); stroke-width: 1.2; }
 .climber { position: absolute; width: 14.5%; transform: translate(-50%, -94%); transition: left .7s ease-in-out, top .7s ease-in-out; }
 .climber .moku { display: block; width: 100%; }
@@ -176,10 +182,9 @@ html[data-theme="dark"] .moku-app :is(.primary, .done):hover { color: var(--on-l
   .resume-home:has(.phone-bar) { padding-bottom: 84px; }
   .moku-app { padding-bottom: 28px; }
   .moku-app .page-top { padding-top: 20px; }
-  .hero { gap: 12px; }
-  .hero > .moku { width: 76px; }
-  .hero .page-title { font-size: 28px; }
-  .hero .page-lead { margin-top: 8px; font-size: 16px; }
+  .speech { gap: 16px; margin-top: 14px; }
+  .speech .moku { width: 68px; }
+  .speech .page-lead { padding: 10px 14px; font-size: 16px; }
   .goals { margin-top: 16px; }
   .goals > div { gap: 0 14px; }
   .goals button { font-size: 15px; }
@@ -200,7 +205,7 @@ html[data-theme="dark"] .moku-app :is(.primary, .done):hover { color: var(--on-l
 .moku-eye { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .moku-eye { animation: blink 4.5s infinite; }
-  .hero > .moku { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  .speech .moku { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
   .question.open .q-icon { animation: hop .5s ease-out; }
   .mark.fresh .seal { animation: ink .75s; }
   .mark.fresh .moku { animation: press .75s; }

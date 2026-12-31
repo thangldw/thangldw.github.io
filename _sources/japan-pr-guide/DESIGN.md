@@ -41,6 +41,7 @@ Vietnamese, English and Simplified Chinese, one at a time. The first visit follo
 
 - Moku is a low, wide wooden stamp block with a sprout, a cherry blossom and an ink base. Do not make it tall or round-headed. Do not rename it "Pon".
 - The page follows the portfolio's ink theme (`/css/city.css`), loaded in the same order as on Apps. Never declare a palette here: use its variables. Hairlines, 4px corners, no cards, gradients or shadows. The only strong colour is the inked-in part: the climbed path, points stamps, chosen answers and "met".
+- Moku says the lead line in a speech box under the title; the title keeps the full width and stays on one line on desktop. In the dark theme Moku is a pale block with a dark face, never a dark block.
 - Statuses differ by mark and weight, not by hue.
 - The mountain's height is the score: station 7 is 70 points, station 8 is 80. Station 8 shows only for permanent residence.
 - Type comes from the site (Inter). Controls are at least 44px high. No horizontal scrolling from 320px up.

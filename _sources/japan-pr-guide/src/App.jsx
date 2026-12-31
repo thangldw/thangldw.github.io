@@ -181,12 +181,9 @@ export function App() {
       <LanguageMenu label={copy.ui.language} lang={lang} onChange={changeLanguage} />
       <div className="page-top">
         <header className="hero">
-          <div>
-            {step === "score" ? null : <button className="plain" onClick={() => go("score")} type="button">{copy.ui.backToScore}</button>}
-            <h1 className="page-title" ref={heading} tabIndex={-1}>{step === "score" ? copy.ui.heading : copy.steps[step]}</h1>
-            <p className="page-lead" role="status">{typeof said === "function" ? said(speech[1] === "reach70" ? copy.goals[goal].short : speech[2]) : said}</p>
-          </div>
-          <Moku mood={speech[0]} />
+          {step === "score" ? null : <button className="plain" onClick={() => go("score")} type="button">{copy.ui.backToScore}</button>}
+          <h1 className="page-title" ref={heading} tabIndex={-1}>{step === "score" ? copy.ui.heading : copy.steps[step]}</h1>
+          <div className="speech"><Moku mood={speech[0]} /><p className="page-lead" role="status">{typeof said === "function" ? said(speech[1] === "reach70" ? copy.goals[goal].short : speech[2]) : said}</p></div>
         </header>
         <div aria-label={copy.ui.goalAsk} className="goals" role="group">
           <b>{copy.ui.goalAsk}</b>
