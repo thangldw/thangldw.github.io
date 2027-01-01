@@ -14,7 +14,7 @@ The tool serves three purposes, and the first question asks which: Kodo 1 (é«˜åº
 
 - 80+ points today but fewer than 80 a year ago leads to the three-year route, never to a dead end.
 - An unanswered salary is not reported as a salary below the minimum.
-- Permanent residence shows "Your conditions" (`src/domain/requirements.js`) instead of a tick list. Unanswered is never shown as missing, and household income and expected pension are always "judge yourself" because their levels are not published.
+- Permanent residence shows "Your conditions" (`src/domain/requirements.js`) instead of a tick list. Unanswered is never shown as missing, and household income and expected pension are always "judge yourself" because their levels are not published. Never invent a threshold for either. Source: the published answers to the public comments (e-Gov, seqNo=0000321729).
 - The April 2027 rules go by filing date (part 6 of the guideline revised 1 October 2026): applications filed from 1 April 2027. Income and public burden also apply to applications filed in the six months before and still pending. Japanese ability is not considered on the HSP route. Show both sides of the date and let the reader decide; do not advise when to file.
 - Documents follow the official tables: people who hold HSP status do not submit the past points table.
 - All stages are always reachable. The stage lives in the URL hash, so the browser's Back button works.
