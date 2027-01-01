@@ -13,7 +13,7 @@ const copy = {
 };
 const groups = ['engineering', 'utilities', 'learning', 'experiments'];
 // Projects with a screenshot in assets/shots/; the others show their name.
-const shots = new Set(['ragops', 'maintainer-desk', 'proofline', 'fumint', 'kakeflow', 'japan-pr-guide', 'macinity', 'thrum', 'bjt', 'igo', 'claude-cert', 'it-cert', 'pmp', 'biz-cert', 'jetrise', 'bizroll', 'bluestrait', 'stormfinal', 'hinata']);
+const shots = new Set(['ragops', 'mandarin-tone-model', 'maintainer-desk', 'proofline', 'fumint', 'kakeflow', 'japan-pr-guide', 'macinity', 'thrum', 'kowairo', 'bjt', 'igo', 'claude-cert', 'it-cert', 'pmp', 'biz-cert', 'jetrise', 'bizroll', 'bluestrait', 'stormfinal', 'hinata']);
 const mouse = matchMedia('(hover: hover)');
 const section = document.getElementById('apps');
 const library = document.getElementById('catalog');
