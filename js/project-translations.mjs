@@ -1,6 +1,6 @@
 export const projectTranslations = {
  vi: {
-  'japan-pr-guide': 'Tính điểm Kodo, chuẩn bị xin Kodo 1, Kodo 2 hoặc vĩnh trú Nhật, in checklist giấy tờ. Có tiếng Việt, Anh, Trung.',
+  'japan-pr-guide': 'Tính điểm Kodo và chuẩn bị xin Kodo 1, Kodo 2 hoặc vĩnh trú Nhật. Với vĩnh trú, nhập ngày dự định nộp để biết điều kiện nào áp dụng, còn thiếu gì và điều gì thay đổi từ 01/04/2027. Có danh sách giấy tờ cần gom, in ra thành checklist. Dùng bằng tiếng Việt, Anh, Trung; câu trả lời chỉ nằm trên máy bạn.',
   jetrise: 'Game xây dựng hãng hàng không, từ hai máy bay đến hãng toàn cầu, trên địa cầu 3D. Mua và thuê máy bay, mở tuyến giữa khoảng 4.000 sân bay thật, xếp lịch tuần cả đội bay trên một trục thời gian và chạy tối đa bảy ngày một lần, với đối thủ AI tùy chọn. Hỗ trợ tiếng Việt, Anh, Nhật; lưu tiến trình trên thiết bị.',
   bizroll: 'Trò chơi bàn cờ xây đế chế thành phố, mỗi ván một bàn cờ mới. Mua, đấu giá và nâng cấp tài sản, xây kỳ quan cho từng khu, góp cổ phần vào đối thủ và vượt qua khủng hoảng; chơi với bot hoặc online 2–4 người. Có thử thách chung mỗi tuần kèm bảng xếp hạng. Hỗ trợ tiếng Việt, Anh, Nhật.',
   bluestrait: 'Trò chơi không chiến 3D trên trình duyệt: 10 chiến dịch từ 1940 đến 2099, đấu át chủ bài, sinh tồn và phi vụ hằng ngày. Chơi bằng bàn phím, cảm ứng hoặc tay cầm, cả khi ngoại tuyến; có tiếng Việt, Anh, Nhật.',
@@ -22,7 +22,7 @@ export const projectTranslations = {
   thrum: 'Facebook Messenger trong cửa sổ riêng trên máy tính, không có bảng tin. Dùng nhiều tài khoản cùng lúc, đặt giờ tắt thông báo, khóa ứng dụng và chuyển cài đặt sang máy khác. Có cho macOS, Windows và Linux.'
  },
  ja: {
-  'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請準備と書類チェックリストの印刷ができるガイド。英語・ベトナム語・中国語対応。',
+  'japan-pr-guide': '高度専門職ポイントを計算し、高度専門職1号・2号や永住の申請を準備するガイド。永住では、申請予定日を入れると、適用される要件、足りない点、2027年4月1日からの変更点がわかります。必要書類はチェックリストとして印刷可能。英語・ベトナム語・中国語対応。回答は端末の外に出ません。',
   jetrise: '2機から世界的な航空会社へ育てる経営ゲーム。3Dの地球儀に自社の路線網と便が映ります。機材の購入・リース、実在する約4,000空港を結ぶ路線の開設、全機の1週間を一本の時間軸で組むスケジュール、最大7日間の連続運航。AI競合2社は任意で追加できます。ベトナム語・英語・日本語に対応し、進行状況は端末に保存されます。',
   bizroll: '毎回変わる盤面で都市の帝国を築くボードゲーム。物件の購入・競売・強化、地区ごとの名所の建設、ライバルへの出資で資産を増やし、危機を乗り越えます。ボット対戦と2〜4人のオンライン対戦に対応。全員が同じ盤面で競う週替わりチャレンジにはランキングも。ベトナム語・英語・日本語。',
   bluestrait: 'ブラウザーで遊ぶ3D空戦ゲーム。1940年から2099年まで10のキャンペーン、エース対決、サバイバル、デイリー出撃を収録。キーボード、タッチ、ゲームパッドに対応し、オフラインでも遊べます。英語・ベトナム語・日本語対応。',
@@ -44,7 +44,7 @@ export const projectTranslations = {
   thrum: 'Facebook Messengerを専用ウィンドウで使えるデスクトップアプリ。ニュースフィードは表示しません。複数アカウントの同時利用、通知を止める時間帯の設定、アプリロック、別のパソコンへの設定の移行に対応。macOS・Windows・Linux対応。'
  },
  zh: {
-  'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请，并可打印材料清单。支持中文、英文和越南文。',
+  'japan-pr-guide': '计算日本高度人才积分，准备高度1号、高度2号或永住申请。申请永住时，输入计划提交日期，即可查看适用哪些条件、还缺什么，以及2027年4月1日起的变化。列出所需材料，并可打印成清单。支持中文、英文和越南文，答案只保留在你的设备上。',
   jetrise: '从两架飞机起步，发展为全球航空公司，并在 3D 地球上查看航线网络与航班。购买或租赁飞机，在约 4,000 个真实机场之间开通航线，在同一条时间轴上安排整个机队的一周，一次最多运行七天，还可选择与 AI 对手竞争。支持越南语、英语和日语，进度保存在本地设备。',
   bizroll: '在每局都不同的棋盘上打造城市帝国：购买、拍卖和升级地产，为各街区建造奇观，入股对手，并挺过危机。可与机器人对战，或 2–4 人联机。每周挑战让所有人使用同一棋盘，并设有排行榜。支持越南语、英语和日语。',
   bluestrait: '浏览器 3D 空战游戏：从 1940 年到 2099 年的 10 场战役、王牌对决、生存模式与每日出击。支持键盘、触屏和手柄，可离线游玩，提供英语、越南语和日语。',
