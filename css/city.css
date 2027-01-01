@@ -167,7 +167,7 @@ button.line{width:100%;border-width:1px 0 0;border-radius:0;background:none;font
 .coffee-ways button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 .coffee-way{display:grid;justify-items:center}.coffee-way[hidden]{display:none}
 .coffee-way>img,.coffee-way .support-qr-crop{width:204px;height:204px;padding:12px;border-radius:4px;background:#fff}
-.coffee-way .support-qr-crop{padding:0;display:grid;place-items:center}
+.coffee-way .support-qr-crop{padding:0;display:grid;place-content:center}
 .coffee-way .support-qr-crop img{width:220px;max-width:none;height:220px;clip-path:inset(20px)}
 .coffee-way p{margin-top:8px;color:var(--soft);font-size:14px;text-align:center}
 .coffee-go{display:grid;place-items:center;width:100%;min-height:46px;margin-top:16px;border-radius:4px;background:var(--ink);color:var(--page);font-weight:550;text-decoration:none}

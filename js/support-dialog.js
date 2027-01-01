@@ -98,10 +98,14 @@
     dialog.querySelectorAll('.coffee-ways button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.way === way)); });
     dialog.querySelectorAll('.coffee-way').forEach(function (section) { section.hidden = section.dataset.way !== way; });
   }
-  function syncCoffee(dialog, trigger, language, shared) {
+  function syncCoffee(dialog, triggers, language, shared) {
     var copy = coffeeCopy[language] || coffeeCopy.en;
-    trigger.setAttribute('aria-label', copy.title);
-    trigger.title = copy.title;
+    triggers.forEach(function (trigger) {
+      var text = trigger.querySelector('span');
+      if (text) text.textContent = copy.title;
+      trigger.setAttribute('aria-label', copy.title);
+      trigger.title = copy.title;
+    });
     if (!dialog) return;
     var set = function (selector, text) { dialog.querySelector(selector).textContent = text; };
     dialog.lang = coffeeCopy[language] ? document.documentElement.lang : 'en';
@@ -127,7 +131,8 @@
     if (document.getElementById("supportDialog") || document.querySelector(".support-work") || (document.querySelector("[data-support-open]") && !customTriggers.length)) return;
 
     var slot = document.getElementById('supportSlot');
-    var coffee = Boolean(slot && !customTriggers.length && slot.getAttribute('data-support') === 'coffee');
+    // Coffee style: a header slot asks with data-support="coffee", a page with its own buttons with data-support-shared="coffee".
+    var coffee = customTriggers.length ? document.body.getAttribute('data-support-shared') === 'coffee' : Boolean(slot && slot.getAttribute('data-support') === 'coffee');
     var trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "support-floating-trigger";
@@ -177,8 +182,8 @@
     function syncSupportLanguage() {
       var language = document.documentElement.lang.toLowerCase().split('-')[0];
       var copy = supportCopy[language] || supportCopy.en;
-      if (coffee) { syncCoffee(dialog, trigger, language, copy); return; }
       var buttons = customTriggers.length ? customTriggers : [trigger];
+      if (coffee) { syncCoffee(dialog, buttons, language, copy); return; }
       buttons.forEach(function (button) {
         var text = button.querySelector('span');
         if (text) text.textContent = copy.trigger;
