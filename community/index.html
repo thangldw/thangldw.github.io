@@ -52,6 +52,7 @@
       <section><h2 data-home="securityTitle">Security reports</h2><ul>
         <li><a class="line" href="#advisory-docling">Docling<span>1</span></a></li>
         <li><a class="line" href="#advisory-misskey">Misskey<span>1</span></a></li>
+        <li><a class="line" href="#advisory-optuna">Optuna<span>2</span></a></li>
       </ul></section>
       <section><h2 data-home="prsTitle">Merged pull requests</h2><ul>
         <li><a class="line" href="#repo-rea" aria-current="true">REA<span>7</span></a></li>
@@ -71,6 +72,10 @@
       </section>
       <section class="repo" id="advisory-misskey"><header><h3><a href="https://github.com/misskey-dev/misskey">Misskey</a></h3><p class="repo-desc">Open-source microblogging platform; coordinated disclosure published by the maintainers.</p></header>
         <details class="pr-row" id="ghsa-jhp7-h62x-pr6h" name="advisory-misskey-items" open><summary><span data-copy="ghsaMisskeyTitle">Improper access control on non-public clips</span></summary><p class="integration"><span data-copy="ghsaMisskeySeverity">Moderate · CVSS 4.0 · CWE-862 · no CVE</span></p><p><b data-copy="problem">Problem</b><span data-copy="ghsaMisskeyProblem">Missing permission checks let unauthenticated users read limited data about non-public clips. Affected Misskey 2024.9.0 and later, before 2026.11.1.</span></p><p><b data-copy="fix">Fix</b><span data-copy="ghsaMisskeyFix">Fixed by the maintainers in 2026.11.1.</span></p><p><b data-copy="disclosure">Disclosure</b><span data-copy="ghsaMisskeyDisclosure">Published by the maintainers on 2026-12-06. Credited as reporter.</span></p><a class="pane-link" href="https://github.com/misskey-dev/misskey/security/advisories/GHSA-jhp7-h62x-pr6h">GHSA-jhp7-h62x-pr6h</a></details>
+      </section>
+      <section class="repo" id="advisory-optuna"><header><h3><a href="https://github.com/optuna/optuna-dashboard">Optuna</a></h3><p class="repo-desc">Dashboard and JupyterLab extension for hyperparameter optimisation; fixed and disclosed by the maintainers.</p></header>
+        <details class="pr-row" id="optuna-auth" name="advisory-optuna-items" open><summary><span data-copy="optunaAuthTitle">Missing authentication in the JupyterLab extension</span></summary><p class="integration"><span data-copy="optunaPending">Advisory announced by the maintainers, not yet published</span></p><p><b data-copy="problem">Problem</b><span data-copy="optunaAuthProblem">Most endpoints under /jupyterlab-optuna/ did not enforce Jupyter Server’s authentication. Once a user had opened a storage, anyone able to reach the server could read or modify its studies without logging in. Affected jupyterlab-optuna 0.3.0 and earlier.</span></p><p><b data-copy="fix">Fix</b><span data-copy="optunaAuthFix">Fixed by the maintainers in jupyterlab-optuna 0.3.1: unauthenticated requests are rejected with a 403 response.</span></p><p><b data-copy="disclosure">Disclosure</b><span data-copy="optunaAuthDisclosure">Disclosed in the release notes of 2026-12-28. Thanked for reporting it; stebo85 reported it independently and proposed a fix.</span></p><a class="pane-link" href="https://github.com/optuna/optuna-dashboard/releases/tag/jupyterlab-v0.3.1" data-copy="optunaRelease">Release notes 0.3.1</a></details>
+        <details class="pr-row" id="optuna-xss" name="advisory-optuna-items"><summary><span data-copy="optunaXssTitle">Stored cross-site scripting through artifacts</span></summary><p class="integration"><span data-copy="optunaPending">Advisory announced by the maintainers, not yet published</span></p><p><b data-copy="problem">Problem</b><span data-copy="optunaXssProblem">Scripts in HTML or SVG artifacts could run on the Jupyter server’s origin when a logged-in user opened the artifact URL directly, which could lead to command execution on the server. Affected jupyterlab-optuna 0.3.0 and earlier.</span></p><p><b data-copy="fix">Fix</b><span data-copy="optunaXssFix">Fixed by the maintainers in jupyterlab-optuna 0.3.1: artifacts are served with a sandboxed Content Security Policy.</span></p><p><b data-copy="disclosure">Disclosure</b><span data-copy="optunaXssDisclosure">Disclosed in the release notes of 2026-12-28. Thanked for reporting it.</span></p><a class="pane-link" href="https://github.com/optuna/optuna-dashboard/releases/tag/jupyterlab-v0.3.1" data-copy="optunaRelease">Release notes 0.3.1</a></details>
       </section>
       </div>
       <div id="merged">
@@ -115,6 +120,6 @@
 </main>
 <footer class="home-foot"><p class="footer-signature"><span>Crafted with care, stay steadfast, stay free</span> <span>© <a href="https://thangldw.github.io/">Thang Luu</a></span></p></footer>
 <script type="module" src="/js/homepage.js?v=0ba9bb5d"></script>
-<script type="module" src="/js/community-section.mjs?v=c2c2e488"></script>
+<script type="module" src="/js/community-section.mjs?v=91612f9a"></script>
 </body>
 </html>

@@ -68,5 +68,15 @@ export default {
   "ghsaMisskeySeverity": "中危 · CVSS 4.0 · CWE-862 · 暂无 CVE",
   "ghsaMisskeyProblem": "缺少权限检查，未认证用户可读取非公开 Clip 的部分数据。影响 Misskey 2024.9.0 及之后、2026.11.1 之前的版本。",
   "ghsaMisskeyFix": "维护者在 2026.11.1 中修复。",
-  "ghsaMisskeyDisclosure": "由维护者于 2026-12-06 公布。署名为报告者。"
+  "ghsaMisskeyDisclosure": "由维护者于 2026-12-06 公布。署名为报告者。",
+  "optunaAuthTitle": "JupyterLab 扩展缺少身份验证",
+  "optunaPending": "维护者已预告安全公告，尚未发布",
+  "optunaAuthProblem": "/jupyterlab-optuna/ 下的大多数端点没有执行 Jupyter Server 的身份验证。用户打开存储后，任何能访问该服务器的人无需登录即可读取或修改其中的 study。影响 jupyterlab-optuna 0.3.0 及更早版本。",
+  "optunaAuthFix": "维护者在 jupyterlab-optuna 0.3.1 中修复：未经身份验证的请求会被以 403 拒绝。",
+  "optunaAuthDisclosure": "在 2026-12-28 的发布说明中公开，并致谢报告者；stebo85 也独立报告了该问题并提出修复方案。",
+  "optunaXssTitle": "通过 artifact 触发的存储型 XSS",
+  "optunaXssProblem": "已登录用户直接打开 artifact 的 URL 时，HTML 或 SVG 中的脚本可能在 Jupyter 服务器的源上运行，并可能导致在服务器上执行命令。影响 jupyterlab-optuna 0.3.0 及更早版本。",
+  "optunaXssFix": "维护者在 jupyterlab-optuna 0.3.1 中修复：以带 sandbox 的 Content Security Policy 提供 artifact。",
+  "optunaXssDisclosure": "在 2026-12-28 的发布说明中公开，并致谢报告者。",
+  "optunaRelease": "0.3.1 发布说明"
 };

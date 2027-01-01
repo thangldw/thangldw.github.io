@@ -68,5 +68,15 @@ export default {
   "ghsaMisskeySeverity": "中程度 · CVSS 4.0 · CWE-862 · CVEなし",
   "ghsaMisskeyProblem": "権限チェックが欠けていたため、未認証のユーザーが非公開クリップに関する限られたデータを読み取れました。影響は Misskey 2024.9.0 以降、2026.11.1 より前です。",
   "ghsaMisskeyFix": "メンテナーが 2026.11.1 で修正。",
-  "ghsaMisskeyDisclosure": "メンテナーが2026-12-06に公開。報告者としてクレジット。"
+  "ghsaMisskeyDisclosure": "メンテナーが2026-12-06に公開。報告者としてクレジット。",
+  "optunaAuthTitle": "JupyterLab拡張機能の認証欠如",
+  "optunaPending": "メンテナーがアドバイザリの公開を予告、現時点では未公開",
+  "optunaAuthProblem": "/jupyterlab-optuna/ 以下のほとんどのエンドポイントで Jupyter Server の認証が適用されていませんでした。ユーザーがストレージを開いた後は、サーバーに到達できる誰もがログインせずに study を読み取り・変更できました。影響は jupyterlab-optuna 0.3.0 以前。",
+  "optunaAuthFix": "メンテナーが jupyterlab-optuna 0.3.1 で修正：未認証のリクエストを403で拒否。",
+  "optunaAuthDisclosure": "2026-12-28のリリースノートで公開。報告者として謝辞に記載。stebo85も独立して報告し、修正を提案。",
+  "optunaXssTitle": "アーティファクト経由の格納型XSS",
+  "optunaXssProblem": "ログイン済みユーザーがアーティファクトのURLを直接開くと、HTMLやSVG内のスクリプトがJupyterサーバーのオリジンで実行され、サーバー上でのコマンド実行につながる可能性がありました。影響は jupyterlab-optuna 0.3.0 以前。",
+  "optunaXssFix": "メンテナーが jupyterlab-optuna 0.3.1 で修正：アーティファクトを sandbox 付きの Content Security Policy で配信。",
+  "optunaXssDisclosure": "2026-12-28のリリースノートで公開。報告者として謝辞に記載。",
+  "optunaRelease": "リリースノート 0.3.1"
 };

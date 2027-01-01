@@ -68,5 +68,15 @@ export default {
   "ghsaMisskeySeverity": "Mức vừa · CVSS 4.0 · CWE-862 · chưa có CVE",
   "ghsaMisskeyProblem": "Thiếu kiểm tra quyền khiến người dùng chưa xác thực đọc được một phần dữ liệu về các clip không công khai. Ảnh hưởng Misskey 2024.9.0 trở lên, trước 2026.11.1.",
   "ghsaMisskeyFix": "Maintainer sửa ở 2026.11.1.",
-  "ghsaMisskeyDisclosure": "Maintainer công bố ngày 2026-12-06. Được ghi nhận là người báo cáo."
+  "ghsaMisskeyDisclosure": "Maintainer công bố ngày 2026-12-06. Được ghi nhận là người báo cáo.",
+  "optunaAuthTitle": "Thiếu xác thực trong tiện ích JupyterLab",
+  "optunaPending": "Maintainer đã báo sẽ có advisory, chưa công bố",
+  "optunaAuthProblem": "Phần lớn endpoint dưới /jupyterlab-optuna/ không áp dụng xác thực của Jupyter Server. Sau khi một người dùng mở storage, bất kỳ ai truy cập được máy chủ đều có thể đọc hoặc sửa các study trong đó mà không cần đăng nhập. Ảnh hưởng jupyterlab-optuna 0.3.0 trở về trước.",
+  "optunaAuthFix": "Maintainer sửa ở jupyterlab-optuna 0.3.1: yêu cầu chưa xác thực bị từ chối với mã 403.",
+  "optunaAuthDisclosure": "Công bố trong ghi chú phát hành ngày 2026-12-28. Được cảm ơn vì đã báo cáo; stebo85 cũng báo cáo độc lập và đề xuất bản sửa.",
+  "optunaXssTitle": "XSS lưu trữ qua artifact",
+  "optunaXssProblem": "Script trong artifact HTML hoặc SVG có thể chạy trên origin của máy chủ Jupyter khi người dùng đã đăng nhập mở thẳng URL của artifact, và có thể dẫn tới thực thi lệnh trên máy chủ. Ảnh hưởng jupyterlab-optuna 0.3.0 trở về trước.",
+  "optunaXssFix": "Maintainer sửa ở jupyterlab-optuna 0.3.1: artifact được trả về kèm Content Security Policy dạng sandbox.",
+  "optunaXssDisclosure": "Công bố trong ghi chú phát hành ngày 2026-12-28. Được cảm ơn vì đã báo cáo.",
+  "optunaRelease": "Ghi chú phát hành 0.3.1"
 };
