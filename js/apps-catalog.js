@@ -1,15 +1,15 @@
 // Apps page: all projects listed by group, with a screenshot and description of the chosen one beside them.
 // Page chrome (document language, title, theme label, skip link) is owned by homepage.js.
 import { locales } from './home-locales.mjs?v=2a351d53';
-import { projectTranslations } from './project-translations.mjs?v=a9aa9f07';
+import { projectTranslations } from './project-translations.mjs?v=1b366ecc';
 import { readingPane, wide } from './reading-pane.mjs?v=5834de6a';
 import { bindLocaleSwitch } from './site-locale.mjs?v=f63150a3';
 
 const copy = {
- en: {"intro":"Tools, utilities, study apps and games I built. The engineering tools link to their source and README on GitHub.","loading":"Loading projects…","failed":"Projects could not be loaded.","retry":"Try again","source":"View source","open":"Open app","names":["Engineering","Utilities","Learning","Games and experiments"]},
- vi: {"intro":"Công cụ, tiện ích, ứng dụng học tập và trò chơi do tôi xây dựng. Các công cụ kỹ thuật liên kết thẳng tới mã nguồn và README trên GitHub.","loading":"Đang tải dự án…","failed":"Không tải được danh sách dự án.","retry":"Thử lại","source":"Xem mã nguồn","open":"Mở ứng dụng","names":["Kỹ thuật","Tiện ích","Học tập","Trò chơi và thử nghiệm"]},
- ja: {"intro":"自作のツール、ユーティリティ、学習アプリ、ゲーム。エンジニアリング系ツールはGitHubのソースとREADMEに直接リンクしています。","loading":"読み込み中…","failed":"プロジェクトを読み込めませんでした。","retry":"再試行","source":"ソースを見る","open":"アプリを開く","names":["エンジニアリング","ユーティリティ","学習","ゲームと実験"]},
- zh: {"intro":"我构建的工具、实用程序、学习应用和游戏。工程类工具直接链接到 GitHub 上的源码和 README。","loading":"正在加载项目…","failed":"无法加载项目列表。","retry":"重试","source":"查看源码","open":"打开应用","names":["工程","实用工具","学习","游戏与实验"]}
+ en: {"intro":"Tools, utilities, study apps and games I built. The engineering tools link to their source and README on GitHub or Hugging Face.","loading":"Loading projects…","failed":"Projects could not be loaded.","retry":"Try again","source":"View source","model":"View on Hugging Face","open":"Open app","names":["Engineering","Utilities","Learning","Games and experiments"]},
+ vi: {"intro":"Công cụ, tiện ích, ứng dụng học tập và trò chơi do tôi xây dựng. Các công cụ kỹ thuật liên kết thẳng tới mã nguồn và README trên GitHub hoặc Hugging Face.","loading":"Đang tải dự án…","failed":"Không tải được danh sách dự án.","retry":"Thử lại","source":"Xem mã nguồn","model":"Xem trên Hugging Face","open":"Mở ứng dụng","names":["Kỹ thuật","Tiện ích","Học tập","Trò chơi và thử nghiệm"]},
+ ja: {"intro":"自作のツール、ユーティリティ、学習アプリ、ゲーム。エンジニアリング系ツールはGitHubまたはHugging FaceのソースとREADMEに直接リンクしています。","loading":"読み込み中…","failed":"プロジェクトを読み込めませんでした。","retry":"再試行","source":"ソースを見る","model":"Hugging Faceで見る","open":"アプリを開く","names":["エンジニアリング","ユーティリティ","学習","ゲームと実験"]},
+ zh: {"intro":"我构建的工具、实用程序、学习应用和游戏。工程类工具直接链接到 GitHub 或 Hugging Face 上的源码和 README。","loading":"正在加载项目…","failed":"无法加载项目列表。","retry":"重试","source":"查看源码","model":"在 Hugging Face 查看","open":"打开应用","names":["工程","实用工具","学习","游戏与实验"]}
 };
 const groups = ['engineering', 'utilities', 'learning', 'experiments'];
 // Projects with a screenshot in assets/shots/; the others show their name.
@@ -39,8 +39,8 @@ function entriesOf(group) {
 function preview(view, entry) {
  const project = entry.members.find(p => p.id === chosen) || entry.members[0];
  chosen = project.id;
- const c = copy[lang], source = /^https:\/\/github\.com\//.test(project.href);
- const action = make('a', { className: 'pane-link', href: project.href, textContent: source ? c.source : c.open });
+ const c = copy[lang], host = new URL(project.href, location.href).hostname;
+ const action = make('a', { className: 'pane-link', href: project.href, textContent: host === 'github.com' ? c.source : host === 'huggingface.co' ? c.model : c.open });
  action.setAttribute('aria-label', `${action.textContent}: ${project.title}`);
  view.replaceChildren(
   shots.has(project.id) ? make('img', { src: `/assets/shots/${project.id}.webp`, width: 1200, height: 750, alt: '' }) : make('div', { className: 'no-shot', textContent: project.title }),

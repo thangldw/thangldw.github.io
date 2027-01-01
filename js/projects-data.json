@@ -96,6 +96,13 @@
       "catalogGroup": "learning"
     },
     {
+      "id": "mandarin-tone-model",
+      "title": "Mandarin Tone Model",
+      "description": "An open speech model for pronunciation feedback in Mandarin: it hears which pinyin initial, final and tone was spoken. Fine-tuned from wav2vec2 on about 300 hours of speech, it recognises 96.6% of tones in native speech it was not trained on. It catches fewer errors from learners, so do not use it as the only judge. Runs with transformers, or as a 4-bit ONNX file in apps and browsers. Used by Kowairo. Apache-2.0.",
+      "href": "https://huggingface.co/thangldw/wav2vec2-large-chinese-pinyin-tone-phoneme-ctc",
+      "catalogGroup": "engineering"
+    },
+    {
       "id": "kowairo",
       "title": "Kowairo",
       "description": "Practise Japanese pitch accent, Mandarin tones and English stress with per-sound scoring, shadowing and dictation, all analysed on your computer.",
