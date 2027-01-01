@@ -43,7 +43,7 @@ describe("languages", () => {
     await language(user, "中文");
     expect(screen.getByRole("heading", { level: 1, name: "准备材料" })).toBeInTheDocument();
     expect(score()).toBe("75");
-    expect(window.location.search).toBe("?lang=zh");
+    expect(window.location.pathname + window.location.search).toBe("/japan-pr-guide/zh/");
     expect(window.location.hash).toBe("#prepare");
   });
 });

@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(join(root, file), 'utf8');
-const pages = ['404.html', 'index.html', 'apps/index.html', 'community/index.html', 'japan-pr-guide/index.html'];
+const guidePages = ['japan-pr-guide/index.html', 'japan-pr-guide/vi/index.html', 'japan-pr-guide/zh/index.html'];
+const pages = ['404.html', 'index.html', 'apps/index.html', 'community/index.html', ...guidePages];
 
 test('shared header, footer and asset versions are in sync', () => {
   try {
@@ -189,4 +190,22 @@ test('community index counts match the entries it opens', () => {
     const repo = html.split(`id="${id}"`)[1].split('</section>')[0];
     assert.equal(repo.match(/class="pr-row"/g).length, Number(count), id);
   }
+});
+
+test('each language of the Japan guide can be found by search engines', () => {
+  const site = 'https://thangldw.github.io';
+  const urls = guidePages.map(page => `${site}/${page.replace('index.html', '')}`);
+  const titles = new Set();
+  guidePages.forEach((page, i) => {
+    const html = read(page);
+    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+    assert.ok(html.includes(`<link rel="canonical" href="${urls[i]}" />`), page);
+    for (const url of urls) assert.ok(html.includes(`hreflang="`) && html.includes(`href="${url}" />`), `${page}: ${url}`);
+    assert.ok(read('sitemap.xml').includes(`<loc>${urls[i]}</loc>`), `${urls[i]} missing from sitemap.xml`);
+    assert.equal(html.match(/<h1/g).length, 1, page);
+    assert.ok(html.split('<main')[1].replace(/<[^>]+>/g, '').length > 800, `${page} has no readable text before scripts run`);
+    assert.equal(JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1]).url, urls[i]);
+    assert.ok(existsSync(join(root, html.match(/og:image" content="https:\/\/thangldw\.github\.io\/([^"]+)"/)[1])), page);
+  });
+  assert.equal(titles.size, guidePages.length);
 });

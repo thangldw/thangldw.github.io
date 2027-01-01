@@ -1,7 +1,18 @@
 const date = (iso) => iso.split("-").reverse().join("/");
 
 export default {
-  meta: { title: "Japan Kodo & PR Guide: tính điểm Kodo và vĩnh trú Nhật", description: "Tính điểm Kodo (高度専門職), xem điều kiện xin Kodo 1, Kodo 2 và vĩnh trú Nhật, tìm trường được cộng điểm, in checklist giấy tờ." },
+  meta: { title: "Tính điểm Kodo, xin vĩnh trú Nhật 2027 | Japan Kodo & PR Guide", description: "Tính điểm Kodo (高度専門職) miễn phí, biết ngay đủ 70 hay 80 điểm để xin visa Kodo hoặc vĩnh trú Nhật. Xem điều kiện mới từ 01/04/2027 và in checklist giấy tờ. Không cần đăng ký." },
+  guide: {
+    title: "Hỏi đáp về Kodo và vĩnh trú Nhật", others: "Ngôn ngữ khác: ",
+    items: [
+      ["Cần bao nhiêu điểm để xin Kodo và vĩnh trú?", "Visa Kodo (高度専門職) cần từ 70 điểm. Trừ nhóm nghiên cứu, lương phải từ 3 triệu yên một năm.", "Với vĩnh trú (永住許可), giữ từ 70 điểm thì có thể xin sau 3 năm, giữ từ 80 điểm thì sau 1 năm, thay vì 10 năm như thông thường."],
+      ["Điểm Kodo tính từ những gì?", "Với nhóm chuyên môn, kỹ thuật: tiến sĩ 30 điểm, thạc sĩ 20, đại học 10. Kinh nghiệm từ 3 năm được 5 điểm, từ 10 năm được 20. Dưới 30 tuổi được 15 điểm, 30 đến 34 tuổi 10, 35 đến 39 tuổi 5. Lương từ 10 triệu yên được 40 điểm.", "Cộng thêm: tiếng Nhật N1 15 điểm, N2 10; tốt nghiệp đại học ở Nhật 10; trường đối tác Innovative Asia 10. Nhóm nghiên cứu và nhóm quản lý có bảng điểm riêng, công cụ ở trên tính cả ba nhóm."],
+      ["Không có visa Kodo, xin vĩnh trú bằng điểm được không?", "Được. Bạn có thể giữ visa khác, ví dụ visa kỹ sư, nếu chứng minh được mình đủ 70 điểm trong suốt 3 năm, hoặc đủ 80 điểm trong suốt 1 năm trước ngày nộp."],
+      ["Xin vĩnh trú từ 01/04/2027 có gì thay đổi?", "Hồ sơ nộp từ ngày này được xét thêm lương hưu dự kiến, hiểu biết về chế độ và quy tắc ở Nhật, việc đi học của con và thời gian vắng mặt dài. Thẻ cư trú 3 năm chỉ còn được chấp nhận trong một số trường hợp.", "Thu nhập xét theo cả hộ. Cơ quan xuất nhập cảnh không công bố mức cụ thể cho thu nhập và lương hưu."],
+      ["Đường Kodo có cần tiếng Nhật B1 không?", "Không. Hướng dẫn mới không xét mức B1 với người xin vĩnh trú qua đường điểm Kodo và gia đình của họ."],
+      ["Cần giấy tờ gì và phí bao nhiêu?", "Thường gồm bảng điểm kèm giấy tờ chứng minh, giấy thuế, hồ sơ lương hưu và bảo hiểm y tế, giấy xác nhận việc làm và giấy bảo lãnh. Bước Chuẩn bị hồ sơ lập danh sách theo trường hợp của bạn và in ra được.", "Từ 01/10/2026, phí vĩnh trú là 200.000 yên, chỉ đóng khi được cấp."],
+    ],
+  },
   date,
   ui: {
     language: "Ngôn ngữ", heading: "Leo núi cùng Moku tới Kodo và vĩnh trú", goalAsk: "Bạn muốn xin gì?", steps: "Các chặng",

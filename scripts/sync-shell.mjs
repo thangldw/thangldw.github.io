@@ -19,11 +19,14 @@ export const shellPages = {
   'community/index.html': 'localized',
   '404.html': 'localized',
   'japan-pr-guide/index.html': 'guide',
+  'japan-pr-guide/vi/index.html': 'guide',
+  'japan-pr-guide/zh/index.html': 'guide',
   '_sources/japan-pr-guide/index.html': 'guide',
 };
 // Pages whose /css and /js references are version-stamped (every published page).
 const stampedPages = [
-  '404.html', 'index.html', 'apps/index.html', 'community/index.html', 'japan-pr-guide/index.html',
+  '404.html', 'index.html', 'apps/index.html', 'community/index.html',
+  'japan-pr-guide/index.html', 'japan-pr-guide/vi/index.html', 'japan-pr-guide/zh/index.html',
 ];
 
 const read = file => readFileSync(join(root, file), 'utf8');

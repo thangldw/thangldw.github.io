@@ -175,6 +175,15 @@ html[data-theme="dark"] .moku-app :is(.primary, .done):hover { color: var(--on-l
 .news p { color: var(--soft); font-size: 15px; }
 .news p.soft { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 2px 0 6px; font-size: 14px; }
 .news a { color: var(--ink); }
+/* Answers below the tool, also present before the app starts. */
+.guide { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.guide h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -.02em; }
+.guide-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 64px; margin-top: 22px; }
+.guide h3 { font-size: 17px; font-weight: 600; }
+.guide p { margin-top: 6px; color: var(--soft); text-wrap: pretty; }
+.guide .guide-languages { margin-top: 24px; }
+.guide-languages a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 18px; color: var(--ink); font-weight: 550; }
+.app-space { min-height: 90vh; }
 .legal { margin-top: 36px; font-size: 14px; color: var(--soft); }
 .phone-bar, .print-sheet { display: none; }
 

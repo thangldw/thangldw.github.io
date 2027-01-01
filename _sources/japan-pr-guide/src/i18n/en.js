@@ -2,7 +2,18 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const date = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 export default {
-  meta: { title: "Japan Kodo & PR Guide: HSP points and permanent residence", description: "Count your Highly Skilled Professional (Kodo) points, check HSP 1, HSP 2 and permanent residence in Japan, look up bonus universities and print a document checklist." },
+  meta: { title: "Japan HSP Points Calculator and PR 2027 | Japan Kodo & PR Guide", description: "Free Highly Skilled Professional (HSP) points calculator. See whether you reach 70 or 80 points for the HSP visa or permanent residence in Japan, what changes from 1 April 2027, and print a document checklist. No sign-up." },
+  guide: {
+    title: "HSP and permanent residence in Japan: common questions", others: "Other languages: ",
+    items: [
+      ["How many points do I need for HSP and permanent residence?", "The Highly Skilled Professional (HSP, 高度専門職) visa needs 70 points or more. Except for researchers, pay must be at least ¥3 million a year.", "For permanent residence (永住許可), keeping 70 points or more lets you apply after 3 years, and 80 or more after 1 year, instead of the usual 10."],
+      ["What earns HSP points?", "For specialised and technical work: a doctorate is 30 points, a master's 20, a bachelor's 10. Experience earns 5 points from 3 years and 20 from 10 years. Under 30 earns 15 points, 30 to 34 earns 10, 35 to 39 earns 5. Pay of ¥10 million or more earns 40.", "On top: Japanese N1 is 15 points and N2 is 10, a degree from a Japanese university 10, an Innovative Asia partner university 10. Research and management have their own tables; the calculator above covers all three."],
+      ["Can I use points for permanent residence without an HSP visa?", "Yes. You can hold another status, such as an engineer visa, if you can show that you had 70 points throughout the 3 years before filing, or 80 points throughout the year before."],
+      ["What changes for permanent residence from 1 April 2027?", "Applications filed from that date are also judged on expected pension, knowledge of Japan's systems and rules, children's schooling and long absences. A 3-year residence card is accepted only in some cases.", "Income is judged for the whole household. The immigration agency does not publish the levels it uses for income and pension."],
+      ["Do I need Japanese at B1 level on the HSP route?", "No. The new guideline does not consider B1 for people applying for permanent residence through HSP points, or for their families."],
+      ["Which documents do I need, and what does it cost?", "Usually the points table with proof, tax certificates, pension and health insurance records, a certificate of employment and a letter of guarantee. The Prepare stage builds the list for your case and prints it.", "Since 1 October 2026 permanent residence costs ¥200,000, paid only on approval."],
+    ],
+  },
   date,
   ui: {
     language: "Language", heading: "Climb with Moku to HSP and permanent residence", goalAsk: "What are you applying for?", steps: "Stages",

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { questionsFor } from "../domain/answers";
 import { NEEDS, papersFor, remindersFor } from "../domain/papers";
+import { agePoints, degreePoints, experiencePoints, incomePoints, specialAdditionPoints } from "../domain/scoring";
 import { NOTICES } from "../domain/policy";
 import { detectLanguage, LANGUAGES, languageOf } from "./index";
 
@@ -16,6 +17,15 @@ const empty = (value, path = "") => {
   if (value && typeof value === "object") return Object.entries(value).flatMap(([key, child]) => empty(child, `${path}.${key}`));
   return [];
 };
+
+// The guide states these numbers in words; a change to the point tables must be written there too.
+test("the written answers match the point tables", () => {
+  expect(["doctor", "master", "bachelor"].map((degree) => degreePoints("b", degree))).toEqual([30, 20, 10]);
+  expect([3, 10].map((years) => experiencePoints("b", years))).toEqual([5, 20]);
+  expect([29, 34, 39].map((age) => agePoints("b", age))).toEqual([15, 10, 5]);
+  expect(incomePoints("b", 10, 45)).toBe(40);
+  expect([{ japanese: "n1" }, { japanese: "n2" }, { japanUniversity: true }, { innovativeAsiaManual: true }].map((input) => specialAdditionPoints(input).points)).toEqual([15, 10, 10, 10]);
+});
 
 describe("interface languages", () => {
   const base = languageOf("vi").copy;
@@ -48,5 +58,7 @@ describe("interface languages", () => {
     expect(detectLanguage("", ["ja", "vi-VN", "en"])).toBe("vi");
     expect(detectLanguage("", ["zh-TW"])).toBe("zh");
     expect(detectLanguage("?lang=xx", ["ja"])).toBe("en");
+    expect(detectLanguage("?lang=en", ["en"], "/japan-pr-guide/vi/")).toBe("vi");
+    expect(detectLanguage("", ["zh"], "/japan-pr-guide/")).toBe("zh");
   });
 });

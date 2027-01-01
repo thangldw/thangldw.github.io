@@ -30,7 +30,7 @@ After a release, from the repository root:
 1. Run `node scripts/sync-shell.mjs` and `npm test`.
 2. Check the route in a browser in both themes and at mobile width, then commit the source and generated output together.
 
-The release script inserts the Content Security Policy `<meta>` into `japan-pr-guide/index.html`, keeps the hashed assets of the previous release (so cached HTML still works during Pages propagation) and deletes anything older.
+The release script writes one page per language (`/`, `/vi/`, `/zh/`) with its own title, canonical address, language links and the text of `src/components/Guide.jsx`, so search engines can read it before the app starts. It inserts the Content Security Policy `<meta>` into `japan-pr-guide/index.html`, keeps the hashed assets of the previous release (so cached HTML still works during Pages propagation) and deletes anything older.
 
 The app uses the fonts already on the device; the site header keeps the portfolio's Inter.
 See [DESIGN.md](DESIGN.md) for the product contract.

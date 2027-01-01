@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Moku } from "./art";
+import { Guide } from "./components/Guide";
 import { LanguageMenu } from "./components/LanguageMenu";
 import { Past } from "./components/Past";
 import { Prepare } from "./components/Prepare";
@@ -10,8 +11,9 @@ import { GOALS, pastCheck, referenceFor, resolveWay, verdictFor } from "./domain
 import { ASSESSMENT_DATE } from "./domain/historical";
 import { SOURCES } from "./domain/policy";
 import { compareFiling, EMPTY_FACTS, requirementsFor } from "./domain/requirements";
-import { detectLanguage, languageOf } from "./i18n";
+import { addressOf, detectLanguage, languageOf } from "./i18n";
 
+const preferred = () => navigator.languages ?? [navigator.language];
 const STEPS = ["score", "past", "prepare"];
 const isForeignHash = () => window.location.hash.length > 1 && !STEPS.includes(window.location.hash.slice(1));
 const stepFromHash = () => STEPS.find((step) => `#${step}` === window.location.hash) || "score";
@@ -35,7 +37,7 @@ function reaction(goal, question, before, answers, result) {
 }
 
 export function App() {
-  const [lang, setLang] = useState(() => detectLanguage(window.location.search, navigator.languages ?? [navigator.language]));
+  const [lang, setLang] = useState(() => detectLanguage(window.location.search, preferred(), window.location.pathname));
   const [goal, setGoal] = useState("k1");
   const [hashStep, setHashStep] = useState(stepFromHash);
   const [answers, setAnswers] = useState(emptyAnswers);
@@ -80,7 +82,11 @@ export function App() {
     document.documentElement.lang = htmlLang;
     document.title = copy.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", copy.meta.description);
-  }, [copy, htmlLang]);
+    // Keep the address on the page of the language shown. English shares its page with first visits, so it is named only when the device prefers another language.
+    const address = addressOf(lang);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://thangldw.github.io${address}`);
+    window.history.replaceState(null, "", `${address}${lang === "en" && detectLanguage("", preferred()) !== "en" ? "?lang=en" : ""}${window.location.hash}`);
+  }, [copy, htmlLang, lang]);
 
   useEffect(() => {
     const onHash = () => {
@@ -97,13 +103,6 @@ export function App() {
   }, []);
 
   const go = (next) => { window.location.hash = next; };
-
-  function changeLanguage(code) {
-    setLang(code);
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", code);
-    window.history.replaceState(null, "", url);
-  }
 
   const focusQuestion = useCallback((id) => {
     window.requestAnimationFrame(() => {
@@ -178,7 +177,7 @@ export function App() {
 
   return (
     <div className="moku-app" ref={root}>
-      <LanguageMenu label={copy.ui.language} lang={lang} onChange={changeLanguage} />
+      <LanguageMenu label={copy.ui.language} lang={lang} onChange={setLang} />
       <div className="page-top">
         <header className="hero">
           {step === "score" ? null : <button className="plain" onClick={() => go("score")} type="button">{copy.ui.backToScore}</button>}
@@ -215,6 +214,8 @@ export function App() {
       {step === "prepare" ? (
         <Prepare {...shared} abroad={abroad} goal={goal} met={met} onAbroad={setAbroad} onMet={(id) => setMet((set) => toggled(set, id))} onReady={(id) => setReady((set) => toggled(set, id))} ready={ready} result={result} verdict={verdict} requirements={requirements} changes={changes} facts={facts} onFact={(key, value) => setFacts((all) => ({ ...all, [key]: value }))} />
       ) : null}
+
+      {step === "score" ? <Guide copy={copy} lang={lang} onLanguage={setLang} /> : null}
 
       <p className="legal">{copy.ui.legal} <a href={SOURCES.hsp} rel="noreferrer" target="_blank">{copy.ui.pointsTable}</a></p>
 
